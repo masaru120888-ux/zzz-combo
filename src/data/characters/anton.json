@@ -1,0 +1,13 @@
+{
+  "id": "anton",
+  "name": "アントン",
+  "faction": "白祇重工",
+  "rarity": "A",
+  "attr": "電気",
+  "role": "強攻",
+  "color": "#3d7bff",
+  "image": "/chars/anton.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

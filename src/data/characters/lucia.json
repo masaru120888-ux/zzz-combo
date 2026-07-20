@@ -1,0 +1,13 @@
+{
+  "id": "lucia",
+  "name": "リュシア",
+  "faction": "怪啖屋",
+  "rarity": "S",
+  "attr": "エーテル",
+  "role": "支援",
+  "color": "#ff5fd0",
+  "image": "/chars/lucia.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

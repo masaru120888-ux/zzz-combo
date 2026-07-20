@@ -1,0 +1,13 @@
+{
+  "id": "jane",
+  "name": "ジェーン・ドゥ",
+  "faction": "新エリー都治安局",
+  "rarity": "S",
+  "attr": "物理",
+  "role": "異常",
+  "color": "#ffc82e",
+  "image": "/chars/jane.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

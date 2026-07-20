@@ -1,0 +1,12 @@
+{
+  "id": "ben",
+  "name": "ベン",
+  "faction": "白祇重工",
+  "rarity": "A",
+  "attr": "炎",
+  "role": "防護",
+  "color": "#ff5a3c",
+  "image": "/chars/ben.jpg",
+  "metaVerified": true,
+  "combos": []
+}

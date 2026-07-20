@@ -1,0 +1,13 @@
+{
+  "id": "manato",
+  "name": "真斗",
+  "faction": "怪啖屋",
+  "rarity": "A",
+  "attr": "炎",
+  "role": "命破",
+  "color": "#ff5a3c",
+  "image": "/chars/manato.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認(般岳と要比較)",
+  "combos": []
+}

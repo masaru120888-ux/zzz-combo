@@ -11,6 +11,11 @@ export function CharaCard({ chara }: { chara: Character }) {
       style={{ "--card-color": chara.color || attrColor } as React.CSSProperties}
     >
       <div className="stripe" />
+      {chara.image && (
+        <div className="banner">
+          <img src={chara.image} alt="" loading="lazy" />
+        </div>
+      )}
       <div className="body">
         <div className="name">{chara.name}</div>
         <div className="tags">

@@ -1,0 +1,12 @@
+{
+  "id": "pulchra",
+  "name": "プルクラ",
+  "faction": "カリュドーンの子",
+  "rarity": "A",
+  "attr": "物理",
+  "role": "撃破",
+  "color": "#ffc82e",
+  "image": "/chars/pulchra.jpg",
+  "metaVerified": true,
+  "combos": []
+}

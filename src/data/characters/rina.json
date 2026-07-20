@@ -1,0 +1,13 @@
+{
+  "id": "rina",
+  "name": "リナ",
+  "faction": "ヴィクトリア家政",
+  "rarity": "S",
+  "attr": "電気",
+  "role": "支援",
+  "color": "#3d7bff",
+  "image": "/chars/rina.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

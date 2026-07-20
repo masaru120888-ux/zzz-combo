@@ -1,0 +1,13 @@
+{
+  "id": "spbilly",
+  "name": "スターライト・ビリー",
+  "faction": "未確認",
+  "rarity": "S",
+  "attr": "物理",
+  "role": "命破",
+  "color": "#ffc82e",
+  "image": "/chars/spbilly.jpg",
+  "metaVerified": false,
+  "note": "陣営が未確認",
+  "combos": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "anby",
+  "name": "アンビー",
+  "faction": "邪兎屋",
+  "rarity": "A",
+  "attr": "電気",
+  "role": "撃破",
+  "color": "#3d7bff",
+  "image": "/chars/anby.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

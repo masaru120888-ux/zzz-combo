@@ -1,0 +1,13 @@
+{
+  "id": "burnice",
+  "name": "バーニス",
+  "faction": "カリュドーンの子",
+  "rarity": "S",
+  "attr": "炎",
+  "role": "異常",
+  "color": "#ff5a3c",
+  "image": "/chars/burnice.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

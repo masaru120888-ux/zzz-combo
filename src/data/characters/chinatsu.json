@@ -1,0 +1,13 @@
+{
+  "id": "chinatsu",
+  "name": "千夏",
+  "faction": "妄想エンジェル",
+  "rarity": "S",
+  "attr": "物理",
+  "role": "支援",
+  "color": "#ffc82e",
+  "image": "/chars/chinatsu.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認(浮波柚葉と要比較)",
+  "combos": []
+}

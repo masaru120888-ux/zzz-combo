@@ -1,0 +1,13 @@
+{
+  "id": "zao",
+  "name": "照",
+  "faction": "未確認",
+  "rarity": "S",
+  "attr": "氷",
+  "role": "防護",
+  "color": "#54c8ff",
+  "image": "/chars/zao.jpg",
+  "metaVerified": false,
+  "note": "レア度・陣営・アイコン照合が未確認(シーシィアと要比較)",
+  "combos": []
+}

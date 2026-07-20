@@ -1,0 +1,13 @@
+{
+  "id": "cecia",
+  "name": "シーシィア",
+  "faction": "未確認",
+  "rarity": "S",
+  "attr": "電気",
+  "role": "強攻",
+  "color": "#3d7bff",
+  "image": "/chars/cecia.jpg",
+  "metaVerified": false,
+  "note": "陣営・アイコン照合が未確認(照と要比較)",
+  "combos": []
+}

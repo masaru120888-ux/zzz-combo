@@ -1,0 +1,13 @@
+{
+  "id": "dialyn",
+  "name": "ダイアリン",
+  "faction": "未確認",
+  "rarity": "S",
+  "attr": "物理",
+  "role": "撃破",
+  "color": "#ffc82e",
+  "image": "/chars/dialyn.jpg",
+  "metaVerified": false,
+  "note": "陣営が未確認",
+  "combos": []
+}

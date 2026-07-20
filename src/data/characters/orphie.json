@@ -1,0 +1,13 @@
+{
+  "id": "orphie",
+  "name": "オルフィー&マグス",
+  "faction": "新エリー都防衛軍",
+  "rarity": "S",
+  "attr": "炎",
+  "role": "強攻",
+  "color": "#ff5a3c",
+  "image": "/chars/orphie.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

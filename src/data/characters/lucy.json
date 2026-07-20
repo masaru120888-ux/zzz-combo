@@ -1,0 +1,12 @@
+{
+  "id": "lucy",
+  "name": "ルーシー",
+  "faction": "カリュドーンの子",
+  "rarity": "A",
+  "attr": "炎",
+  "role": "支援",
+  "color": "#ff5a3c",
+  "image": "/chars/lucy.jpg",
+  "metaVerified": true,
+  "combos": []
+}

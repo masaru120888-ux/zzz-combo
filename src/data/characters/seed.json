@@ -1,0 +1,12 @@
+{
+  "id": "seed",
+  "name": "「シード」",
+  "faction": "新エリー都防衛軍",
+  "rarity": "S",
+  "attr": "電気",
+  "role": "強攻",
+  "color": "#3d7bff",
+  "image": "/chars/seed.jpg",
+  "metaVerified": true,
+  "combos": []
+}

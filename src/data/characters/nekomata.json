@@ -1,0 +1,12 @@
+{
+  "id": "nekomata",
+  "name": "猫又",
+  "faction": "邪兎屋",
+  "rarity": "S",
+  "attr": "物理",
+  "role": "強攻",
+  "color": "#ffc82e",
+  "image": "/chars/nekomata.jpg",
+  "metaVerified": true,
+  "combos": []
+}

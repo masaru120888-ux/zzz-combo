@@ -26,16 +26,30 @@ export interface Combo {
   verified: boolean;     // 実機確認済みか
 }
 
-export type Attr = "炎" | "氷" | "電気" | "物理" | "エーテル" | "霜烈" | "玄墨";
+export type Attr =
+  | "炎" | "氷" | "電気" | "物理" | "エーテル"
+  | "霜烈" | "玄墨" | "風" | "凛刃";
 export type Role = "強攻" | "撃破" | "異常" | "支援" | "防護" | "命破";
 
 export interface Character {
   id: string;            // 英小文字。URLに使用
   name: string;
   faction: string;
-  rarity: "S" | "A";
+  rarity: "S" | "A" | "Z"; // Z = ピュロイス(パエトーン戦闘形態)の特殊枠
   attr: Attr;
   role: Role;
   color: string;         // テーマ色 hex
+  image?: string;        // 顔アイコン(public/chars/)。無ければプレースホルダ表示
+  metaVerified?: boolean; // 属性・陣営・アイコン照合を確認済みか
+  note?: string;         // メタ情報の確認メモ(未確認箇所など)
   combos: Combo[];
+}
+
+// 3人編成(localStorageに保存。閲覧専用アプリのためサーバー保存はしない)
+export interface Team {
+  id: string;
+  name: string;
+  members: string[];     // Character.id ×3
+  memo: string;          // 立ち回り・理想の動きのメモ(手入力)
+  updatedAt: string;     // ISO日時
 }

@@ -1,0 +1,12 @@
+{
+  "id": "seth",
+  "name": "セス",
+  "faction": "新エリー都治安局",
+  "rarity": "A",
+  "attr": "電気",
+  "role": "防護",
+  "color": "#3d7bff",
+  "image": "/chars/seth.jpg",
+  "metaVerified": true,
+  "combos": []
+}

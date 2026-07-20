@@ -1,0 +1,12 @@
+{
+  "id": "trigger",
+  "name": "「トリガー」",
+  "faction": "新エリー都防衛軍",
+  "rarity": "S",
+  "attr": "電気",
+  "role": "撃破",
+  "color": "#3d7bff",
+  "image": "/chars/trigger.jpg",
+  "metaVerified": true,
+  "combos": []
+}

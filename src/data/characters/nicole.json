@@ -1,0 +1,13 @@
+{
+  "id": "nicole",
+  "name": "ニコ",
+  "faction": "邪兎屋",
+  "rarity": "A",
+  "attr": "エーテル",
+  "role": "支援",
+  "color": "#ff5fd0",
+  "image": "/chars/nicole.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

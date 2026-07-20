@@ -1,0 +1,12 @@
+{
+  "id": "hugo",
+  "name": "ヒューゴ",
+  "faction": "モッキンバード",
+  "rarity": "S",
+  "attr": "氷",
+  "role": "強攻",
+  "color": "#54c8ff",
+  "image": "/chars/hugo.jpg",
+  "metaVerified": true,
+  "combos": []
+}

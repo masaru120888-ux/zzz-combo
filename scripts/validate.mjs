@@ -1,6 +1,6 @@
 // キャラJSONのスキーマバリデーション(npm run validate)
 // 検出対象:source未記入 / 不正なbtn値 / 必須フィールド欠落 / 列挙値・日付形式の誤り
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,9 +8,9 @@ const DIR = join(dirname(fileURLToPath(import.meta.url)), "../src/data/character
 
 // src/data/buttons.ts・theme.ts と揃えること
 const BUTTON_IDS = ["normal", "special", "ex", "dodge", "counter", "assist", "parry", "chain", "ult"];
-const ATTRS = ["炎", "氷", "電気", "物理", "エーテル", "霜烈", "玄墨"];
+const ATTRS = ["炎", "氷", "電気", "物理", "エーテル", "霜烈", "玄墨", "風", "凛刃"];
 const ROLES = ["強攻", "撃破", "異常", "支援", "防護", "命破"];
-const RARITIES = ["S", "A"];
+const RARITIES = ["S", "A", "Z"];
 
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
@@ -41,6 +41,18 @@ for (const file of files) {
   if (!ATTRS.includes(c.attr)) err(file, `attr が不正: "${c.attr}"`);
   if (!ROLES.includes(c.role)) err(file, `role が不正: "${c.role}"`);
   if (!/^#[0-9a-fA-F]{6}$/.test(c.color ?? "")) err(file, `color は #rrggbb 形式: "${c.color}"`);
+
+  if (c.image != null) {
+    if (typeof c.image !== "string" || !c.image.startsWith("/")) {
+      err(file, `image は "/chars/xxx.jpg" 形式: "${c.image}"`);
+    } else if (!existsSync(join(DIR, "../../../public", c.image))) {
+      err(file, `image ファイルが存在しません: public${c.image}`);
+    }
+  }
+  if (c.metaVerified != null && typeof c.metaVerified !== "boolean") {
+    err(file, "metaVerified は true/false で指定");
+  }
+  if (c.note != null && typeof c.note !== "string") err(file, "note は文字列で指定");
 
   if (!Array.isArray(c.combos)) {
     err(file, "combos が配列ではありません");

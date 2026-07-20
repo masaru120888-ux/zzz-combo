@@ -1,0 +1,13 @@
+{
+  "id": "pyrois",
+  "name": "ピュロイス",
+  "faction": "未確認",
+  "rarity": "Z",
+  "attr": "エーテル",
+  "role": "強攻",
+  "color": "#ff5fd0",
+  "image": "/chars/pyrois.jpg",
+  "metaVerified": false,
+  "note": "レア度(Z級?)・陣営・アイコン照合が未確認",
+  "combos": []
+}

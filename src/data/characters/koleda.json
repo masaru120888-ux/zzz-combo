@@ -1,0 +1,13 @@
+{
+  "id": "koleda",
+  "name": "コレダ",
+  "faction": "白祇重工",
+  "rarity": "S",
+  "attr": "炎",
+  "role": "撃破",
+  "color": "#ff5a3c",
+  "image": "/chars/koleda.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "zhuyuan",
+  "name": "朱鳶",
+  "faction": "新エリー都治安局",
+  "rarity": "S",
+  "attr": "エーテル",
+  "role": "強攻",
+  "color": "#ff5fd0",
+  "image": "/chars/zhuyuan.jpg",
+  "metaVerified": true,
+  "note": "陣営の正式表記は要確認",
+  "combos": []
+}

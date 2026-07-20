@@ -1,0 +1,13 @@
+{
+  "id": "ellen",
+  "name": "エレン",
+  "faction": "ヴィクトリア家政",
+  "rarity": "S",
+  "attr": "氷",
+  "role": "強攻",
+  "color": "#54c8ff",
+  "image": "/chars/ellen.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

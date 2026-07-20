@@ -1,0 +1,12 @@
+{
+  "id": "caesar",
+  "name": "シーザー",
+  "faction": "カリュドーンの子",
+  "rarity": "S",
+  "attr": "物理",
+  "role": "防護",
+  "color": "#ffc82e",
+  "image": "/chars/caesar.jpg",
+  "metaVerified": true,
+  "combos": []
+}

@@ -1,0 +1,13 @@
+{
+  "id": "aria",
+  "name": "アリア",
+  "faction": "妄想エンジェル",
+  "rarity": "S",
+  "attr": "エーテル",
+  "role": "異常",
+  "color": "#ff5fd0",
+  "image": "/chars/aria.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

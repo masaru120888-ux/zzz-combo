@@ -1,0 +1,13 @@
+{
+  "id": "corin",
+  "name": "コリン",
+  "faction": "ヴィクトリア家政",
+  "rarity": "A",
+  "attr": "物理",
+  "role": "強攻",
+  "color": "#ffc82e",
+  "image": "/chars/corin.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

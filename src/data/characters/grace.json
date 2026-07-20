@@ -1,0 +1,13 @@
+{
+  "id": "grace",
+  "name": "グレース",
+  "faction": "白祇重工",
+  "rarity": "S",
+  "attr": "電気",
+  "role": "異常",
+  "color": "#3d7bff",
+  "image": "/chars/grace.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

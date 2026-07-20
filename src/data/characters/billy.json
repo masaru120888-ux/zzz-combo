@@ -1,0 +1,12 @@
+{
+  "id": "billy",
+  "name": "ビリー",
+  "faction": "邪兎屋",
+  "rarity": "A",
+  "attr": "物理",
+  "role": "強攻",
+  "color": "#ffc82e",
+  "image": "/chars/billy.jpg",
+  "metaVerified": true,
+  "combos": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "soukaku",
+  "name": "蒼角",
+  "faction": "対ホロウ特別行動部第六課",
+  "rarity": "A",
+  "attr": "氷",
+  "role": "支援",
+  "color": "#54c8ff",
+  "image": "/chars/soukaku.jpg",
+  "metaVerified": true,
+  "combos": []
+}

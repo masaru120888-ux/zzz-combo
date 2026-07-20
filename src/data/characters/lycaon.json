@@ -1,0 +1,13 @@
+{
+  "id": "lycaon",
+  "name": "ライカン",
+  "faction": "ヴィクトリア家政",
+  "rarity": "S",
+  "attr": "氷",
+  "role": "撃破",
+  "color": "#54c8ff",
+  "image": "/chars/lycaon.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

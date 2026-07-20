@@ -52,6 +52,11 @@ export function DetailPage() {
           } as React.CSSProperties
         }
       >
+        {chara.image && (
+          <div className="portrait">
+            <img src={chara.image} alt="" />
+          </div>
+        )}
         <div className="faction">{chara.faction}</div>
         <h1 className="name">{chara.name}</h1>
         <div className="tags">
@@ -61,6 +66,9 @@ export function DetailPage() {
           </span>
           <span className="badge">{chara.role}</span>
         </div>
+        {chara.metaVerified === false && chara.note && (
+          <div className="meta-note">⚠ {chara.note}</div>
+        )}
       </header>
 
       {chara.combos.length === 0 ? (

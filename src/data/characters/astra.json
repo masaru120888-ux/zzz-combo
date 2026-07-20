@@ -1,0 +1,13 @@
+{
+  "id": "astra",
+  "name": "アストラ・ヤオ",
+  "faction": "スターズ・オブ・リラ",
+  "rarity": "S",
+  "attr": "エーテル",
+  "role": "支援",
+  "color": "#ff5fd0",
+  "image": "/chars/astra.jpg",
+  "metaVerified": false,
+  "note": "アイコン照合が未確認",
+  "combos": []
+}

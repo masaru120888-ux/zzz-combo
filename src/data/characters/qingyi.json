@@ -1,0 +1,12 @@
+{
+  "id": "qingyi",
+  "name": "青衣",
+  "faction": "新エリー都治安局",
+  "rarity": "S",
+  "attr": "電気",
+  "role": "撃破",
+  "color": "#3d7bff",
+  "image": "/chars/qingyi.jpg",
+  "metaVerified": true,
+  "combos": []
+}
