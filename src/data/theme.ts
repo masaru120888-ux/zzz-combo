@@ -1,8 +1,8 @@
 import type { Attr, Role } from "./types";
 
 // 属性・特性の表示色/一覧。フィルタとバッジはここだけを参照する。
-export const ATTRS: Attr[] = ["炎", "氷", "電気", "物理", "エーテル", "霜烈", "玄墨", "風", "凛刃"];
-export const ROLES: Role[] = ["強攻", "撃破", "異常", "支援", "防護", "命破"];
+export const ATTRS: Attr[] = ["炎", "氷", "電気", "物理", "エーテル", "霜烈", "玄墨", "風", "凛刃", "燎源"];
+export const ROLES: Role[] = ["強攻", "撃破", "異常", "支援", "防護", "命破", "鋭御"];
 
 export const ATTR_COLOR: Record<Attr, string> = {
   炎: "#ff5a3c",
@@ -14,6 +14,7 @@ export const ATTR_COLOR: Record<Attr, string> = {
   玄墨: "#c9b8ff",
   風: "#3ddc84",
   凛刃: "#c0c8d8",
+  燎源: "#ff8a2b",
 };
 
 export const UI = {

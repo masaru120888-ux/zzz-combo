@@ -1,0 +1,45 @@
+{
+  "id": "_generic-stun",
+  "generic": true,
+  "name": "汎用ブレイク役",
+  "defaultRole": "stun",
+  "tags": [],
+  "summary": "まだ登録していない撃破キャラの代わり。",
+  "solo": [
+    "[EX]や重い攻撃でブレイク値を稼ぐ。"
+  ],
+  "blocks": {
+    "opener": {
+      "order": 20,
+      "steps": [
+        "[EX] 強化特殊でブレイク値を稼ぐ"
+      ],
+      "exit": "swap",
+      "short": "[EX]"
+    },
+    "insert": {
+      "order": 20,
+      "trigger": "エネルギーが溜まったら",
+      "steps": [
+        "[EX] 強化特殊でブレイク値を稼ぐ",
+        "通常の最終段など重い攻撃でブレイクを狙う"
+      ],
+      "exit": "swap",
+      "short": "{→self}[EX]"
+    },
+    "break": {
+      "chainUse": "optional",
+      "chainOrder": 20,
+      "steps": [
+        "連携スキル"
+      ],
+      "chainNote": "ダメージ追加"
+    }
+  },
+  "parry": {
+    "priority": 2
+  },
+  "sources": [],
+  "sourceDate": "2026-12-04",
+  "verified": false
+}

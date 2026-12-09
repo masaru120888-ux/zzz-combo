@@ -9,6 +9,14 @@ export type ButtonId =
   | "chain"     // 連携
   | "ult";      // 終結
 
+// 回し方の手順文で押すボタン(表示は buttons.ts の padLabel で各機種の表記に変換)
+export interface PadPress {
+  btn: ButtonId;
+  hold?: boolean;            // 長押し
+  dir?: "next" | "prev";     // 交代(assist)の向き。次のキャラ=R1、前のキャラ=L1
+  cancel?: boolean;          // 連携キャンセル(dodge と同じボタン)
+}
+
 export interface ComboStep {
   btn: ButtonId;
   hold?: boolean;    // 長押し
@@ -28,8 +36,8 @@ export interface Combo {
 
 export type Attr =
   | "炎" | "氷" | "電気" | "物理" | "エーテル"
-  | "霜烈" | "玄墨" | "風" | "凛刃";
-export type Role = "強攻" | "撃破" | "異常" | "支援" | "防護" | "命破";
+  | "霜烈" | "玄墨" | "風" | "凛刃" | "燎源";
+export type Role = "強攻" | "撃破" | "異常" | "支援" | "防護" | "命破" | "鋭御";
 
 export interface Character {
   id: string;            // 英小文字。URLに使用
@@ -49,7 +57,92 @@ export interface Character {
 export interface Team {
   id: string;
   name: string;
-  members: string[];     // Character.id ×3
+  members: string[];     // Character.id ×3。並び＝ゲーム内の並び(1番目が出撃キャラ)
+  roles?: RoleKey[];     // 回し方での役割(members と同じ長さ)。未設定ならキャラの defaultRole
   memo: string;          // 立ち回り・理想の動きのメモ(手入力)
   updatedAt: string;     // ISO日時
+}
+
+// ───────── 回し方シミュレーター(docs/rotation-sim/SPEC.md) ─────────
+// 特性(Role: 強攻/撃破…)とは別物。パーティ内での役回り。
+export type RoleKey = "main" | "stun" | "support" | "sub";
+
+export type ExitKind = "quick" | "swap" | "stay";            // クイック支援で抜ける/ふつうに交代/そのまま
+export type ChainUse = "main" | "before" | "optional" | "skip"; // 連携での扱い
+
+export interface RotationBlock {
+  steps: string[];       // 手順文(トークン可: [A] [EX長] {→main} など)
+  short?: string;        // 「覚えるだけ版」に出す短い書き方
+}
+export interface OpenerBlock extends RotationBlock {
+  order?: number;        // 小さいほど先(省略時50)
+  exit?: ExitKind;
+}
+export interface InsertBlock extends RotationBlock {
+  order?: number;
+  trigger?: string;      // 差し込むタイミング
+  exit?: ExitKind;
+  exitText?: string;     // exit の代わりに戻り方を文で書く
+}
+export interface BreakBlock extends RotationBlock {
+  chainUse?: ChainUse;
+  chainOrder?: number;
+  chainNote?: string;
+  note?: string;
+}
+export interface ReactBlock {
+  when: string;
+  steps: string[];
+}
+export interface RotationBlocks {
+  opener?: OpenerBlock;
+  field?: RotationBlock;
+  insert?: InsertBlock;
+  offfield?: { steps: string[] };
+  break?: BreakBlock;
+  react?: ReactBlock[];
+}
+
+export interface ParryInfo {
+  priority: number;      // 大きいほどパリィ役に選ばれる。0は対象外
+  note?: string;
+  self?: boolean;        // 自分でパリィが出るキャラ
+  text?: string;         // self のときの説明文
+}
+
+// 他メンバーの 特性/タグ/役割/陣営 のどれかが合えば成立
+export interface MemberMatch {
+  spec?: Role[];
+  tag?: string[];
+  role?: RoleKey[];
+  faction?: string[];
+}
+export interface NeedRule {
+  any: MemberMatch;
+  ok: string;
+  ng: string;
+}
+export interface SynergyRule {
+  when: MemberMatch;
+  text: string;          // {names} が該当キャラ名に置き換わる
+}
+
+// src/data/rotation/<id>.json。メタ情報(名前・属性・特性・陣営)は Character 側を使う
+export interface RotationParts {
+  id: string;            // Character.id と同じ。汎用は "_generic-*"
+  generic?: boolean;     // 汎用部品(未登録キャラの代わり)
+  name?: string;         // 汎用部品の表示名
+  defaultRole: RoleKey;
+  tags?: string[];       // 相性判定用の目印(重傷 / DEF参照 / 連携で強い など)
+  summary?: string;
+  resources?: [string, string][];          // [名前, 説明]
+  moves?: [string, string, string][];      // [技名, 操作, 説明]
+  solo?: string[];
+  blocks: RotationBlocks;
+  parry?: ParryInfo;
+  needs?: NeedRule[];
+  synergy?: SynergyRule[];
+  sources: [string, string][];             // [サイト名, URL]。汎用以外は1件以上必須
+  sourceDate: string;
+  verified: boolean;
 }

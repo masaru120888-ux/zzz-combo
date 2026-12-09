@@ -5,7 +5,7 @@
 
 ## コマンド
 
-- `npm run dev` / `npm run build`（型チェック込み）/ `npm run validate`（キャラJSONのチェック）
+- `npm run dev` / `npm run build`（型チェック込み）/ `npm run validate`（キャラJSONのチェック）/ `npm test`（vitest。回し方エンジンのテスト）
 
 ## 守ること
 
@@ -18,3 +18,7 @@
 
 編成からパーティ全体の回し方を自動で組み上げる機能を追加中。
 仕様は `docs/rotation-sim/SPEC.md`、動く試作は `docs/rotation-sim/prototype.html`、試作データは `docs/rotation-sim/parts-data.json`。
+
+- 済：進め方1（型・部品データ・エンジン＋テスト）。部品は `src/data/rotation/`、エンジンは `src/lib/rotation/`（DOMなしの純粋関数、表示用の構造化データを返す）
+- 次：進め方2（編成詳細の「回し方」セクションと編成チェック）
+- 特性の `Role`（強攻…）と回し方の役割 `RoleKey`（main/stun/support/sub）は別の型

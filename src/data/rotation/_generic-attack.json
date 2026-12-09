@@ -1,0 +1,34 @@
+{
+  "id": "_generic-attack",
+  "generic": true,
+  "name": "汎用アタッカー",
+  "defaultRole": "main",
+  "tags": [],
+  "summary": "まだ登録していないアタッカーの代わり。",
+  "solo": [
+    "[A]と[EX]で基本コンボ。",
+    "ブレイク中に一番火力が出るコンボ → [Q]。"
+  ],
+  "blocks": {
+    "field": {
+      "steps": [
+        "[A]連打と[EX]でダメージを出す（キャラの基本コンボ）"
+      ],
+      "short": "[A]/[EX]"
+    },
+    "break": {
+      "chainUse": "main",
+      "steps": [
+        "一番火力が出るコンボ",
+        "[Q] 終結スキル"
+      ],
+      "short": "コンボ→[Q]"
+    }
+  },
+  "parry": {
+    "priority": 1
+  },
+  "sources": [],
+  "sourceDate": "2026-12-04",
+  "verified": false
+}

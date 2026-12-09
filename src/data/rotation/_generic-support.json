@@ -1,0 +1,44 @@
+{
+  "id": "_generic-support",
+  "generic": true,
+  "name": "汎用サポート",
+  "defaultRole": "support",
+  "tags": [],
+  "summary": "まだ登録していない支援キャラの代わり。",
+  "solo": [
+    "[EX]や[Q]で味方にバフ → クイック支援でアタッカーへ。"
+  ],
+  "blocks": {
+    "opener": {
+      "order": 10,
+      "steps": [
+        "[EX]（または[Q]）で味方にバフ"
+      ],
+      "exit": "quick",
+      "short": "[EX]"
+    },
+    "insert": {
+      "order": 30,
+      "trigger": "バフが切れそうになったら",
+      "steps": [
+        "[EX]でバフをかけ直す"
+      ],
+      "exit": "quick",
+      "short": "{→self}[EX]"
+    },
+    "break": {
+      "chainUse": "before",
+      "chainOrder": 10,
+      "steps": [
+        "連携スキル（バフ付きのことが多い）"
+      ],
+      "chainNote": "バフ"
+    }
+  },
+  "parry": {
+    "priority": 1
+  },
+  "sources": [],
+  "sourceDate": "2026-12-04",
+  "verified": false
+}
