@@ -4,6 +4,7 @@ import { DetailPage } from "./pages/DetailPage";
 import { TeamsPage } from "./pages/TeamsPage";
 import { TeamEditPage } from "./pages/TeamEditPage";
 import { TeamDetailPage } from "./pages/TeamDetailPage";
+import { TeamPracticePage } from "./pages/TeamPracticePage";
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/teams/new" element={<TeamEditPage />} />
         <Route path="/teams/:id" element={<TeamDetailPage />} />
         <Route path="/teams/:id/edit" element={<TeamEditPage />} />
+        <Route path="/teams/:id/practice" element={<TeamPracticePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
