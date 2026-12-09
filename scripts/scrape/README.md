@@ -20,8 +20,17 @@ python3 -I $OLDPWD/scripts/scrape/make_builds.py digest.json $OLDPWD/src/data/ch
   - `ALIAS` 攻略サイトの表記ゆれ → キャラid
 - キャラを追加したら `urls.json` に URL を足して上を流す
 
-## 顔アイコン(公式サイト)
+## 顔アイコン(攻略サイト)
 
-`official_face.py` は公式サイトのキャラクター紹介(`https://zenless.hoyoverse.com/ja-jp/character?id=<ID>`)で
-読み込まれる顔アイコン(227x70 の透過PNG)を、既存の `public/chars/*.jpg` と同じ 392x180・背景 #1e1e1e にする。
-URLはブラウザでページを開いた時の通信から拾ったもの。新しいキャラを足す時は同じ手順で `FACES` に追加する。
+`public/chars/<id>.jpg` は GameWith・Game8 のキャラページで**キャラ名が付いている画像**から作る。名前と絵の対応は攻略サイトの表記に従う。
+
+```bash
+W=/tmp/zzz-scrape                     # fetch.py で gwc・g8c を取得済みの作業ディレクトリ
+python3 -I scripts/scrape/icons.py $W $W/icons.json   # 名前つき画像のURLを抜き出す(faces.json の art/gwIcon/g8Icon の元)
+python3 -I scripts/scrape/make_faces.py $W            # faces.json から 392x180 の顔の帯を作る
+```
+
+- `faces.json` … キャラごとに GameWith の記事画像(art)・GameWith のアイコン・Game8 のアイコンのURLと、art 上の顔の位置
+  - 3枚とも同じキャラが描かれていることを並べて目で確認してある(2026-12-09)
+  - 顔の位置はアニメ顔検出(lbpcascade_animeface)で取ったもの(`顔検出`)と、仮面・獣人などで取れず目で決めたもの(`目視`)
+- キャラを足したら `icons.py` の出力から faces.json に1行足し、顔の位置を決めて `make_faces.py` を流す

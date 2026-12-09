@@ -1,13 +1,12 @@
 {
   "id": "banyue",
   "name": "盤岳",
-  "faction": "邪兎屋",
+  "faction": "クランプスの黒枝",
   "rarity": "S",
   "attr": "炎",
   "role": "命破",
   "color": "#ff5a3c",
   "image": "/chars/banyue.jpg",
-  "metaVerified": false,
-  "note": "レア度・アイコン照合が未確認(真斗と要比較)",
+  "metaVerified": true,
   "combos": []
 }

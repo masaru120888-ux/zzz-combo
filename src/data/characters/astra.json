@@ -7,7 +7,6 @@
   "role": "支援",
   "color": "#ff5fd0",
   "image": "/chars/astra.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

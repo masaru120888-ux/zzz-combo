@@ -1,13 +1,12 @@
 {
   "id": "yixuan",
   "name": "儀玄",
-  "faction": "雲嵬山",
+  "faction": "雲嶽山",
   "rarity": "S",
   "attr": "玄墨",
   "role": "命破",
   "color": "#c9b8ff",
   "image": "/chars/yixuan.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

@@ -1,13 +1,12 @@
 {
   "id": "yanagi",
   "name": "グレース",
-  "faction": "対ホロウ特別行動部第六課",
+  "faction": "白祇重工",
   "rarity": "S",
   "attr": "電気",
   "role": "異常",
   "color": "#3d7bff",
   "image": "/chars/yanagi.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

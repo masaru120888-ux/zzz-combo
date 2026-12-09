@@ -7,7 +7,7 @@
   "role": "鋭御",
   "color": "#ff6a2b",
   "image": "/chars/sunbringer.jpg",
-  "metaVerified": false,
-  "note": "回し方シミュレーター用に追加。陣営「ロスカリファ」とアイコンは公式サイトのキャラクター紹介で確認(2026-12-09。ノルムーの「外務計策局」とは別陣営)。属性・特性は攻略サイト(GameWith・gabbutz・MINTPARM)の記載のみで未確認",
+  "metaVerified": true,
+  "note": "回し方シミュレーター用に追加。陣営「ロスカリファ」は公式サイト、属性・特性は Game8 で確認(2026-12-09)。ノルムーの「外務計策局」とは別陣営",
   "combos": []
 }

@@ -1,13 +1,13 @@
 {
   "id": "pyrois",
   "name": "ピュロイス",
-  "faction": "未確認",
+  "faction": "パエトーン",
   "rarity": "Z",
   "attr": "エーテル",
   "role": "強攻",
   "color": "#ff5fd0",
   "image": "/chars/pyrois.jpg",
   "metaVerified": false,
-  "note": "レア度(Z級?)・陣営・アイコン照合が未確認",
+  "note": "レア度(Z級)が未確認。Game8 のアイコンにランク表示が無い",
   "combos": []
 }

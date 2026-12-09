@@ -1,13 +1,12 @@
 {
   "id": "verlina",
   "name": "ヴェリナ",
-  "faction": "ロスカリファ外務計策局",
+  "faction": "外務計策局",
   "rarity": "S",
   "attr": "風",
   "role": "異常",
   "color": "#3ddc84",
   "image": "/chars/verlina.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

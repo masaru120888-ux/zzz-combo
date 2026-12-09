@@ -7,7 +7,6 @@
   "role": "支援",
   "color": "#ffc82e",
   "image": "/chars/chinatsu.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認(浮波柚葉と要比較)",
+  "metaVerified": true,
   "combos": []
 }

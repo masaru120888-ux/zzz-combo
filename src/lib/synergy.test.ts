@@ -56,9 +56,14 @@ describe("追加能力の発動条件", () => {
   it("同じ属性・同じ陣営で判定し、陣営「未確認」同士は数えない", () => {
     const anby = c("anby");
     expect(abilityActive(anby, { sameAttr: true }, [c("anton")])).toBe(anby.attr === c("anton").attr);
-    const unknown = CHARACTERS.filter((x) => x.faction === "未確認");
-    expect(unknown.length).toBeGreaterThan(1);
+    // 陣営が分からないキャラ同士(いまのデータには居ないので作る)
+    const unknown = [{ ...c("anby"), faction: "未確認" }, { ...c("billy"), faction: "未確認" }];
     expect(abilityActive(unknown[0], { sameFaction: true }, [unknown[1]])).toBe(false);
+  });
+
+  it("月城柳と星見雅は同じ陣営(以前はグレースと陣営が入れ替わっていた)", () => {
+    expect(abilityActive(c("miyabi"), { sameFaction: true }, [c("grace")])).toBe(true);
+    expect(abilityActive(c("koleda"), { sameFaction: true }, [c("yanagi")])).toBe(true);
   });
 
   it("自動で判定できない条件だけが残ると null(シーザーの『パリィ支援』)", () => {

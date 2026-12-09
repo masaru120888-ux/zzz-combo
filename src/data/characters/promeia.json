@@ -1,13 +1,12 @@
 {
   "id": "promeia",
   "name": "プロメイア",
-  "faction": "未確認",
+  "faction": "クランプスの黒枝",
   "rarity": "S",
   "attr": "氷",
   "role": "異常",
   "color": "#54c8ff",
   "image": "/chars/promeia.jpg",
-  "metaVerified": false,
-  "note": "陣営・アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

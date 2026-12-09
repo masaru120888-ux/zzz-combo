@@ -7,7 +7,6 @@
   "role": "撃破",
   "color": "#ff5a3c",
   "image": "/chars/lighter.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

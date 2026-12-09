@@ -7,7 +7,6 @@
   "role": "支援",
   "color": "#ffc82e",
   "image": "/chars/yuzuha.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認(千夏と要比較)",
+  "metaVerified": true,
   "combos": []
 }

@@ -1,13 +1,12 @@
 {
   "id": "orphie",
   "name": "オルペウス",
-  "faction": "新エリー都防衛軍",
+  "faction": "オボルス小隊",
   "rarity": "S",
   "attr": "炎",
   "role": "強攻",
   "color": "#ff5a3c",
   "image": "/chars/orphie.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }
