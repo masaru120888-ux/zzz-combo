@@ -23,6 +23,18 @@ import qingyi from "./qingyi.json";
 import seth from "./seth.json";
 import jane from "./jane.json";
 import harumasa from "./harumasa.json";
+import alice from "./alice.json";
+import anby from "./anby.json";
+import anby0 from "./anby0.json";
+import anton from "./anton.json";
+import aria from "./aria.json";
+import banyue from "./banyue.json";
+import ben from "./ben.json";
+import billy from "./billy.json";
+import burnice from "./burnice.json";
+import caesar from "./caesar.json";
+import cecia from "./cecia.json";
+import chinatsu from "./chinatsu.json";
 import genericAttack from "./_generic-attack.json";
 import genericStun from "./_generic-stun.json";
 import genericSupport from "./_generic-support.json";
@@ -55,6 +67,18 @@ export const ROTATION_PARTS = [
   seth,
   jane,
   harumasa,
+  alice,
+  anby,
+  anby0,
+  anton,
+  aria,
+  banyue,
+  ben,
+  billy,
+  burnice,
+  caesar,
+  cecia,
+  chinatsu,
 ] as unknown as RotationParts[];
 
 // 部品が未登録のキャラの代わりに使う汎用部品

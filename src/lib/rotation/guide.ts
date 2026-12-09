@@ -3,7 +3,7 @@
 import type { BreakBlock, ChainUse, ComboDef, RotationParts } from "../../data/types";
 import { comboView } from "./compose";
 import { parseGeneric, ROLE_LABEL } from "./tokens";
-import type { CharacterGuide, ComboView, GuideKey, GuideSection } from "./types";
+import type { CharacterGuide, ComboView, GuideKey, GuideSection, Rich } from "./types";
 
 const CHAIN_LEAD: Record<ChainUse, string> = {
   main: "連携で出てきて、そのまま主役で攻める",
@@ -16,7 +16,7 @@ const combos = (list: ComboDef[] | undefined): ComboView[] => (list ?? []).map((
 
 function section(key: GuideKey, title: string, b: { steps: string[]; combos?: ComboDef[] } | undefined, lead?: string): GuideSection | null {
   if (!b || (!b.steps.length && !b.combos?.length)) return null;
-  return { key, title, ...(lead ? { lead } : {}), steps: b.steps.map(parseGeneric), combos: combos(b.combos) };
+  return { key, title: parseGeneric(title), ...(lead ? { lead: parseGeneric(lead) } : {}), steps: b.steps.map(parseGeneric), combos: combos(b.combos) };
 }
 
 function breakLead(b: BreakBlock): string | undefined {
@@ -42,7 +42,7 @@ export function characterGuide(parts: RotationParts, generic = !!parts.generic):
   return {
     generic,
     ...(parts.summary ? { summary: parts.summary } : {}),
-    resources: parts.resources ?? [],
+    resources: (parts.resources ?? []).map(([name, desc]): [string, Rich] => [name, parseGeneric(desc)]),
     sections: list.filter((s): s is GuideSection => !!s),
   };
 }

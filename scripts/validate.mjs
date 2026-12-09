@@ -147,10 +147,14 @@ for (const file of rotFiles) {
     add(`blocks.${key}.exitText`, x.exitText);
     add(`blocks.${key}.note`, x.note);
   }
+  add("blocks.insert.trigger", b.insert?.trigger);
+  add("blocks.break.chainNote", b.break?.chainNote);
   (b.react ?? []).forEach((r, i) => {
     if (!r.when) err(at, `blocks.react[${i}].when が未記入です`);
+    add(`blocks.react[${i}].when`, r.when);
     (r.steps ?? []).forEach((t) => add(`blocks.react[${i}]`, t));
   });
+  (p.resources ?? []).forEach((r, i) => add(`resources[${i}]`, r?.[1]));
   for (const [key, x] of [...["opener", "field", "insert", "offfield", "break"].map((k) => [k, b[k]]), ...(b.react ?? []).map((r, i) => [`react[${i}]`, r])]) {
     (x?.combos ?? []).forEach((c, i) => {
       const where = `blocks.${key}.combos[${i}]`;

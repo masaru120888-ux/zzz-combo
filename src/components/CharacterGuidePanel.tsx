@@ -46,7 +46,7 @@ export function CharacterGuidePanel({ chara }: { chara: Character }) {
             {guide.resources.map(([name, desc]) => (
               <div key={name}>
                 <dt>{name}</dt>
-                <dd>{desc}</dd>
+                <dd><RichText rich={desc} layout={layout} /></dd>
               </div>
             ))}
           </dl>
@@ -55,8 +55,8 @@ export function CharacterGuidePanel({ chara }: { chara: Character }) {
 
       {guide.sections.map((s, i) => (
         <div key={i} className="scene" style={{ "--scene-color": SCENE_COLOR[s.key] } as React.CSSProperties}>
-          <h3 className="scene-title">{s.title}</h3>
-          {s.lead && <p className="scene-lead">{s.lead}</p>}
+          <h3 className="scene-title"><RichText rich={s.title} layout={layout} /></h3>
+          {s.lead && <p className="scene-lead"><RichText rich={s.lead} layout={layout} /></p>}
           {s.steps.length > 0 && (
             <ul className="scene-steps">
               {s.steps.map((st, j) => (

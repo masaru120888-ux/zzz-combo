@@ -381,14 +381,14 @@ describe("場面ごとのコンボ", () => {
     const robin = ROTATION_PARTS.find((p) => p.id === "robin")!;
     const g = characterGuide(robin);
     expect(g.generic).toBe(false);
-    expect(g.sections.map((s) => s.title)).toEqual([
+    expect(g.sections.map((s) => richToText(s.title, "ps"))).toEqual([
       "戦闘が始まったら",
       "差し込む：シャインが120以上になったら",
       "控えにいる間",
       "ブレイクしたら",
       "敵の封殺スキルが当たる直前",
     ]);
-    expect(g.sections.find((s) => s.key === "break")!.lead).toBe("余裕があれば連携で挟む。シールドで与ダメ+20%");
+    expect(richToText(g.sections.find((s) => s.key === "break")!.lead!, "ps")).toBe("余裕があれば連携で挟む。シールドで与ダメ+20%");
     const react = g.sections.find((s) => s.key === "react")!;
     expect(richToText(react.steps[0], "ps")).toBe("R1/L1で〈このキャラ〉に交代 → カウンター支援で打ち消す（アクセント獲得）");
     expect(g.resources.length).toBeGreaterThan(0);
