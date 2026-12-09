@@ -154,7 +154,7 @@ for (const file of rotFiles) {
     add(`blocks.react[${i}].when`, r.when);
     (r.steps ?? []).forEach((t) => add(`blocks.react[${i}]`, t));
   });
-  (p.resources ?? []).forEach((r, i) => add(`resources[${i}]`, r?.[1]));
+  (p.resources ?? []).forEach((r, i) => { add(`resources[${i}]`, r?.[0]); add(`resources[${i}]`, r?.[1]); });
   for (const [key, x] of [...["opener", "field", "insert", "offfield", "break"].map((k) => [k, b[k]]), ...(b.react ?? []).map((r, i) => [`react[${i}]`, r])]) {
     (x?.combos ?? []).forEach((c, i) => {
       const where = `blocks.${key}.combos[${i}]`;

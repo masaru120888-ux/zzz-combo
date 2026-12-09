@@ -43,9 +43,9 @@ export function CharacterGuidePanel({ chara }: { chara: Character }) {
         <div className="build-block">
           <h3>覚えておくこと</h3>
           <dl className="guide-res">
-            {guide.resources.map(([name, desc]) => (
-              <div key={name}>
-                <dt>{name}</dt>
+            {guide.resources.map(([name, desc], i) => (
+              <div key={i}>
+                <dt><RichText rich={name} layout={layout} /></dt>
                 <dd><RichText rich={desc} layout={layout} /></dd>
               </div>
             ))}

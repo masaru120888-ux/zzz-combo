@@ -42,7 +42,7 @@ export function characterGuide(parts: RotationParts, generic = !!parts.generic):
   return {
     generic,
     ...(parts.summary ? { summary: parts.summary } : {}),
-    resources: (parts.resources ?? []).map(([name, desc]): [string, Rich] => [name, parseGeneric(desc)]),
+    resources: (parts.resources ?? []).map(([name, desc]): [Rich, Rich] => [parseGeneric(name), parseGeneric(desc)]),
     sections: list.filter((s): s is GuideSection => !!s),
   };
 }

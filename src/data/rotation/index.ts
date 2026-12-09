@@ -35,6 +35,18 @@ import burnice from "./burnice.json";
 import caesar from "./caesar.json";
 import cecia from "./cecia.json";
 import chinatsu from "./chinatsu.json";
+import corin from "./corin.json";
+import dialyn from "./dialyn.json";
+import koleda from "./koleda.json";
+import lucia from "./lucia.json";
+import lucy from "./lucy.json";
+import manato from "./manato.json";
+import nangongyu from "./nangongyu.json";
+import nekomata from "./nekomata.json";
+import nicole from "./nicole.json";
+import orphie from "./orphie.json";
+import piper from "./piper.json";
+import promeia from "./promeia.json";
 import genericAttack from "./_generic-attack.json";
 import genericStun from "./_generic-stun.json";
 import genericSupport from "./_generic-support.json";
@@ -79,6 +91,18 @@ export const ROTATION_PARTS = [
   caesar,
   cecia,
   chinatsu,
+  corin,
+  dialyn,
+  koleda,
+  lucia,
+  lucy,
+  manato,
+  nangongyu,
+  nekomata,
+  nicole,
+  orphie,
+  piper,
+  promeia,
 ] as unknown as RotationParts[];
 
 // 部品が未登録のキャラの代わりに使う汎用部品
