@@ -64,6 +64,9 @@ export interface RotationBlock {
   short?: string;        // 「覚えるだけ版」に出す短い書き方
   combos?: ComboDef[];
 }
+export interface FieldBlock extends RotationBlock {
+  fightWith?: RoleKey;   // ブレイクまでは別の役割のキャラで戦い、自分は温存する(ヒューゴなど)
+}
 export interface OpenerBlock extends RotationBlock {
   order?: number;        // 小さいほど先(省略時50)
   exit?: ExitKind;
@@ -87,7 +90,7 @@ export interface ReactBlock {
 }
 export interface RotationBlocks {
   opener?: OpenerBlock;
-  field?: RotationBlock;
+  field?: FieldBlock;
   insert?: InsertBlock;
   offfield?: { steps: string[]; combos?: ComboDef[] };
   break?: BreakBlock;

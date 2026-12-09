@@ -13,6 +13,16 @@ import jufufu from "./jufufu.json";
 import panyinhu from "./panyinhu.json";
 import evelyn from "./evelyn.json";
 import astra from "./astra.json";
+import vivian from "./vivian.json";
+import yuzuha from "./yuzuha.json";
+import lighter from "./lighter.json";
+import hugo from "./hugo.json";
+import trigger from "./trigger.json";
+import zhuyuan from "./zhuyuan.json";
+import qingyi from "./qingyi.json";
+import seth from "./seth.json";
+import jane from "./jane.json";
+import harumasa from "./harumasa.json";
 import genericAttack from "./_generic-attack.json";
 import genericStun from "./_generic-stun.json";
 import genericSupport from "./_generic-support.json";
@@ -35,6 +45,16 @@ export const ROTATION_PARTS = [
   panyinhu,
   evelyn,
   astra,
+  vivian,
+  yuzuha,
+  lighter,
+  hugo,
+  trigger,
+  zhuyuan,
+  qingyi,
+  seth,
+  jane,
+  harumasa,
 ] as unknown as RotationParts[];
 
 // 部品が未登録のキャラの代わりに使う汎用部品

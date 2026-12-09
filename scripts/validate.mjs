@@ -135,6 +135,7 @@ for (const file of rotFiles) {
   if (!ROLE_KEYS.includes(p.defaultRole)) err(at, `defaultRole が不正: "${p.defaultRole}" (${ROLE_KEYS.join("/")})`);
   const b = p.blocks ?? {};
   if (!p.blocks) err(at, "blocks がありません");
+  if (b.field?.fightWith != null && !ROLE_KEYS.includes(b.field.fightWith)) err(at, `blocks.field.fightWith が不正: "${b.field.fightWith}"`);
   const texts = [];
   const add = (where, t) => typeof t === "string" && t && texts.push([where, t]);
   for (const key of ["opener", "field", "insert", "offfield", "break"]) {

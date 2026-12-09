@@ -2,7 +2,7 @@
 // 編成の回し方(composeRotation)と同じデータを、パーティ無しの書き方(〈メイン〉など)で出す
 import type { BreakBlock, ChainUse, ComboDef, RotationParts } from "../../data/types";
 import { comboView } from "./compose";
-import { parseGeneric } from "./tokens";
+import { parseGeneric, ROLE_LABEL } from "./tokens";
 import type { CharacterGuide, ComboView, GuideKey, GuideSection } from "./types";
 
 const CHAIN_LEAD: Record<ChainUse, string> = {
@@ -28,7 +28,12 @@ export function characterGuide(parts: RotationParts, generic = !!parts.generic):
   const b = parts.blocks ?? {};
   const list: (GuideSection | null)[] = [
     section("opener", "戦闘が始まったら", b.opener),
-    section("field", "ブレイクまで（出場中）", b.field),
+    section(
+      "field",
+      b.field?.fightWith ? "ブレイクまで" : "ブレイクまで（出場中）",
+      b.field,
+      b.field?.fightWith ? `ブレイクまでは${ROLE_LABEL[b.field.fightWith]}役のキャラで戦い、このキャラは温存する` : undefined,
+    ),
     section("insert", b.insert?.trigger ? `差し込む：${b.insert.trigger}` : "差し込むとき", b.insert, b.insert?.exitText),
     section("offfield", "控えにいる間", b.offfield),
     section("break", "ブレイクしたら", b.break, b.break ? breakLead(b.break) : undefined),

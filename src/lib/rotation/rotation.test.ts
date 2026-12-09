@@ -360,6 +360,23 @@ describe("場面ごとのコンボ", () => {
     ]);
   });
 
+  it("field.fightWith: ブレイクまではブレイク役で戦い、メインは温存して連携の最後に出る(ヒューゴ)", () => {
+    const r = compose({ members: ["lycaon", "lighter", "hugo"] })!;
+    const field = lines(phase(r, "field").items);
+    expect(field[0]).toBe("基本はライカンで戦う");
+    expect(field).toContain("ヒューゴは温存");
+    // ライトはライカンから差し込み、ライカンに戻る
+    expect(field).toContain("R1でライトに交代");
+    expect(field).toContain("L1でライカンに交代");
+    expect(strip(cheatText(r, "開幕"))).toBe(strip("ライカン △"));
+    expect(cheatText(r, "ふだん").startsWith("ライカン")).toBe(true);
+    const br = lines(phase(r, "break").items);
+    expect(br).toContain("連携でヒューゴを選ぶ L1/R1");
+    // おすすめの並びは「開幕のあるキャラ → ブレイクまで戦うキャラ → 温存するメイン」
+    // (ヒューゴ・ライト・ライカンの並びでは、最初のブレイク役=ライトが戦い、ライカンの開幕が先)
+    expect(recommendOrder(buildMembers({ members: ["hugo", "lighter", "lycaon"] }))).toEqual([2, 1, 0]);
+  });
+
   it("キャラ詳細では場面ごとにまとめ、役割名のまま出す", () => {
     const robin = ROTATION_PARTS.find((p) => p.id === "robin")!;
     const g = characterGuide(robin);
