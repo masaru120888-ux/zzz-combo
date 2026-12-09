@@ -1,0 +1,97 @@
+{
+  "id": "corin",
+  "core": {
+    "stat": "会心ダメージ重視",
+    "headline": "カリンは会心ダメージ重視のビルドがおすすめ",
+    "target": "会心ダメージ 150%以上",
+    "why": "目安(GameWith)",
+    "level": "目標"
+  },
+  "build": {
+    "wEngine": "鋼の肉球",
+    "discs": {
+      "four": [
+        "獣牙のヘヴィメタル"
+      ],
+      "two": [
+        "ウッドペッカー・エレクトロ"
+      ]
+    },
+    "main": {
+      "4": [
+        "会心率",
+        "会心ダメージ"
+      ],
+      "5": [
+        "物理属性ダメージ",
+        "攻撃力"
+      ],
+      "6": [
+        "攻撃力"
+      ]
+    },
+    "sub": "会心ダメージ≧会心率＞攻撃力"
+  },
+  "partners": [
+    {
+      "id": "lycaon",
+      "name": "ライカン",
+      "reason": "同陣営で追加能力発動可能 / 圧倒的ブレイク性能でカリンを活かしやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "rina",
+      "name": "リナ",
+      "reason": "同陣営で追加能力発動可能 / 持続長めの貫通バフが嬉しい / 人数多めの電気で3枠目候補も多い",
+      "site": "GameWith"
+    },
+    {
+      "id": "piper",
+      "name": "パイパー",
+      "reason": "同属性で追加能力発動可能 / 畏縮の状態異常効果でブレイクも狙える / 混沌とブレイクを両立可能",
+      "site": "GameWith"
+    },
+    {
+      "id": "lucy",
+      "name": "ルーシー",
+      "site": "Game8"
+    },
+    {
+      "id": "qingyi",
+      "name": "青衣",
+      "site": "Game8"
+    },
+    {
+      "id": "caesar",
+      "name": "シーザー",
+      "site": "Game8"
+    },
+    {
+      "id": "burnice",
+      "name": "バーニス",
+      "site": "Game8"
+    }
+  ],
+  "ability": {
+    "name": "お掃除ヘルパー",
+    "cond": "チームに自身と同じ属性または同じ陣営のメンバーがいる時に発動",
+    "effect": "カリンの攻撃がブレイク状態の敵に命中した時、自身の与ダメージが35%アップする。",
+    "any": {
+      "sameAttr": true,
+      "sameFaction": true
+    }
+  },
+  "rules": [],
+  "sources": [
+    [
+      "GameWith カリン",
+      "https://gamewith.jp/zenless/455324"
+    ],
+    [
+      "Game8 カリン",
+      "https://game8.jp/zenless/607798"
+    ]
+  ],
+  "sourceDate": "2026-12-09",
+  "verified": false
+}

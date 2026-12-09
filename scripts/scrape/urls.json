@@ -1,0 +1,297 @@
+{
+ "alice": {
+  "name": "アリス",
+  "gameWith": "https://gamewith.jp/zenless/502052",
+  "game8": "https://game8.jp/zenless/682697"
+ },
+ "anby": {
+  "name": "アンビー",
+  "gameWith": "https://gamewith.jp/zenless/455335",
+  "game8": "https://game8.jp/zenless/607757"
+ },
+ "anby0": {
+  "name": "0号・アンビー",
+  "gameWith": "https://gamewith.jp/zenless/482934",
+  "game8": "https://game8.jp/zenless/665676"
+ },
+ "anton": {
+  "name": "アンドー",
+  "gameWith": "https://gamewith.jp/zenless/455331",
+  "game8": "https://game8.jp/zenless/607797"
+ },
+ "aria": {
+  "name": "アリア",
+  "gameWith": "https://gamewith.jp/zenless/538068",
+  "game8": "https://game8.jp/zenless/754122"
+ },
+ "astra": {
+  "name": "アストラ",
+  "gameWith": "https://gamewith.jp/zenless/478723",
+  "game8": "https://game8.jp/zenless/658087"
+ },
+ "banyue": {
+  "name": "盤岳",
+  "gameWith": "https://gamewith.jp/zenless/522956",
+  "game8": "https://game8.jp/zenless/723895"
+ },
+ "ben": {
+  "name": "ベン",
+  "gameWith": "https://gamewith.jp/zenless/455329",
+  "game8": "https://game8.jp/zenless/607796"
+ },
+ "billy": {
+  "name": "ビリー",
+  "gameWith": "https://gamewith.jp/zenless/455334",
+  "game8": "https://game8.jp/zenless/607806"
+ },
+ "burnice": {
+  "name": "バーニス",
+  "gameWith": "https://gamewith.jp/zenless/459534",
+  "game8": "https://game8.jp/zenless/632431"
+ },
+ "caesar": {
+  "name": "シーザー",
+  "gameWith": "https://gamewith.jp/zenless/459484",
+  "game8": "https://game8.jp/zenless/632404"
+ },
+ "cecia": {
+  "name": "「シード」",
+  "gameWith": "https://gamewith.jp/zenless/511371",
+  "game8": "https://game8.jp/zenless/682594"
+ },
+ "chinatsu": {
+  "name": "千夏",
+  "gameWith": "https://gamewith.jp/zenless/538067",
+  "game8": "https://game8.jp/zenless/754094"
+ },
+ "corin": {
+  "name": "カリン",
+  "gameWith": "https://gamewith.jp/zenless/455324",
+  "game8": "https://game8.jp/zenless/607798"
+ },
+ "dialyn": {
+  "name": "ダイアリン",
+  "gameWith": "https://gamewith.jp/zenless/522882",
+  "game8": "https://game8.jp/zenless/723896"
+ },
+ "ellen": {
+  "name": "エレン",
+  "gameWith": "https://gamewith.jp/zenless/455323",
+  "game8": "https://game8.jp/zenless/607800"
+ },
+ "evelyn": {
+  "name": "イヴリン",
+  "gameWith": "https://gamewith.jp/zenless/478773",
+  "game8": "https://game8.jp/zenless/658501"
+ },
+ "grace": {
+  "name": "月城柳",
+  "gameWith": "https://gamewith.jp/zenless/464499",
+  "game8": "https://game8.jp/zenless/640231"
+ },
+ "harumasa": {
+  "name": "浅羽悠真",
+  "gameWith": "https://gamewith.jp/zenless/457556",
+  "game8": "https://game8.jp/zenless/651182"
+ },
+ "hugo": {
+  "name": "ヒューゴ",
+  "gameWith": "https://gamewith.jp/zenless/489300",
+  "game8": "https://game8.jp/zenless/666110"
+ },
+ "jane": {
+  "name": "ジェーン",
+  "gameWith": "https://gamewith.jp/zenless/457229",
+  "game8": "https://game8.jp/zenless/625565"
+ },
+ "jufufu": {
+  "name": "橘福福",
+  "gameWith": "https://gamewith.jp/zenless/493825",
+  "game8": "https://game8.jp/zenless/676195"
+ },
+ "koleda": {
+  "name": "クレタ",
+  "gameWith": "https://gamewith.jp/zenless/455332",
+  "game8": "https://game8.jp/zenless/607803"
+ },
+ "lighter": {
+  "name": "ライト",
+  "gameWith": "https://gamewith.jp/zenless/464584",
+  "game8": "https://game8.jp/zenless/640274"
+ },
+ "lucia": {
+  "name": "リュシア",
+  "gameWith": "https://gamewith.jp/zenless/514875",
+  "game8": "https://game8.jp/zenless/712532"
+ },
+ "lucy": {
+  "name": "ルーシー",
+  "gameWith": "https://gamewith.jp/zenless/455321",
+  "game8": "https://game8.jp/zenless/622470"
+ },
+ "lycaon": {
+  "name": "ライカン",
+  "gameWith": "https://gamewith.jp/zenless/455326",
+  "game8": "https://game8.jp/zenless/607802"
+ },
+ "manato": {
+  "name": "狛野真斗",
+  "gameWith": "https://gamewith.jp/zenless/514876",
+  "game8": "https://game8.jp/zenless/695655"
+ },
+ "miyabi": {
+  "name": "星見雅",
+  "gameWith": "https://gamewith.jp/zenless/456806",
+  "game8": "https://game8.jp/zenless/619923"
+ },
+ "nangongyu": {
+  "name": "南宮羽",
+  "gameWith": "https://gamewith.jp/zenless/544884",
+  "game8": "https://game8.jp/zenless/758209"
+ },
+ "nekomata": {
+  "name": "猫又",
+  "gameWith": "https://gamewith.jp/zenless/455333",
+  "game8": "https://game8.jp/zenless/607805"
+ },
+ "nicole": {
+  "name": "ニコ",
+  "gameWith": "https://gamewith.jp/zenless/455336",
+  "game8": "https://game8.jp/zenless/607758"
+ },
+ "norma": {
+  "name": "ノルムー",
+  "gameWith": "https://gamewith.jp/zenless/550733",
+  "game8": "https://game8.jp/zenless/760639"
+ },
+ "orphie": {
+  "name": "オルペウス",
+  "gameWith": "https://gamewith.jp/zenless/511491",
+  "game8": "https://game8.jp/zenless/695654"
+ },
+ "panyinhu": {
+  "name": "潘引壺",
+  "gameWith": "https://gamewith.jp/zenless/495253",
+  "game8": "https://game8.jp/zenless/682680"
+ },
+ "piper": {
+  "name": "パイパー",
+  "gameWith": "https://gamewith.jp/zenless/455320",
+  "game8": "https://game8.jp/zenless/622469"
+ },
+ "promeia": {
+  "name": "プロメイア",
+  "gameWith": "https://gamewith.jp/zenless/551847",
+  "game8": "https://game8.jp/zenless/760627"
+ },
+ "pulchra": {
+  "name": "プルクラ",
+  "gameWith": "https://gamewith.jp/zenless/482935",
+  "game8": "https://game8.jp/zenless/665675"
+ },
+ "pyrois": {
+  "name": "ピュロイス",
+  "gameWith": "https://gamewith.jp/zenless/559151",
+  "game8": "https://game8.jp/zenless/781979"
+ },
+ "qingyi": {
+  "name": "青衣",
+  "gameWith": "https://gamewith.jp/zenless/456216",
+  "game8": "https://game8.jp/zenless/623185"
+ },
+ "rina": {
+  "name": "リナ",
+  "gameWith": "https://gamewith.jp/zenless/455325",
+  "game8": "https://game8.jp/zenless/607799"
+ },
+ "robin": {
+  "name": "ロビン",
+  "gameWith": "https://gamewith.jp/zenless/582696",
+  "game8": "https://game8.jp/zenless/835813"
+ },
+ "roxy": {
+  "name": "ロクシー",
+  "gameWith": "https://gamewith.jp/zenless/560618",
+  "game8": "https://game8.jp/zenless/783049"
+ },
+ "seed": {
+  "name": "シーシィア",
+  "gameWith": "https://gamewith.jp/zenless/545038",
+  "game8": "https://game8.jp/zenless/760629"
+ },
+ "seth": {
+  "name": "セス",
+  "gameWith": "https://gamewith.jp/zenless/457153",
+  "game8": "https://game8.jp/zenless/625560"
+ },
+ "soldier11": {
+  "name": "「11号」",
+  "gameWith": "https://gamewith.jp/zenless/455328",
+  "game8": "https://game8.jp/zenless/607804"
+ },
+ "soukaku": {
+  "name": "蒼角",
+  "gameWith": "https://gamewith.jp/zenless/455327",
+  "game8": "https://game8.jp/zenless/607795"
+ },
+ "spbilly": {
+  "name": "スターライト",
+  "gameWith": "https://gamewith.jp/zenless/551848",
+  "game8": "https://game8.jp/zenless/775242"
+ },
+ "sunbringer": {
+  "name": "サンブリンガー",
+  "gameWith": "https://gamewith.jp/zenless/560579",
+  "game8": "https://game8.jp/zenless/783042"
+ },
+ "trigger": {
+  "name": "「トリガー」",
+  "gameWith": "https://gamewith.jp/zenless/482972",
+  "game8": "https://game8.jp/zenless/665774"
+ },
+ "verlina": {
+  "name": "ヴェリナ",
+  "gameWith": "https://gamewith.jp/zenless/550723",
+  "game8": "https://game8.jp/zenless/760640"
+ },
+ "vivian": {
+  "name": "ビビアン",
+  "gameWith": "https://gamewith.jp/zenless/488727",
+  "game8": "https://game8.jp/zenless/673769"
+ },
+ "yanagi": {
+  "name": "グレース",
+  "gameWith": "https://gamewith.jp/zenless/455330",
+  "game8": "https://game8.jp/zenless/607801"
+ },
+ "yeshunguang": {
+  "name": "葉瞬光",
+  "gameWith": "https://gamewith.jp/zenless/525771",
+  "game8": "https://game8.jp/zenless/682698"
+ },
+ "yidhari": {
+  "name": "イドリー",
+  "gameWith": "https://gamewith.jp/zenless/514877",
+  "game8": "https://game8.jp/zenless/712545"
+ },
+ "yixuan": {
+  "name": "儀玄",
+  "gameWith": "https://gamewith.jp/zenless/493803",
+  "game8": "https://game8.jp/zenless/681363"
+ },
+ "yuzuha": {
+  "name": "浮波柚葉",
+  "gameWith": "https://gamewith.jp/zenless/502024",
+  "game8": "https://game8.jp/zenless/682694"
+ },
+ "zao": {
+  "name": "照",
+  "gameWith": "https://gamewith.jp/zenless/525762",
+  "game8": "https://game8.jp/zenless/682685"
+ },
+ "zhuyuan": {
+  "name": "朱鳶",
+  "gameWith": "https://gamewith.jp/zenless/455322",
+  "game8": "https://game8.jp/zenless/609201"
+ }
+}

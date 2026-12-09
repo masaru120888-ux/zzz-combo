@@ -6,7 +6,8 @@
   "attr": "風",
   "role": "撃破",
   "color": "#2fc9a4",
-  "metaVerified": false,
-  "note": "回し方シミュレーター用に追加。属性・特性・陣営は攻略サイト(gabbutz・GameWith)の記載のみで未確認。アイコン無し",
+  "image": "/chars/roxy.jpg",
+  "metaVerified": true,
+  "note": "回し方シミュレーター用に追加。陣営は公式サイト、属性・特性は Game8 で確認(2026-12-09)",
   "combos": []
 }

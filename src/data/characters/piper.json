@@ -7,7 +7,6 @@
   "role": "異常",
   "color": "#ffc82e",
   "image": "/chars/piper.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認(公式サイト動画より抽出)",
+  "metaVerified": true,
   "combos": []
 }

@@ -7,7 +7,6 @@
   "role": "異常",
   "color": "#ffc82e",
   "image": "/chars/alice.jpg",
-  "metaVerified": false,
-  "note": "アイコン照合が未確認",
+  "metaVerified": true,
   "combos": []
 }

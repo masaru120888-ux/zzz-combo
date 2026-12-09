@@ -1,0 +1,118 @@
+{
+  "id": "lucia",
+  "core": {
+    "stat": "HP重視",
+    "headline": "リュシアはHP重視のビルドがおすすめ",
+    "target": "開幕HP 24,000",
+    "why": "透徹力のバフ効果が最大になる",
+    "level": "必須"
+  },
+  "targets": [
+    [
+      "HP",
+      "24240"
+    ]
+  ],
+  "targetNote": "開幕ステータス",
+  "build": {
+    "wEngine": "炉で歌い上げられる夢",
+    "discs": {
+      "four": [
+        "月光騎士の讃歌"
+      ],
+      "two": [
+        "雲嶽は我に似たり"
+      ]
+    },
+    "main": {
+      "4": [
+        "HP"
+      ],
+      "5": [
+        "HP"
+      ],
+      "6": [
+        "HP"
+      ]
+    },
+    "sub": "HP%＞HP実数＞攻撃%"
+  },
+  "partners": [
+    {
+      "id": "yixuan",
+      "name": "儀玄",
+      "reason": "リュシアのバフを全て活かせる / 操作キャラとして長時間戦闘が可能 / お互いの追加能力を発動できる",
+      "site": "GameWith"
+    },
+    {
+      "id": "yidhari",
+      "name": "イドリー",
+      "reason": "リュシアのバフを全て活かせる / エーテルベールが好相性 / お互いの追加能力を発動できる",
+      "site": "GameWith"
+    },
+    {
+      "id": "banyue",
+      "name": "盤岳",
+      "reason": "リュシアのバフを全て活かせる / HPバフでさらに高火力に / お互いの追加能力を発動できる",
+      "site": "GameWith"
+    },
+    {
+      "id": "manato",
+      "name": "狛野真斗",
+      "reason": "リュシアのバフを全て活かせる / 回復で真斗の自傷をカバー / お互いの追加能力を発動できる",
+      "site": "GameWith"
+    },
+    {
+      "id": "spbilly",
+      "name": "スターライト",
+      "reason": "リュシアのバフを全て活かせる / バフと回復で立ち回り強化 / お互いの追加能力を発動できる",
+      "site": "GameWith"
+    },
+    {
+      "id": "norma",
+      "name": "ノルムー",
+      "reason": "控えからも活躍可能な撃破キャラ / アタッカーの出場時間を長時間確保 / 透徹力バフを自身の攻撃力に変換",
+      "site": "GameWith"
+    },
+    {
+      "id": "jufufu",
+      "name": "橘福福",
+      "site": "Game8"
+    }
+  ],
+  "ability": {
+    "name": "長夜の詩篇",
+    "cond": "チームに[命破]または[撃破]のメンバーがいる時に発動",
+    "effect": "「破暗」状態を付与する時、追加で会心ダメージ+30%の効果を付与する。",
+    "any": {
+      "spec": [
+        "命破",
+        "撃破"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "kind": "buff",
+      "match": {
+        "spec": [
+          "命破"
+        ]
+      },
+      "text": "命破キャラのサポートに特化(透徹力バフ・最大HPバフ)",
+      "from": "GameWith"
+    }
+  ],
+  "sources": [
+    [
+      "GameWith リュシア",
+      "https://gamewith.jp/zenless/514875"
+    ],
+    [
+      "Game8 リュシア",
+      "https://game8.jp/zenless/712532"
+    ]
+  ],
+  "sourceDate": "2026-12-09",
+  "verified": false
+}

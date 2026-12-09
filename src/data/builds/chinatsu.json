@@ -1,0 +1,148 @@
+{
+  "id": "chinatsu",
+  "core": {
+    "stat": "攻撃力重視",
+    "headline": "千夏は攻撃力重視のビルドがおすすめ",
+    "target": "開幕攻撃力 3,500",
+    "why": "攻撃力重視。千夏は開幕攻撃力にだけ注意(Game8)",
+    "level": "目標"
+  },
+  "targets": [
+    [
+      "攻撃力",
+      "3500"
+    ]
+  ],
+  "targetNote": "開幕ステータス",
+  "build": {
+    "wEngine": "想いが織りなす歌",
+    "discs": {
+      "four": [
+        "月光騎士の讃歌"
+      ],
+      "two": [
+        "静寂のアストラ"
+      ]
+    },
+    "main": {
+      "4": [
+        "攻撃力"
+      ],
+      "5": [
+        "攻撃力"
+      ],
+      "6": [
+        "エネルギー自動回復"
+      ]
+    },
+    "sub": "攻撃力%＞攻撃力実数"
+  },
+  "partners": [
+    {
+      "id": "aria",
+      "name": "アリア",
+      "reason": "弱体倍率UPを活かせる異常キャラ / エーテルベールで応援エネルギー回収 / 協力攻撃でお互いの火力UP",
+      "site": "GameWith"
+    },
+    {
+      "id": "nangongyu",
+      "name": "南宮羽",
+      "reason": "同陣営の撃破キャラ / ブレイク弱体倍率を大幅UP可能 / 協力攻撃でお互いの火力UP",
+      "site": "GameWith"
+    },
+    {
+      "id": "yeshunguang",
+      "name": "葉瞬光",
+      "reason": "エーテルベールで青溟剣勢獲得 / ブレイク不要でねこにらみ発動回数UP / バフのおかげで貫通率を上げる余裕も",
+      "site": "GameWith"
+    },
+    {
+      "id": "evelyn",
+      "name": "イヴリン",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "harumasa",
+      "name": "浅羽悠真",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "zhuyuan",
+      "name": "朱鳶",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "ellen",
+      "name": "エレン",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "corin",
+      "name": "カリン",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "soldier11",
+      "name": "「11号」",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "billy",
+      "name": "ビリー",
+      "reason": "バフ＋弱体倍率UPが好相性 / 千夏の出場時間が短く運用しやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "miyabi",
+      "name": "星見雅",
+      "site": "Game8"
+    },
+    {
+      "id": "dialyn",
+      "name": "ダイアリン",
+      "site": "Game8"
+    }
+  ],
+  "ability": {
+    "name": "白昼夢の対位法",
+    "cond": "チームに[強攻]または自身と同じ陣営のメンバーがいる時に発動",
+    "effect": "「エーテルベール・妄想協奏曲」の効果を受けているメンバーの攻撃が敵に命中した時、ターゲットのブレイク弱体倍率+30%、継続時間40秒。 千夏がフィールドに入場した時、エネルギーを15Pt回復する。「探査モード」において、この効果は180秒に1回のみ発動可能。",
+    "any": {
+      "spec": [
+        "強攻"
+      ],
+      "sameFaction": true
+    }
+  },
+  "rules": [
+    {
+      "kind": "buff",
+      "match": {
+        "spec": [
+          "強攻",
+          "異常"
+        ]
+      },
+      "text": "強攻と異常アタッカー全般と相性◯",
+      "from": "Game8"
+    }
+  ],
+  "sources": [
+    [
+      "GameWith 千夏",
+      "https://gamewith.jp/zenless/538067"
+    ],
+    [
+      "Game8 千夏",
+      "https://game8.jp/zenless/754094"
+    ]
+  ],
+  "sourceDate": "2026-12-09",
+  "verified": false
+}

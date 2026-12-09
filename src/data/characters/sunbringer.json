@@ -6,7 +6,8 @@
   "attr": "燎源",
   "role": "鋭御",
   "color": "#ff6a2b",
-  "metaVerified": false,
-  "note": "回し方シミュレーター用に追加。属性・特性・陣営は攻略サイト(GameWith・gabbutz・MINTPARM)の記載のみで未確認。陣営名は既存の「ロスカリファ外務計策局」と同じか要確認。アイコン無し",
+  "image": "/chars/sunbringer.jpg",
+  "metaVerified": true,
+  "note": "回し方シミュレーター用に追加。陣営「ロスカリファ」は公式サイト、属性・特性は Game8 で確認(2026-12-09)。ノルムーの「外務計策局」とは別陣営",
   "combos": []
 }

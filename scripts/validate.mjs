@@ -97,9 +97,50 @@ for (const file of files) {
   if (!indexSrc.includes(`./${file}`)) err(file, "characters/index.ts にimportされていません");
 }
 
+// ───────── 理想ステータス・相性(src/data/builds) ─────────
+const BUILD_DIR = join(DIR, "../builds");
+const charIds = new Set(files.map((f) => f.replace(/\.json$/, "")));
+const buildFiles = existsSync(BUILD_DIR) ? readdirSync(BUILD_DIR).filter((f) => f.endsWith(".json")) : [];
+const buildIndex = existsSync(join(BUILD_DIR, "index.ts")) ? readFileSync(join(BUILD_DIR, "index.ts"), "utf8") : "";
+for (const file of buildFiles) {
+  const at = `builds/${file}`;
+  let b;
+  try {
+    b = JSON.parse(readFileSync(join(BUILD_DIR, file), "utf8"));
+  } catch (e) {
+    err(at, `JSONとして読めません: ${e.message}`);
+    continue;
+  }
+  if (file !== `${b.id}.json`) err(at, `ファイル名と id が不一致 ("${b.id}")`);
+  if (!charIds.has(b.id)) err(at, `キャラが存在しません: "${b.id}"`);
+  if (!buildIndex.includes(`./${file}`)) err(at, "builds/index.ts にimportされていません");
+  if (!Array.isArray(b.sources) || b.sources.length === 0) err(at, "sources(出典)がありません");
+  for (const s of b.sources ?? []) {
+    if (!Array.isArray(s) || !s[0] || !/^https:\/\//.test(s[1] ?? "")) err(at, `sources は [名前, https://…]: ${JSON.stringify(s)}`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.sourceDate ?? "")) err(at, `sourceDate は "YYYY-MM-DD" 形式: "${b.sourceDate}"`);
+  if (typeof b.verified !== "boolean") err(at, "verified は true/false で指定");
+  if (!b.core?.stat) err(at, "core.stat が未記入です");
+  if (b.core?.target && !["必須", "目標"].includes(b.core.level)) err(at, `core.level は 必須/目標: "${b.core.level}"`);
+  for (const p of b.partners ?? []) {
+    if (p.id && !charIds.has(p.id)) err(at, `partners に存在しないキャラid: "${p.id}"`);
+    if (!["GameWith", "Game8"].includes(p.site)) err(at, `partners.site が不正: "${p.site}"`);
+  }
+  for (const s of b.ability?.any?.spec ?? []) if (!ROLES.includes(s)) err(at, `ability.any.spec が不正: "${s}"`);
+  for (const r of b.rules ?? []) {
+    if (!["buff", "good", "bad"].includes(r.kind)) err(at, `rules.kind が不正: "${r.kind}"`);
+    for (const s of r.match?.spec ?? []) if (!ROLES.includes(s)) err(at, `rules.match.spec が不正: "${s}"`);
+    for (const a of r.match?.attr ?? []) if (!ATTRS.includes(a)) err(at, `rules.match.attr が不正: "${a}"`);
+    if (!r.text) err(at, "rules.text が未記入です");
+  }
+}
+for (const id of charIds) {
+  if (buildFiles.length && !buildFiles.includes(`${id}.json`)) err(`builds/${id}.json`, "理想ステータス・相性のデータがありません");
+}
+
 if (errors.length > 0) {
   console.error(`✗ バリデーション失敗 (${errors.length}件)\n`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`✓ ${files.length}キャラ分のJSONをチェック、問題なし`);
+console.log(`✓ ${files.length}キャラ分のJSONと${buildFiles.length}件のビルドデータをチェック、問題なし`);

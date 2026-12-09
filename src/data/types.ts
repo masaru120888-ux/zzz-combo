@@ -146,3 +146,54 @@ export interface RotationParts {
   sourceDate: string;
   verified: boolean;
 }
+
+// ───────── 理想ステータス・相性(src/data/builds/<id>.json) ─────────
+// scripts/scrape で GameWith・Game8 から採取。全件 verified: false
+
+// 追加能力の発動条件。どれか1つでも満たせば発動
+export interface AbilityCond {
+  spec?: Role[];           // この特性の仲間
+  sameAttr?: boolean;      // 自身と同じ属性の仲間
+  sameFaction?: boolean;   // 自身と同じ陣営の仲間
+  other?: string;          // 自動では判定できない条件(『パリィ支援』を発動できる仲間 など)
+}
+
+// 特性・属性への相性。match はキー同士が AND、配列の中は OR
+export interface AffinityRule {
+  kind: "buff" | "good" | "bad";  // バフを配る / 組むと強い / 相性が悪い
+  match: { spec?: Role[]; attr?: Attr[] };
+  text: string;
+  from: "ability" | "GameWith" | "Game8";
+}
+
+export interface BuildPartner {
+  id?: string;             // アプリに居ないキャラは名前だけ
+  name: string;
+  reason?: string;
+  site: "GameWith" | "Game8";
+}
+
+export interface CharacterBuild {
+  id: string;
+  core: {
+    stat: string;          // コンセプトを発動するステータス(「開幕HP重視」など)
+    headline: string;      // 出典の見出し
+    target?: string;       // 強調表示する目標(「開幕最大HP 26,000以上」)
+    why?: string;
+    level?: "必須" | "目標";
+  };
+  targets?: [string, string][];   // 目標ステータス [ステータス, 値]
+  targetNote?: string;
+  build: {
+    wEngine: string | null;
+    discs: { four: string[]; two: string[] };
+    main: Record<"4" | "5" | "6", string[]>;
+    sub: string;
+  };
+  partners: BuildPartner[];
+  ability: { name: string; cond: string; effect: string; any: AbilityCond };
+  rules: AffinityRule[];
+  sources: [string, string][];
+  sourceDate: string;
+  verified: boolean;
+}
