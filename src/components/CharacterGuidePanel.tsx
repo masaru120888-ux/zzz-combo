@@ -43,10 +43,10 @@ export function CharacterGuidePanel({ chara }: { chara: Character }) {
         <div className="build-block">
           <h3>覚えておくこと</h3>
           <dl className="guide-res">
-            {guide.resources.map(([name, desc]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{desc}</dd>
+            {guide.resources.map(([name, desc], i) => (
+              <div key={i}>
+                <dt><RichText rich={name} layout={layout} /></dt>
+                <dd><RichText rich={desc} layout={layout} /></dd>
               </div>
             ))}
           </dl>
@@ -55,8 +55,8 @@ export function CharacterGuidePanel({ chara }: { chara: Character }) {
 
       {guide.sections.map((s, i) => (
         <div key={i} className="scene" style={{ "--scene-color": SCENE_COLOR[s.key] } as React.CSSProperties}>
-          <h3 className="scene-title">{s.title}</h3>
-          {s.lead && <p className="scene-lead">{s.lead}</p>}
+          <h3 className="scene-title"><RichText rich={s.title} layout={layout} /></h3>
+          {s.lead && <p className="scene-lead"><RichText rich={s.lead} layout={layout} /></p>}
           {s.steps.length > 0 && (
             <ul className="scene-steps">
               {s.steps.map((st, j) => (

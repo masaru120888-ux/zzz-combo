@@ -76,8 +76,8 @@ export type GuideKey = "opener" | "field" | "insert" | "offfield" | "break" | "r
 
 export interface GuideSection {
   key: GuideKey;
-  title: string;   // 戦闘が始まったら / ブレイクまで / … / こんな時は の条件
-  lead?: string;   // 補足(連携での扱いなど)
+  title: Rich;     // 戦闘が始まったら / ブレイクまで / … / こんな時は の条件(トークン可)
+  lead?: Rich;     // 補足(連携での扱いなど)
   steps: Rich[];
   combos: ComboView[];
 }
@@ -85,6 +85,6 @@ export interface GuideSection {
 export interface CharacterGuide {
   generic: boolean;           // 汎用部品(このキャラ専用ではない)
   summary?: string;
-  resources: [string, string][];
+  resources: [Rich, Rich][];     // [名前, 説明](どちらもトークン可)
   sections: GuideSection[];
 }

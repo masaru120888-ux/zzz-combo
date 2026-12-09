@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { CHARACTERS, findCharacter } from "../../data/characters";
 import { findRotationParts, GENERIC_PARTS, ROTATION_PARTS } from "../../data/rotation";
 import type { RotationParts, Team } from "../../data/types";
@@ -185,16 +185,27 @@ describe("1人編成・空き枠", () => {
 });
 
 describe("部品が未登録のキャラ", () => {
-  // データを足しても試験が壊れないよう、まだ部品が無いキャラを特性から選ぶ
-  const unregistered = (role: string) => {
-    const c = CHARACTERS.find((x) => x.role === role && !findRotationParts(x.id));
-    if (!c) throw new Error(`部品が未登録の${role}キャラがいない`);
+  // 全キャラ登録済みなので、特性ごとに1人ずつ部品を一時的に外して試す
+  const pick = (role: string) => {
+    const c = CHARACTERS.find((x) => x.role === role);
+    if (!c) throw new Error(`${role}のキャラがいない`);
     return c;
   };
-  const atk = unregistered("強攻");
-  const stun = unregistered("撃破");
-  const sup = unregistered("支援");
-  const def = unregistered("防護");
+  const atk = pick("強攻");
+  const stun = pick("撃破");
+  const sup = pick("支援");
+  const def = pick("防護");
+  const removed: RotationParts[] = [];
+  beforeAll(() => {
+    for (const c of [atk, stun, sup, def]) {
+      const i = ROTATION_PARTS.findIndex((p) => p.id === c.id);
+      if (i >= 0) removed.push(...ROTATION_PARTS.splice(i, 1));
+    }
+    expect([atk, stun, sup, def].every((c) => !findRotationParts(c.id))).toBe(true);
+  });
+  afterAll(() => {
+    ROTATION_PARTS.push(...removed);
+  });
 
   it("特性から汎用部品に置き換わる", () => {
     const ms = buildMembers({ members: [atk.id, stun.id, sup.id, def.id] });
@@ -360,18 +371,35 @@ describe("場面ごとのコンボ", () => {
     ]);
   });
 
+  it("field.fightWith: ブレイクまではブレイク役で戦い、メインは温存して連携の最後に出る(ヒューゴ)", () => {
+    const r = compose({ members: ["lycaon", "lighter", "hugo"] })!;
+    const field = lines(phase(r, "field").items);
+    expect(field[0]).toBe("基本はライカンで戦う");
+    expect(field).toContain("ヒューゴは温存");
+    // ライトはライカンから差し込み、ライカンに戻る
+    expect(field).toContain("R1でライトに交代");
+    expect(field).toContain("L1でライカンに交代");
+    expect(strip(cheatText(r, "開幕"))).toBe(strip("ライカン △"));
+    expect(cheatText(r, "ふだん").startsWith("ライカン")).toBe(true);
+    const br = lines(phase(r, "break").items);
+    expect(br).toContain("連携でヒューゴを選ぶ L1/R1");
+    // おすすめの並びは「開幕のあるキャラ → ブレイクまで戦うキャラ → 温存するメイン」
+    // (ヒューゴ・ライト・ライカンの並びでは、最初のブレイク役=ライトが戦い、ライカンの開幕が先)
+    expect(recommendOrder(buildMembers({ members: ["hugo", "lighter", "lycaon"] }))).toEqual([2, 1, 0]);
+  });
+
   it("キャラ詳細では場面ごとにまとめ、役割名のまま出す", () => {
     const robin = ROTATION_PARTS.find((p) => p.id === "robin")!;
     const g = characterGuide(robin);
     expect(g.generic).toBe(false);
-    expect(g.sections.map((s) => s.title)).toEqual([
+    expect(g.sections.map((s) => richToText(s.title, "ps"))).toEqual([
       "戦闘が始まったら",
       "差し込む：シャインが120以上になったら",
       "控えにいる間",
       "ブレイクしたら",
       "敵の封殺スキルが当たる直前",
     ]);
-    expect(g.sections.find((s) => s.key === "break")!.lead).toBe("余裕があれば連携で挟む。シールドで与ダメ+20%");
+    expect(richToText(g.sections.find((s) => s.key === "break")!.lead!, "ps")).toBe("余裕があれば連携で挟む。シールドで与ダメ+20%");
     const react = g.sections.find((s) => s.key === "react")!;
     expect(richToText(react.steps[0], "ps")).toBe("R1/L1で〈このキャラ〉に交代 → カウンター支援で打ち消す（アクセント獲得）");
     expect(g.resources.length).toBeGreaterThan(0);
@@ -381,5 +409,12 @@ describe("場面ごとのコンボ", () => {
     const g = characterGuide(GENERIC_PARTS.attack);
     expect(g.generic).toBe(true);
     expect(g.sections.length).toBeGreaterThan(0);
+  });
+});
+
+describe("登録状況", () => {
+  it("全キャラに専用の部品がある", () => {
+    const missing = CHARACTERS.filter((c) => !findRotationParts(c.id)).map((c) => c.id);
+    expect(missing).toEqual([]);
   });
 });

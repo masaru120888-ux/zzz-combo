@@ -51,12 +51,18 @@ function pickRoles(M: PlacedMember[]): Partial<Record<RoleKey, PlacedMember>> & 
   };
 }
 
-// 開幕の順: メイン以外で opener を持つキャラを order 順、最後にメイン
-function openerSequence(M: PlacedMember[], main: PlacedMember): PlacedMember[] {
-  const seq = M.filter((m) => m !== main && block(m, "opener")).sort(
+// ブレイクまで戦うキャラ: ふつうはメイン。メインの field.fightWith の役割がいればそのキャラ(メインは温存)
+function fieldBase(R: ReturnType<typeof pickRoles>): PlacedMember {
+  const role = block(R.main, "field")?.fightWith;
+  return (role && R[role]) || R.main;
+}
+
+// 開幕の順: ブレイクまで戦うキャラ以外で opener を持つキャラを order 順、最後にそのキャラ
+function openerSequence(M: PlacedMember[], base: PlacedMember): PlacedMember[] {
+  const seq = M.filter((m) => m !== base && block(m, "opener")).sort(
     (a, b) => (block(a, "opener")?.order ?? 50) - (block(b, "opener")?.order ?? 50),
   );
-  seq.push(main);
+  seq.push(base);
   return seq;
 }
 
@@ -107,7 +113,8 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   const cheat: CheatLine[] = [];
 
   /* 1 開幕 */
-  const seq = openerSequence(M, main);
+  const base = fieldBase(R);
+  const seq = openerSequence(M, base);
   const op: StepItem[] = [];
   if (seq[0] !== M[0]) {
     op.push({
@@ -136,41 +143,45 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   cheat.push({ label: "開幕", text: openerLine });
 
   /* 2 ブレイクまで */
-  const nb: StepItem[] = [{ kind: "note", text: push([], "基本は", nameSeg(main), "で戦う") }];
+  const nb: StepItem[] = [{ kind: "note", text: push([], "基本は", nameSeg(base), "で戦う") }];
   const field = block(main, "field");
-  if (field) nb.push(...steps(main, field.steps, undefined, field.combos));
-  const inserts = M.filter((m) => m !== main && block(m, "insert")).sort(
+  const baseField = base === main ? field : block(base, "field");
+  if (baseField) nb.push(...steps(base, baseField.steps, undefined, baseField.combos));
+  if (base !== main && field) {
+    nb.push({ kind: "group", title: push([], nameSeg(main), "は温存"), items: steps(main, field.steps, undefined, field.combos) });
+  }
+  const inserts = M.filter((m) => m !== main && m !== base && block(m, "insert")).sort(
     (a, b) => (block(a, "insert")?.order ?? 50) - (block(b, "insert")?.order ?? 50),
   );
   for (const m of inserts) {
     const b = block(m, "insert")!;
     const items: StepItem[] = [
-      { kind: "glue", text: push([], ...btnTo(main, m), "で", nameSeg(m), "に交代") },
+      { kind: "glue", text: push([], ...btnTo(base, m), "で", nameSeg(m), "に交代") },
       ...steps(m, b.steps, undefined, b.combos),
     ];
     if (b.exitText) items.push({ kind: "glue", text: parseText(b.exitText, ctx(m)) });
     else {
-      const g = glue(m, main, b.exit ?? "swap");
+      const g = glue(m, base, b.exit ?? "swap");
       if (g) items.push(g);
     }
     nb.push({ kind: "group", title: push([], nameSeg(m), "を差し込む：", b.trigger ?? ""), items });
   }
-  for (const m of M.filter((m) => m !== main && block(m, "offfield"))) {
+  for (const m of M.filter((m) => m !== base && block(m, "offfield"))) {
     const b = block(m, "offfield")!;
     nb.push({ kind: "group", title: push([], nameSeg(m), "は控えで自動"), items: steps(m, b.steps, undefined, b.combos) });
   }
   const parry: StepItem[] = [];
-  if (main.parts.parry?.self) {
-    parry.push({ kind: "step", owner: who(main), text: parseText(main.parts.parry.text ?? "", ctx(main)) });
+  if (base.parts.parry?.self) {
+    parry.push({ kind: "step", owner: who(base), text: parseText(base.parts.parry.text ?? "", ctx(base)) });
   } else {
-    const pc = M.filter((m) => m !== main && (m.parts.parry?.priority ?? 0) > 0).sort(
+    const pc = M.filter((m) => m !== base && (m.parts.parry?.priority ?? 0) > 0).sort(
       (a, b) => (b.parts.parry?.priority ?? 0) - (a.parts.parry?.priority ?? 0),
     )[0];
     if (pc) {
       parry.push({
         kind: "step",
         owner: who(pc),
-        text: push([], "金色に光ったら", ...btnTo(main, pc), " → ", nameSeg(pc), "のパリィ支援 → ", { t: "btn", btn: "normal" }, "で支援突撃"),
+        text: push([], "金色に光ったら", ...btnTo(base, pc), " → ", nameSeg(pc), "のパリィ支援 → ", { t: "btn", btn: "normal" }, "で支援突撃"),
       });
       if (pc.parts.parry?.note) parry.push({ kind: "note", text: parseText(pc.parts.parry.note, ctx(pc)) });
     } else {
@@ -180,8 +191,8 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   nb.push({ kind: "group", title: push([], "パリィ"), items: parry });
   phases.push({ key: "field", title: "ブレイクまで", lead: "ここを繰り返す。", items: nb });
   const fieldParts: Rich[] = [
-    push([], nameSeg(main), " ", ...short(main, field)),
-    ...inserts.map((m) => short(m, block(m, "insert"), main)),
+    push([], nameSeg(base), " ", ...short(base, baseField)),
+    ...inserts.map((m) => short(m, block(m, "insert"), base)),
   ].filter((r) => r.length);
   const fieldLine: Rich = [];
   fieldParts.forEach((r, i) => push(fieldLine, ...(i ? [" ", sep("｜"), " "] : []), ...r));
@@ -309,7 +320,7 @@ function trimLine(line: CheatLine): CheatLine {
 export function recommendOrder(members: RotationMember[]): number[] {
   const M = place(members);
   if (!M.length) return [];
-  const seq = openerSequence(M, pickRoles(M).main);
+  const seq = openerSequence(M, fieldBase(pickRoles(M)));
   return [...seq, ...M.filter((m) => !seq.includes(m))].map((m) => m.pos);
 }
 
