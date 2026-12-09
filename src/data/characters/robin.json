@@ -6,7 +6,8 @@
   "attr": "エーテル",
   "role": "防護",
   "color": "#b07cff",
+  "image": "/chars/robin.jpg",
   "metaVerified": false,
-  "note": "回し方シミュレーター用に追加。属性・特性・陣営は攻略サイト(gabbutz・Game8・GameWith)の記載のみで未確認。アイコン無し",
+  "note": "回し方シミュレーター用に追加。陣営とアイコンは公式サイトのキャラクター紹介で確認(2026-12-09)。属性・特性は攻略サイト(gabbutz・Game8・GameWith)の記載のみで未確認",
   "combos": []
 }

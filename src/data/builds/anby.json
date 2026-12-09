@@ -1,0 +1,106 @@
+{
+  "id": "anby",
+  "core": {
+    "stat": "衝撃力重視",
+    "headline": "アンビーは衝撃力重視のビルドがおすすめ",
+    "target": "衝撃力 189 ／ 会心率 50%以上",
+    "why": "会心率50%以上でディスク効果が発動し、味方に大きなバフを配れる",
+    "level": "必須"
+  },
+  "build": {
+    "wEngine": "デマラ式電池Ⅱ型",
+    "discs": {
+      "four": [
+        "大山を統べる者"
+      ],
+      "two": [
+        "ショックスター・ディスコ"
+      ]
+    },
+    "main": {
+      "4": [
+        "会心率"
+      ],
+      "5": [
+        "攻撃％",
+        "電気属性ダメージ"
+      ],
+      "6": [
+        "衝撃力"
+      ]
+    },
+    "sub": "会心率＞攻撃力＝会心ダメージ"
+  },
+  "partners": [
+    {
+      "id": "rina",
+      "name": "リナ",
+      "reason": "同属性で追加能力発動可能 / 感電時ダメUPでアンビーも火力を出せる",
+      "site": "GameWith"
+    },
+    {
+      "id": "anton",
+      "name": "アンドー",
+      "reason": "同属性で追加能力発動可能 / 付与した感電でアンドーの追加ダメ発生",
+      "site": "GameWith"
+    },
+    {
+      "id": "nekomata",
+      "name": "猫又",
+      "reason": "同陣営で追加能力発動可能 / 同属性最多の電気で3枠目編成幅が広がる / 同陣営/属性のビリーもOK",
+      "site": "GameWith"
+    },
+    {
+      "id": "nicole",
+      "name": "ニコ",
+      "reason": "同陣営で追加能力発動可能 / 同属性最多の電気で3枠目編成幅が広がる",
+      "site": "GameWith"
+    },
+    {
+      "id": "harumasa",
+      "name": "浅羽悠真",
+      "site": "Game8"
+    },
+    {
+      "id": "astra",
+      "name": "アストラ",
+      "site": "Game8"
+    }
+  ],
+  "ability": {
+    "name": "並列回路",
+    "cond": "チームに自身と同じ属性または同じ陣営のメンバーがいる時に発動",
+    "effect": "アンビーが発動した『回避反撃』が敵に命中した場合、エネルギーを追加で7.2Pt回復する。5秒に1回のみ発動可能。",
+    "any": {
+      "sameAttr": true,
+      "sameFaction": true
+    }
+  },
+  "rules": [
+    {
+      "kind": "good",
+      "match": {
+        "spec": [
+          "強攻"
+        ],
+        "attr": [
+          "電気"
+        ]
+      },
+      "text": "アンドーや悠真などの電気強攻キャラと組み合わせたい",
+      "from": "Game8"
+    }
+  ],
+  "sources": [
+    [
+      "GameWith アンビー",
+      "https://gamewith.jp/zenless/455335"
+    ],
+    [
+      "Game8 アンビー",
+      "https://game8.jp/zenless/607757"
+    ]
+  ],
+  "sourceDate": "2026-12-09",
+  "verified": false
+}

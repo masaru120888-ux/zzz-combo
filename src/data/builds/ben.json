@@ -1,0 +1,98 @@
+{
+  "id": "ben",
+  "core": {
+    "stat": "防御力重視",
+    "headline": "ベンは防御力重視のビルドがおすすめ",
+    "target": "防御力 2,000以上",
+    "why": "防御力重視のビルド。2000以上が目安",
+    "level": "目標"
+  },
+  "build": {
+    "wEngine": "ビガー・シリンダー",
+    "discs": {
+      "four": [
+        "ウッドペッカー・エレクトロ"
+      ],
+      "two": [
+        "ソウル・ロック"
+      ]
+    },
+    "main": {
+      "4": [
+        "会心ダメージ",
+        "防御力"
+      ],
+      "5": [
+        "防御力"
+      ],
+      "6": [
+        "防御力"
+      ]
+    },
+    "sub": "会心ダメージ≧会心率≧防御力＞攻撃力"
+  },
+  "partners": [
+    {
+      "id": "koleda",
+      "name": "クレタ",
+      "reason": "同陣営/同属性で追加能力発動可能 / セット編成でクレタの攻撃性能強化",
+      "site": "GameWith"
+    },
+    {
+      "id": "evelyn",
+      "name": "イヴリン",
+      "reason": "同属性でベンの追加能力発動 / シールド+会心率バフを活かしやすい / クレタとのセット運用が◎",
+      "site": "GameWith"
+    },
+    {
+      "id": "anton",
+      "name": "アンドー",
+      "reason": "同陣営で追加能力発動可能 / 別属性/最多の電気で3枠目編成幅が広がる",
+      "site": "GameWith"
+    },
+    {
+      "id": "soldier11",
+      "name": "「11号」",
+      "reason": "同属性で追加能力発動可能 / 火力も高く強力な追加能力も活かしやすい",
+      "site": "GameWith"
+    },
+    {
+      "id": "yanagi",
+      "name": "グレース",
+      "reason": "同陣営で追加能力発動可能 / 別属性/最多の電気で強攻枠の自由度高め / 防護+異常の組み合わせの重さがネック",
+      "site": "GameWith"
+    },
+    {
+      "id": "burnice",
+      "name": "バーニス",
+      "site": "Game8"
+    },
+    {
+      "id": "lighter",
+      "name": "ライト",
+      "site": "Game8"
+    }
+  ],
+  "ability": {
+    "name": "契約合意",
+    "cond": "チームに自身と同じ属性または同じ陣営のメンバーがいる時に発動",
+    "effect": "ベンの『コアパッシブ：守護』のシールド継続中、エージェントの会心率が16%アップする。",
+    "any": {
+      "sameAttr": true,
+      "sameFaction": true
+    }
+  },
+  "rules": [],
+  "sources": [
+    [
+      "GameWith ベン",
+      "https://gamewith.jp/zenless/455329"
+    ],
+    [
+      "Game8 ベン",
+      "https://game8.jp/zenless/607796"
+    ]
+  ],
+  "sourceDate": "2026-12-09",
+  "verified": false
+}

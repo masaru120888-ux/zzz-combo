@@ -4,6 +4,9 @@ import type { Combo } from "../data/types";
 import { findCharacter } from "../data/characters";
 import { ATTR_COLOR } from "../data/theme";
 import { ComboRow } from "../components/ComboRow";
+import { findBuild } from "../data/builds";
+import { CoreStatBanner, IdealStats } from "../components/BuildPanel";
+import { SynergyPanel } from "../components/SynergyPanel";
 
 // group文字列の初出順を保ってグルーピングする
 function groupCombos(combos: Combo[]): [string, Combo[]][] {
@@ -18,6 +21,11 @@ function groupCombos(combos: Combo[]): [string, Combo[]][] {
 export function DetailPage() {
   const { id } = useParams<{ id: string }>();
   const chara = id ? findCharacter(id) : undefined;
+
+  // 相性の一覧から別キャラへ移った時は先頭から表示する
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   useEffect(() => {
     document.title = chara
@@ -40,6 +48,7 @@ export function DetailPage() {
   }
 
   const attrColor = ATTR_COLOR[chara.attr];
+  const build = findBuild(chara.id);
   return (
     <div className="page">
       <Link to="/" className="back-link">◀ 一覧に戻る</Link>
@@ -71,6 +80,15 @@ export function DetailPage() {
         )}
       </header>
 
+      {build && (
+        <>
+          <CoreStatBanner build={build} />
+          <IdealStats build={build} />
+          <SynergyPanel chara={chara} build={build} />
+        </>
+      )}
+
+      <h2 className="section-title">コンボ</h2>
       {chara.combos.length === 0 ? (
         <div className="empty-combos">
           コンボ未登録

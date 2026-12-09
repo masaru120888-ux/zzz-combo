@@ -5,6 +5,8 @@ import { findCharacter } from "../data/characters";
 import { ATTR_COLOR } from "../data/theme";
 import { CharaFace } from "../components/CharaFace";
 import { ComboRow } from "../components/ComboRow";
+import { TeamSynergyPanel } from "../components/TeamSynergyPanel";
+import type { Character } from "../data/types";
 
 export function TeamDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -56,6 +58,8 @@ export function TeamDetailPage() {
           )
         )}
       </div>
+
+      <TeamSynergyPanel members={members.filter((c): c is Character => !!c)} />
 
       <section className="combo-group">
         <h2>立ち回りメモ(理想の動き)</h2>

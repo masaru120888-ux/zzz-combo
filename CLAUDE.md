@@ -5,7 +5,7 @@
 
 ## コマンド
 
-- `npm run dev` / `npm run build`（型チェック込み）/ `npm run validate`（キャラJSONのチェック）/ `npm test`（vitest。回し方エンジンのテスト）
+- `npm run dev` / `npm run build`（型チェック込み）/ `npm run validate`（キャラ・ビルドJSONのチェック）/ `npm test`（vitest。回し方エンジンと相性計算のテスト）
 
 ## 守ること
 
@@ -13,6 +13,8 @@
 - メタ情報（属性・特性・陣営・アイコン）が未確認のキャラは `metaVerified: false` と `note`
 - ボタンの見た目は `src/data/buttons.ts`、色は `src/data/theme.ts` に一元化
 - 編成は localStorage 保存（サーバー保存はしていない）
+- 理想ステータス・相性のデータ（`src/data/builds/`）は `scripts/scrape/` で攻略サイトから作る。手で足すなら出典の文を要約して `sources` に URL、全件 `verified: false`。相性の計算は `src/lib/synergy.ts`
+- 画面はスマホ幅（360〜400px）で崩れないことを確認する
 
 ## 進行中：回し方シミュレーター
 

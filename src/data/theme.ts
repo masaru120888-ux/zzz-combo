@@ -26,3 +26,15 @@ export const UI = {
   sub: "#9a9aa8",
   accent: "#d6ff2e", // ZZZ系のライムイエロー
 };
+
+// 相性の理由の種類(src/lib/synergy.ts の ReasonKind)ごとの表示
+export const REASON_STYLE: Record<"site" | "buff" | "good" | "ability" | "bad", { label: string; color: string }> = {
+  site: { label: "攻略サイト", color: "#6fb8ff" },
+  buff: { label: "バフ", color: "#3ecf6f" },
+  good: { label: "相性", color: "#c08bff" },
+  ability: { label: "追加能力", color: "#ffd23f" },
+  bad: { label: "相性△", color: "#ff4757" },
+};
+
+// コアステータスの強調(必須ライン / 目標)
+export const CORE_LEVEL_COLOR = { 必須: "#ff4757", 目標: "#ffb02e" } as const;
