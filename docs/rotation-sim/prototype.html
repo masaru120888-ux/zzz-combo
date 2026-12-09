@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZZZ 回し方シミュレーター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game tool, punchy but tidy
+   IDEA a fighting-game command list card, printed for New Eridu agents
+   PICTURE the composed rotation itself: phase rails with real controller-button chips
+   COLOUR concrete / graphite ground, black ink, ZZZ acid-lime fields, hazard orange for focus and warnings
+   TYPE Dela Gothic One for heads + Zen Kaku Gothic New for text
+   LAYOUT laptop: party panel left (sticky), rotation right; phone: header, party, rotation stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9e8e1,#121214);--pan:light-dark(#fff,#1b1b1f);--soft:light-dark(#f3f2ec,#25252a);--ink:light-dark(#151515,#f0efe8);--mu:light-dark(#5b5a55,#a9a8a1);--ln:light-dark(#d2d0c6,#303036);--lime:#c8f031;--hot:#ff5a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#141414;color:#f4f3ec;padding:18px max(4vw,16px) 0;border-top:6px solid transparent;border-image:repeating-linear-gradient(-45deg,#c8f031 0 12px,#141414 12px 24px) 6}
+.top .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(26px,4.4vw,42px)}
+.top p{margin:6px 0 0;color:#c4c3bb;max-width:62ch;font-size:15px}
+.seg{display:inline-flex;border:2px solid #f4f3ec;border-radius:999px;overflow:hidden;flex:none}
+.seg button{background:none;border:0;padding:0 16px;min-height:44px;cursor:pointer;color:#f4f3ec;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--lime);color:#141414}
+.tabs{display:flex;gap:4px;max-width:1240px;margin:16px auto 0;overflow-x:auto}
+.tabs button{background:#2a2a2e;color:#e7e6df;border:0;border-radius:10px 10px 0 0;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top">
+  <div class="row">
+    <div>
+      <h1>ZZZ 回し方シミュレーター</h1>
+      <p>キャラごとの操作を部品として登録しておくと、パーティを選んだときに交代・クイック支援・連携のつなぎまで自動で組み上げます。</p>
+    </div>
+    <div class="seg" role="group" aria-label="操作機器">
+      <button type="button" data-pf="ps">PS</button><button type="button" data-pf="xb">Xbox</button><button type="button" data-pf="pc">PC</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="rot">回し方</button>
+    <button type="button" role="tab" data-tab="char">キャラ別の操作</button>
+    <button type="button" role="tab" data-tab="edit">キャラを追加・編集</button>
+  </nav>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 56px}
+.split{display:grid;gap:20px}
+@media(min-width:980px){.split{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}.side{position:sticky;top:12px}}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.card+.card{margin-top:14px}
+h2{font-size:22px}
+.sub{color:var(--mu);font-size:14px;margin:4px 0 0}
+.slot{display:grid;grid-template-columns:34px minmax(0,1fr) 108px 40px 40px;gap:6px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--ln)}
+.slot .n{font-family:"Dela Gothic One",sans-serif;font-size:20px;text-align:center;line-height:1}
+.slot .n small{display:block;font:700 13px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--mu)}
+@media(max-width:600px){.slot{grid-template-columns:34px minmax(0,1fr) 40px 40px}.slot .rl{grid-column:2/3;grid-row:2}}
+select,input[type=text]{min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--soft);padding:0 10px;width:100%;font-size:16px}
+.ib{min-height:44px;min-width:40px;border:1px solid var(--ln);background:var(--soft);border-radius:10px;cursor:pointer;font-weight:700}
+.ib:disabled{opacity:.35;cursor:default}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--lime);border-color:#141414;color:#141414}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chk{list-style:none;margin:10px 0 0;padding:0}
+.chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.chk li::before{content:"✓";font-weight:900;color:#2c9a3e}
+.chk li.ng::before{content:"!";color:var(--hot)}
+.chk li.sy::before{content:"＋";color:var(--mu)}
+.nm{display:inline-block;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--c,#888) 20%,transparent);border:1.5px solid var(--c,#888);font-weight:700;white-space:nowrap;font-size:15px;line-height:1.6}
+.nm.none,.nm.gen{--c:#8a8a8a;border-style:dashed}
+kbd.k{display:inline-flex;align-items:baseline;gap:2px;font:700 15px/1 system-ui,sans-serif;background:#1d1d21;color:#f2f1ea;border-radius:8px;padding:5px 8px 4px;border-bottom:3px solid #000;white-space:nowrap;margin:0 2px}
+kbd.k small{font-size:13px;font-weight:700;color:#d9d8d0}
+.pk{color:#ff86c8}.gr{color:#52e3a9}.bl{color:#86b4ff}.yl{color:#ffd54a}
+</style>
+<main class="wrap">
+<section id="v-rot" class="view">
+  <div class="split">
+    <aside class="side">
+      <div class="card">
+        <h2>パーティ</h2>
+        <p class="sub">1番が出撃キャラ。並び順で交代ボタン（次＝R1／前＝L1）が決まります。</p>
+        <div id="slots"></div>
+        <div class="btns"><button type="button" class="btn pri" id="reco">おすすめの並びにする</button></div>
+      </div>
+      <div class="card">
+        <h2>編成チェック</h2>
+        <ul class="chk" id="checks"></ul>
+      </div>
+    </aside>
+    <div id="rot"></div>
+  </div>
+</section>
+
+<style>
+.cheat{background:var(--lime);color:#141414;border-radius:14px;padding:14px 16px}
+.cheat h2{font-size:20px}
+.cheat .ln{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid rgba(0,0,0,.18);align-items:baseline}
+.cheat .ln:first-of-type{border-top:0}
+.cheat .lb{font-weight:900}
+.cheat .fl{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center}
+.cheat .nm{background:#fff8;border-color:#141414}
+.ar{color:var(--mu);font-weight:900}
+.cheat .ar{color:#141414}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:16px 0 0}
+.ph{margin-top:26px}
+.ph h3{display:flex;gap:10px;align-items:center;font-size:24px}
+.ph h3 i{font-style:normal;background:#141414;color:var(--lime);width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:18px;flex:none}
+.ph .lead{color:var(--mu);margin:6px 0 0;font-size:15px}
+ol.st{list-style:none;margin:8px 0 0;padding:0}
+.st>li{padding:10px 0;border-bottom:1px solid var(--ln);line-height:1.9}
+.st>li.gl{display:flex;gap:8px;padding-left:10px;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--lime) 28%,transparent),transparent 70%)}
+.st>li.nt{font-weight:700}
+.st>li.wn{color:var(--hot);font-weight:700}
+.st>li.grp{border:1px solid var(--ln);background:var(--pan);border-radius:12px;padding:10px 14px;margin-top:10px}
+.st>li.grp>ol{margin-top:2px}
+.st>li.grp>ol>li:last-child{border-bottom:0}
+.gt{font-weight:900;margin:0;line-height:1.9}
+.empty{padding:28px;border:2px dashed var(--ln);border-radius:14px;text-align:center;color:var(--mu)}
+</style>
+
+<section id="v-char" class="view" hidden>
+  <div class="card"><label for="csel"><b>キャラを選ぶ</b></label><select id="csel"></select></div>
+  <div id="cview"></div>
+</section>
+
+<style>
+.hero{border-radius:14px;padding:18px;margin-top:14px;background:color-mix(in srgb,var(--c) 26%,var(--pan));border:2px solid var(--c)}
+.hero h2{font-size:clamp(28px,5vw,40px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{background:var(--pan);border:1px solid var(--ln);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700}
+.cols{display:grid;gap:14px;margin-top:14px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+dl.res{margin:8px 0 0}
+dl.res dt{font-weight:900;margin-top:10px}
+dl.res dd{margin:2px 0 0;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:14px;color:var(--mu)}
+td.in{white-space:nowrap}
+.blk{border-top:1px dashed var(--ln);padding-top:10px;margin-top:10px}
+.blk h3{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:16px}
+.blk p{margin:4px 0;color:var(--mu);font-size:14px}
+.blk ol{margin:6px 0 0;padding-left:1.4em;line-height:1.9}
+.src a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--ln)}.stack td{border:0;padding:2px 0}td.in{white-space:normal}}
+</style>
+
+<section id="v-edit" class="view" hidden></section>
+
+<style>
+.st-line{font-size:14px;color:var(--mu);margin:6px 0 0}
+.elist{list-style:none;margin:10px 0 0;padding:0}
+.elist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.elist .grow{flex:1 1 10em}
+.badge{font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--soft);border:1px solid var(--ln)}
+textarea{width:100%;min-height:340px;border:1px solid var(--ln);border-radius:10px;background:var(--soft);padding:10px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.err{color:var(--hot);font-weight:700;margin:8px 0 0;white-space:pre-wrap}
+.ok{color:#2c9a3e;font-weight:700;margin:8px 0 0}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.help td:first-child{white-space:nowrap}
+code{overflow-wrap:anywhere;background:var(--soft);padding:0 4px;border-radius:4px}
+.ov{position:fixed;inset:0;background:rgba(10,10,12,.72);display:grid;place-items:center;padding:16px;z-index:9}
+.ov[hidden]{display:none}
+.ovc{background:var(--pan);border-radius:16px;max-width:620px;width:100%;padding:18px;border-top:8px solid var(--lime)}
+.ovh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
+.ovg{color:var(--mu);margin:8px 0 0;min-height:1.6em}
+.ovs{font-size:clamp(19px,4.4vw,24px);line-height:2;margin:14px 0 18px;min-height:5em}
+.ovs kbd.k{font-size:20px}
+.ovf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style>
+</main>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="1ステップずつ練習">
+  <div class="ovc">
+    <div class="ovh"><span id="ovp"></span><button type="button" class="ib" id="ovx" aria-label="閉じる">✕</button></div>
+    <p class="ovg" id="ovg"></p>
+    <div class="ovs" id="ovs"></div>
+    <div class="ovf"><button type="button" class="btn" id="ovprev">◀ 前へ</button><span id="ovn"></span><button type="button" class="btn pri" id="ovnext">次へ ▶</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const arr=v=>Array.isArray(v)?v:[];
+const ROLE={main:'メイン',stun:'ブレイク',support:'サポート',sub:'サブ'};
+const CHAIN={main:'最後に選ぶ（主役）',before:'主役の前に選ぶ',optional:'余裕があれば',skip:'選ばない'};
+const EXIT={quick:'クイック支援で抜ける',swap:'ふつうに交代',stay:'そのまま／自動で戻る'};
+const BTN={
+ ps:{A:['□'],AH:['□','長押し'],E:['△'],EX:['△'],EXH:['△','長押し'],Q:['R2'],D:['✕'],CC:['✕'],N:['R1'],P:['L1'],CH:['L1','/R1'],SW:['R1','/L1']},
+ xb:{A:['X'],AH:['X','長押し'],E:['Y'],EX:['Y'],EXH:['Y','長押し'],Q:['RT'],D:['A'],CC:['A'],N:['RB'],P:['LB'],CH:['LB','/RB'],SW:['RB','/LB']},
+ pc:{A:['左クリック'],AH:['左クリック','長押し'],E:['E'],EX:['E'],EXH:['E','長押し'],Q:['Q'],D:['Shift'],CC:['回避キー'],N:['Space'],P:['C'],CH:['Q','/E'],SW:['Space','/C']}};
+const GC={ps:{A:'pk',AH:'pk',E:'gr',EX:'gr',EXH:'gr',D:'bl',CC:'bl'},xb:{A:'bl',AH:'bl',E:'yl',EX:'yl',EXH:'yl',D:'gr',CC:'gr'},pc:{}};
+const TK={'A':'A','A長':'AH','E':'E','EX':'EX','EX長':'EXH','Q':'Q','D':'D','CC':'CC','連携':'CH','交代':'SW'};
+const TKD=[['[A]','通常攻撃'],['[A長]','通常攻撃長押し'],['[E]','特殊スキル'],['[EX]','強化特殊（エネルギー消費）'],['[EX長]','強化特殊の長押し'],['[Q]','終結スキル'],['[D]','回避'],['[CC]','連携キャンセル'],['[連携]','連携でキャラを選ぶ'],['[交代]','交代ボタン']];
+
+const BUILTIN=[
+{id:'sunbringer',name:'サンブリンガー',rank:'S',attr:'燎源',spec:'鋭御',faction:'ロスカリファ',color:'#ff6a2b',defaultRole:'main',tags:['重傷','DEF参照','連携で強い'],
+ summary:'エルダ・リンドヴェルヌ・ドラキナの3人で1キャラ。ダメージは防御力で伸びる。ブレイク前に願火を貯め、ブレイク中に燼痕をまとめて清算する。',
+ resources:[['残痕','鋭撃ダメージで敵に付く（最大3重）。重撃で消費すると重傷が起き、願火が貯まる。'],['願火','残痕1重の消費につき40Pt（上限160）。120以上で集刃が使える。上限だと残痕を消費できず、重傷も止まる。'],['燼痕','スキルのダメージの一部が貯まり、清算でまとめてダメージになる。'],['輪刃の星・旗槍の星','集刃で獲得。輪刃は強化特殊、旗槍は終結（または強化特殊）で使う。持っている間は集刃を使えない。'],['会心バフ（20秒）','会心率+40%・防御力20%無視。強化特殊か集刃で更新。']],
+ moves:[['通常4段','[A]×4','4段目の重撃で残痕を消費 → 重傷 → 願火。'],['集刃','[A長]','願火120以上で発動。輪刃の星・旗槍の星を得る。'],['強化特殊（輪刃）','[EX]','輪刃の星を使う強化特殊。'],['終結 2連','[Q] → [Q]','1回目で旗槍の星を「願う心」に変え、2回目で燼痕を清算。'],['清算の代わり','[EX]','終結が溜まっていない時は、旗槍の星を持ったまま強化特殊で清算。'],['追加能力','—','フィールド入場時に願火+120（探査中は180秒に1回）。敵撃破で願火+80（60秒に1回）。']],
+ solo:['ブレイク前は[A]×4を繰り返し、4段目で残痕を消費して願火を120以上にする。','願火は上限160で止まるので溢れさせない。','ブレイクしたら連携スキル → [A長]集刃 → [EX] → [Q] → [Q]。2回目の終結は必ず最後。','終結が無い時は旗槍の星を持ったまま[EX]で清算。'],
+ blocks:{
+  field:{steps:['[A]×4を繰り返す。4段目の重撃で残痕を消費 → 重傷 → 願火が貯まる','願火120以上をキープ（160で止まるので溢れさせない）'],short:'[A]×4で願火120↑'},
+  break:{chainUse:'main',steps:['エルダかリンドヴェルヌの連携スキルが出る','次の連携の選択が出たら[CC]でキャンセルして{self}を場に残す','[A長] 集刃 → 輪刃の星・旗槍の星を獲得','[EX] 輪刃の星で強化特殊','[Q] 終結1回目（旗槍の星 → 願う心）','[Q] 終結2回目で燼痕を清算（必ず最後）'],note:'終結が溜まっていない時は、旗槍の星を持ったまま[EX]で清算。',short:'[CC]→[A長]→[EX]→[Q][Q]'}},
+ parry:{self:true,priority:0,text:'{self}操作中は、金色に光ったら交代ボタンでドラキナのパリィ支援が優先して出て、{self}が場に残る'},
+ needs:[{any:{spec:['撃破','防護','鋭御']},ok:'追加能力が発動：鋭御メンバーの暴傷ダメ+25%（45秒）',ng:'追加能力が発動しない（撃破・防護・鋭御の仲間が必要）'}],
+ synergy:[],
+ sources:[['GameWith サンブリンガー','https://gamewith.jp/zenless/560579'],['gabbutz サンブリンガー','https://gabbutz.com/sunbringer/'],['MINTPARM サンブリンガー','https://game.mintparm.jp/zenlesszonezero/character/sunbringer/']]},
+{id:'robin',name:'ロビン',rank:'S',attr:'エーテル',spec:'防護',faction:'未知なる境域',color:'#b07cff',defaultRole:'support',tags:[],
+ summary:'ほぼずっと控えで働く防護サポーター。控えにいる間、味方の攻撃に合わせて自動で追撃し、シールド・防御力バフ・与ダメバフを配り続ける。',
+ resources:[['影の協奏','特殊スキルの後に控えへ戻ると80秒。全員に守護のアリア（ロビンの最大HPに応じて防御力アップ、HP26000で最大）。'],['シャイン','控えの自動追撃で+20（最大160）。120以上で交代すると入場スキル。'],['合奏の盾','ロビンのHP基準のシールド。付いている間は与ダメ+20%（激情のアリア）。'],['アクセント','入場スキル・終結・カウンター支援・連携パリィで獲得。次に影の協奏へ入る時、防御力バフを25%強化。'],['エネルギー','誰かが重傷を起こすと+15。40以上で自動追撃が強化特殊になる。']],
+ moves:[['万象とコーラスを','[E]','特殊スキル。撃ってから控えに戻ると影の協奏（80秒）。手動で撃つと次のキャラのクイック支援が出せる。'],['スターが輝くとき','[交代]','入場スキル。シャイン120以上で交代（または[A長]）すると発動。大ダメ＋全員シールド。クイック支援扱い。'],['星々のコンチェルト','[Q]','終結。アクセント獲得、鋭御メンバーのシャープネス20回復。'],['終わらないハーモニー','[交代]','カウンター支援。敵の封殺スキル直前に交代ボタン。成功で打ち消してアクセント獲得。'],['踏み出すフォルテ','[連携]','連携スキル。エーテル波。影の協奏中でも出せる。'],['旋律の饗宴','自動','控えの自動追撃がエネルギー40以上で強化。大きいシールド。']],
+ solo:['開幕に[Q]（出場時デシベル+3000）→ クイック支援でアタッカーへ。','あとはアタッカーで戦うだけ。控えから自動でシールドとバフ。','シャイン120以上で交代 → 入場スキル → すぐ戻す。','敵の封殺スキル直前は交代ボタンでカウンター支援。','シャイン120未満の間は交代しても出てこない。'],
+ blocks:{
+  opener:{order:10,steps:['[Q] 終結スキル（出場時にデシベル+3000）。溜まっていなければ[E]'],exit:'quick',short:'[Q]'},
+  offfield:{steps:['影の協奏（80秒）：全員の防御力アップ','味方の攻撃が当たると自動で追撃（10秒に1回）→ シャイン+20とシールド','シールド中は与ダメ+20%。シャイン120未満の間は交代しても出てこない']},
+  insert:{order:80,trigger:'シャインが120以上になったら',steps:['入場スキルが自動で発動（大ダメ＋全員シールド）'],exit:'quick',short:'シャイン120↑で{→self}'},
+  break:{chainUse:'optional',chainOrder:10,steps:['連携スキル（エーテル波）'],chainNote:'シールドで与ダメ+20%'},
+  react:[{when:'敵の封殺スキルが当たる直前',steps:['{→self} → カウンター支援で打ち消す（アクセント獲得）']}]},
+ parry:{priority:0,note:'影の協奏中はふつうのパリィ支援では出てこない'},
+ needs:[{any:{spec:['鋭御','撃破']},ok:'追加能力が発動（撃破メンバーの攻撃力アップなど）',ng:'追加能力が発動しない（鋭御か撃破の仲間が必要）'}],
+ synergy:[{when:{tag:['重傷']},text:'{names}の重傷でロビンのエネルギー+15 → 強化特殊（大きいシールド）が増える'},{when:{spec:['鋭御']},text:'終結スキルで{names}のシャープネスを20回復'},{when:{tag:['DEF参照']},text:'守護のアリアの防御力アップが{names}の火力に直結'}],
+ sources:[['gabbutz ロビン','https://gabbutz.com/robin/'],['Game8 ロビン','https://game8.jp/zenless/835813'],['GameWith ロビン','https://gamewith.jp/zenless/582696']]},
+{id:'roxy',name:'ロクシー',rank:'S',attr:'風',spec:'撃破',faction:'フリンツ工房',color:'#2fc9a4',defaultRole:'stun',tags:[],
+ summary:'防御力をブレイク性能に変える風属性の撃破。強化特殊を長押しして嵐力を貯め、嵐の目を置いてから交代する。鋭御がいると全員に暴傷ダメバフ。',
+ resources:[['嵐力','消費したエネルギー25Ptごとに1Pt（最大3）。主に強化特殊の長押し中に貯まる。'],['嵐の目','嵐力を消費して生成（最大9個、30秒で自動起爆）。特殊スキルで起爆。'],['浸透・清浄','発動すると全員に会心ダメ（鋭御には暴傷ダメ）バフ。属性を変えたい時は特殊で清浄してリセット。']],
+ moves:[['風邪にご注意を','[EX長]','強化特殊。長押しでスピンを維持し、嵐力を貯める。'],['安らかにお眠りを','自動','スピン終了後に嵐力を全部使い、嵐の目を生成。'],['お見送りはご容赦を','自動','嵐の目と嵐力が合計3以上で自動発動し、嵐の目を起爆。'],['葬夜のレクイエム','[Q]','終結。ブレイク倍率が高く、嵐力+1。'],['お力添えいたします','[交代]','パリィ支援。ブレイク値を大量に蓄積。']],
+ solo:['[EX長]で嵐力を3つ貯めて交代。','アタッカーで敵を「浸透」状態にする。','必要なら[Q]（ブレイク倍率が高く、嵐力+1）。'],
+ blocks:{
+  opener:{order:20,steps:['[EX長] 強化特殊を長押しして嵐力を3つ（入場時にエネルギー回復）'],exit:'swap',short:'[EX長]'},
+  insert:{order:20,trigger:'エネルギーが溜まったら（ブレイク値を稼ぐ）',steps:['[EX長] スピンを維持して嵐力を3つ → 嵐の目を生成','嵐の目は自動で起爆してブレイク値を稼ぐ'],exit:'swap',short:'{→self}[EX長]'},
+  break:{chainUse:'optional',chainOrder:20,steps:['連携スキル「葬風の大槌」（風属性の大ダメージ）'],chainNote:'風の大ダメージ'}},
+ parry:{priority:2,note:'パリィ支援でブレイク値を大量に蓄積'},
+ needs:[{any:{spec:['強攻','命破','鋭御']},ok:'追加能力「合金の心臓」が発動：ブレイク弱体倍率+30%、ブレイク時間+2秒など',ng:'追加能力が発動しない（強攻・命破・鋭御の仲間が必要）'}],
+ synergy:[{when:{spec:['鋭御']},text:'浸透・清浄の発動で{names}に暴傷ダメバフ'}],
+ sources:[['gabbutz ロクシー','https://gabbutz.com/roxy/'],['GameWith ロクシー','https://gamewith.jp/zenless/578537']]},
+{id:'norma',name:'ノルムー',rank:'S',attr:'炎',spec:'撃破',faction:'',color:'#ff4d6d',defaultRole:'stun',tags:[],
+ summary:'タレットを置いて控えからもブレイク値を稼ぐ炎属性の撃破。プレヒート80%以上で通常長押しすると、直前のキャラのクイック支援が連携スキルに変わる（ブレイク前でも連携を出せる）。',
+ resources:[['プレヒート','出場時60%、接敵中は毎秒1.5%、強化特殊16%、終結30%。80%以上でハットトリックが連携に変わる。'],['オトモハット','投げた帽子は控えにいる間もプレヒートを貯め、拾うと回収できる。'],['タレット','強化特殊で2基設置（32秒）。控えでも自動攻撃。ブレイク時や連携変換時に8秒強化（ドッカン実験）。']],
+ moves:[['ンナンナ弾幕','[EX]','強化特殊。ブレイク前は貫通ミサイルでブレイク値、ブレイク中は炸裂ミサイル。タレット2基設置。長押しで最大2秒延長。'],['ハットトリック','[A長]','帽子を投げる。当たると直前のキャラのクイック支援が出せる。プレヒート80%以上なら連携スキルに変化。'],['優勢火力ドクトリン','[Q]','終結。プレヒート+30%。'],['技術的障壁','[交代]','パリィ支援。ブレイク値を大量に蓄積。']],
+ solo:['[EX]でタレットを置き、プレヒートを貯める。','プレヒート80%以上で[A長]（ハットトリック）→ クイック支援が連携スキルに変わる。','連携はブレイク後が理想（ドッカン実験でタレットが強化）。'],
+ blocks:{
+  opener:{order:20,steps:['[EX] 強化特殊でタレット2基を設置（出場時プレヒート60%）'],exit:'swap',short:'[EX]'},
+  insert:{order:20,trigger:'エネルギーが溜まったら',steps:['[EX] タレットを設置（控えに戻っても撃ち続ける）','プレヒート80%以上なら[A長] ハットトリック → 直前に出ていた{main}の連携スキルが出る'],exitText:'ハットトリックを使ったらそのまま{main}で戦う。使わない時は{→main}',short:'{→self}[EX]→[A長]'},
+  break:{chainUse:'optional',chainOrder:20,steps:['連携スキル「振動ボーリング」'],chainNote:'ブレイク中はタレット強化'}},
+ parry:{priority:2,note:'パリィ支援でブレイク値を大量に蓄積'},
+ needs:[{any:{spec:['強攻','命破']},ok:'追加能力「数的優位性」が発動：ブレイク弱体アップ、ブレイク時間+2秒',ng:'追加能力が発動しないかも（強攻・命破か、同じ陣営の仲間が必要。陣営はゲーム内で確認）'}],
+ synergy:[{when:{tag:['連携で強い']},text:'ハットトリックで{names}の連携スキルをブレイク前でも出せる'}],
+ sources:[['gabbutz ノルムー','https://gabbutz.com/norma/'],['GameWith ノルムー','https://gamewith.jp/zenless/566914']]},
+{id:'g-attack',name:'汎用アタッカー',generic:true,rank:'-',attr:'-',spec:'強攻',color:'#8d939b',defaultRole:'main',tags:[],
+ summary:'まだ登録していないアタッカーの代わり。「複製」して自分のキャラに書き換えて使う。',
+ solo:['[A]と[EX]で基本コンボ。','ブレイク中に一番火力が出るコンボ → [Q]。'],
+ blocks:{field:{steps:['[A]連打と[EX]でダメージを出す（キャラの基本コンボ）'],short:'[A]/[EX]'},break:{chainUse:'main',steps:['一番火力が出るコンボ','[Q] 終結スキル'],short:'コンボ→[Q]'}},parry:{priority:1}},
+{id:'g-stun',name:'汎用ブレイク役',generic:true,rank:'-',attr:'-',spec:'撃破',color:'#8d939b',defaultRole:'stun',tags:[],
+ summary:'まだ登録していない撃破キャラの代わり。',
+ solo:['[EX]や重い攻撃でブレイク値を稼ぐ。'],
+ blocks:{opener:{order:20,steps:['[EX] 強化特殊でブレイク値を稼ぐ'],exit:'swap',short:'[EX]'},insert:{order:20,trigger:'エネルギーが溜まったら',steps:['[EX] 強化特殊でブレイク値を稼ぐ','通常の最終段など重い攻撃でブレイクを狙う'],exit:'swap',short:'{→self}[EX]'},break:{chainUse:'optional',chainOrder:20,steps:['連携スキル'],chainNote:'ダメージ追加'}},parry:{priority:2}},
+{id:'g-support',name:'汎用サポート',generic:true,rank:'-',attr:'-',spec:'支援',color:'#8d939b',defaultRole:'support',tags:[],
+ summary:'まだ登録していない支援キャラの代わり。',
+ solo:['[EX]や[Q]で味方にバフ → クイック支援でアタッカーへ。'],
+ blocks:{opener:{order:10,steps:['[EX]（または[Q]）で味方にバフ'],exit:'quick',short:'[EX]'},insert:{order:30,trigger:'バフが切れそうになったら',steps:['[EX]でバフをかけ直す'],exit:'quick',short:'{→self}[EX]'},break:{chainUse:'before',chainOrder:10,steps:['連携スキル（バフ付きのことが多い）'],chainNote:'バフ'}},parry:{priority:1}}
+];
+const TEMPLATE={id:'my-agent',name:'新しいキャラ',rank:'S',attr:'',spec:'強攻',faction:'',color:'#7c8cff',defaultRole:'main',tags:[],summary:'',resources:[['リソース名','説明']],moves:[['技名','[EX]','説明']],solo:['単体での回し方'],blocks:{opener:{order:30,steps:['[EX]'],exit:'swap',short:'[EX]'},field:{steps:['[A]連打'],short:'[A]'},insert:{order:50,trigger:'エネルギーが溜まったら',steps:['[EX]'],exit:'swap',short:'{→self}[EX]'},break:{chainUse:'main',chainOrder:50,steps:['[A長]','[Q]'],chainNote:'',short:'[A長]→[Q]'},react:[]},parry:{priority:1,note:''},needs:[],synergy:[],sources:[]};
+
+let pf=LS.get('zr.pf','ps');if(!BTN[pf])pf='ps';
+let party=LS.get('zr.party',null);
+if(!Array.isArray(party)||party.length!==3)party=[{id:'robin',role:'support'},{id:'roxy',role:'stun'},{id:'sunbringer',role:'main'}];
+let customs=LS.get('zr.customs',{})||{};
+let tab=LS.get('zr.tab','rot');if(!['rot','char','edit'].includes(tab))tab='rot';
+let charSel=null,DB=null,store='local',editing=null,emsg='',cloudEmpty=false,flatSteps=[],ovi=0;
+
+const all=()=>{const m={};for(const c of BUILTIN)m[c.id]=c;for(const k in customs){const c=customs[k];if(c&&typeof c==='object'&&typeof c.name==='string')m[k]={...c,id:k}}return m};
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(c?.color||'')?c.color:'#8a8a8a';
+function members(){const A=all();return party.map((p,i)=>({c:A[p?.id],role:ROLE[p?.role]?p.role:'sub',slot:i})).filter(m=>m.c).map((m,i)=>({...m,pos:i}))}
+function sw(M,a,b){const n=M.length;if(!a||!b||n<2||a===b)return'';return (a.pos+1)%n===b.pos?'N':'P'}
+function chip(k){const b=BTN[pf][k];if(!b)return esc(k);const g=GC[pf][k]||'';return `<kbd class="k"><span class="${g}">${esc(b[0])}</span>${b[1]?`<small>${esc(b[1])}</small>`:''}</kbd>`}
+function nameTag(m){return m?`<span class="nm" style="--c:${col(m.c)}">${esc(m.c.name)}</span>`:'<span class="nm none">未編成</span>'}
+function fmt(t,x){
+  let h=esc(t);
+  h=h.replace(/\[(A長|A|EX長|EX|E|Q|D|CC|連携|交代)\]/g,(_,k)=>chip(TK[k]));
+  h=h.replace(/\{(→)?(main|stun|support|sub|self)\}/g,(_,ar,r)=>{
+    if(x.generic){const tag=`<span class="nm gen">〈${r==='self'?'このキャラ':ROLE[r]}〉</span>`;return ar?`${chip('SW')}で${tag}に交代`:tag}
+    const m=r==='self'?x.owner:x.R[r];
+    if(!ar)return nameTag(m);
+    if(!m)return nameTag(null);
+    const b=sw(x.M,x.from||x.owner,m);
+    if(x.short)return `→${b?chip(b):''}${nameTag(m)}`;
+    return b?`${chip(b)}で${nameTag(m)}に交代`:nameTag(m);
+  });
+  return h;
+}
+function hit(cond,list){cond=cond||{};return list.filter(o=>arr(cond.spec).includes(o.c.spec)||arr(cond.tag).some(t=>arr(o.c.tags).includes(t))||arr(cond.role).includes(o.role)||(o.c.faction&&arr(cond.faction).includes(o.c.faction)))}
+
+function compose(){
+  const M=members();if(!M.length)return null;
+  const R={main:M.find(m=>m.role==='main')||M[0],stun:M.find(m=>m.role==='stun'),support:M.find(m=>m.role==='support'),sub:M.find(m=>m.role==='sub')};
+  const main=R.main;
+  const X=(owner,from,o)=>Object.assign({M,R,owner,from:from||owner},o||{});
+  const B=(m,k)=>m?.c?.blocks?.[k];
+  const S=(m,steps,from)=>arr(steps).map(t=>({t:'s',o:m,h:fmt(t,X(m,from))}));
+  const sb=(a,b)=>{const k=sw(M,a,b);return k?chip(k):''};
+  const glue=(a,b,exit)=>(!b||a===b||exit==='stay')?null:{t:'g',h:exit==='quick'?`クイック支援で${nameTag(b)}へ ${sb(a,b)}`:`${sb(a,b)}で${nameTag(b)}に交代`};
+  const ord=k=>(a,b)=>(B(a,k)?.order??50)-(B(b,k)?.order??50);
+  const cs=(m,b,from)=>b?.short?fmt(b.short,X(m,from,{short:true})):'';
+  const P=[],cheat=[];
+  /* 1 開幕 */
+  const seq=M.filter(m=>m!==main&&B(m,'opener')).sort(ord('opener'));seq.push(main);
+  const op=[];
+  if(seq[0]!==M[0]){op.push({t:'w',h:`出撃（1番目）を${nameTag(seq[0])}にすると最短です。「おすすめの並びにする」で直せます。`});op.push({t:'n',h:`${nameTag(M[0])}で出撃`});const g=glue(M[0],seq[0],'swap');if(g)op.push(g)}
+  else op.push({t:'n',h:`${nameTag(seq[0])}で出撃`});
+  seq.forEach((m,i)=>{const b=B(m,'opener');if(b)op.push(...S(m,b.steps));else op.push({t:'s',o:m,h:'ここから戦闘開始'});const nx=seq[i+1];if(nx){const g=glue(m,nx,b?.exit||'swap');if(g)op.push(g)}});
+  P.push({k:'開幕',lead:'戦闘が始まったら1回だけ。',items:op});
+  cheat.push(['開幕',seq.map((m,i)=>(i?`<span class="ar">→</span>${sb(seq[i-1],m)}`:'')+nameTag(m)+' '+cs(m,B(m,'opener'))).join(' ')]);
+  /* 2 ブレイクまで */
+  const nb=[{t:'n',h:`基本は${nameTag(main)}で戦う`}];
+  const f=B(main,'field');if(f)nb.push(...S(main,f.steps));
+  const ins=M.filter(m=>m!==main&&B(m,'insert')).sort(ord('insert'));
+  for(const m of ins){const b=B(m,'insert');const it=[{t:'g',h:`${sb(main,m)}で${nameTag(m)}に交代`},...S(m,b.steps)];
+    if(b.exitText)it.push({t:'g',h:fmt(b.exitText,X(m))});else{const g=glue(m,main,b.exit||'swap');if(g)it.push(g)}
+    nb.push({t:'grp',title:`${nameTag(m)}を差し込む：${esc(b.trigger||'')}`,items:it})}
+  for(const m of M.filter(m=>m!==main&&B(m,'offfield')))nb.push({t:'grp',title:`${nameTag(m)}は控えで自動`,items:S(m,B(m,'offfield').steps)});
+  const pi=[];
+  if(main.c.parry?.self)pi.push({t:'s',o:main,h:fmt(main.c.parry.text||'',X(main))});
+  else{const pc=M.filter(m=>m!==main&&(m.c.parry?.priority||0)>0).sort((a,b)=>b.c.parry.priority-a.c.parry.priority)[0];
+    if(pc){pi.push({t:'s',o:pc,h:`金色に光ったら${sb(main,pc)} → ${nameTag(pc)}のパリィ支援 → ${chip('A')}で支援突撃`});if(pc.c.parry.note)pi.push({t:'n',h:fmt(pc.c.parry.note,X(pc))})}
+    else pi.push({t:'n',h:'パリィに向く仲間がいません'})}
+  nb.push({t:'grp',title:'パリィ',items:pi});
+  P.push({k:'ブレイクまで',lead:'ここを繰り返す。',items:nb});
+  cheat.push(['ふだん',[nameTag(main)+' '+cs(main,f),...ins.map(m=>cs(m,B(m,'insert'),main))].filter(Boolean).join(' <span class="ar">｜</span> ')]);
+  /* 3 ブレイク */
+  const br=[];const breaker=R.stun||main;const bk=m=>B(m,'break');
+  br.push({t:'n',h:M.length<2?`${nameTag(breaker)}の攻撃でブレイク`:`${nameTag(breaker)}の攻撃でブレイク → 連携の選択が出る`});
+  const co=(a,b)=>(bk(a)?.chainOrder??50)-(bk(b)?.chainOrder??50);
+  let chain=M.filter(m=>m!==main&&bk(m)?.chainUse==='before').sort(co).filter(m=>m!==breaker);
+  const opt=M.filter(m=>m!==main&&bk(m)?.chainUse==='optional').sort(co);
+  if(!chain.length&&breaker===main){const o=opt[0]||M.find(m=>m!==main);if(o)chain.push(o)}
+  for(const m of chain){br.push({t:'g',h:`連携で${nameTag(m)}を選ぶ ${chip('CH')}`});br.push(...S(m,bk(m)?.steps))}
+  const last=chain.length?chain[chain.length-1]:breaker;
+  if(last!==main)br.push({t:'g',h:`連携で${nameTag(main)}を選ぶ ${chip('CH')}`});
+  const mb=bk(main);
+  if(mb){br.push(...S(main,mb.steps));if(mb.note)br.push({t:'n',h:fmt(mb.note,X(main))})}else br.push({t:'s',o:main,h:fmt('一番火力が出るコンボ → [Q]',X(main))});
+  const rest=opt.filter(m=>!chain.includes(m)&&m!==breaker);
+  if(rest.length)br.push({t:'n',h:`余裕があれば、${nameTag(main)}の前に${rest.map(m=>nameTag(m)+(bk(m).chainNote?`（${esc(bk(m).chainNote)}）`:'')).join('・')}の連携も挟める`});
+  br.push({t:'n',h:'ブレイクが終わったら「ブレイクまで」に戻る'});
+  P.push({k:'ブレイクしたら',lead:'ここで一気に火力を出す。',items:br});
+  cheat.push(['ブレイク',M.length<2?`${nameTag(main)} ${cs(main,mb)}`:`${nameTag(breaker)}でブレイク <span class="ar">→</span> 連携 ${[...chain,main].map(nameTag).join(' <span class="ar">→</span> ')} ${cs(main,mb)}`]);
+  /* 4 こんな時は */
+  const rc=[];
+  for(const m of M)for(const r of arr(B(m,'react')))rc.push({t:'grp',title:esc(r.when||''),items:S(m,r.steps,main)});
+  rc.push({t:'grp',title:'吹き飛ばされたら',items:[{t:'n',h:`${chip('SW')}でクイック支援（次・前どちらでも出せる）`}]});
+  P.push({k:'こんな時は',lead:'割り込みの操作。',items:rc});
+  /* チェック */
+  const ck=[];
+  if(M.filter(m=>m.role==='main').length>1)ck.push({c:'ng',h:'メインが2人います。上のキャラを主役として組み立てます'});
+  if(!M.some(m=>m.role==='main'))ck.push({c:'ng',h:`メイン役がいないので${nameTag(main)}を主役として組み立てます`});
+  if(M.length===3&&!R.stun)ck.push({c:'ng',h:'ブレイク役がいません。ブレイクに時間がかかります'});
+  for(const m of M){const o=M.filter(x=>x!==m);
+    for(const n of arr(m.c.needs)){const h=hit(n.any,o);ck.push({c:h.length?'':'ng',h:`${nameTag(m)} ${esc(h.length?n.ok:n.ng)}`})}
+    for(const s of arr(m.c.synergy)){const h=hit(s.when,o);if(h.length)ck.push({c:'sy',h:`${nameTag(m)} ${esc(s.text||'').replace('{names}',h.map(nameTag).join('・'))}`})}}
+  return {P,cheat,ck};
+}
+
+function list(items){let last=null;return `<ol class="st">${items.map(it=>{
+  if(it.t==='grp'){last=null;return `<li class="grp"><p class="gt">${it.title}</p>${list(it.items)}</li>`}
+  if(it.t==='g'){last=null;return `<li class="gl"><span class="ar" aria-hidden="true">↳</span><span>${it.h}</span></li>`}
+  if(it.t==='n'||it.t==='w'){last=null;return `<li class="${it.t==='w'?'wn':'nt'}">${it.h}</li>`}
+  const who=it.o!==last?nameTag(it.o)+' ':'';last=it.o;return `<li>${who}${it.h}</li>`}).join('')}</ol>`}
+
+function flat(P){const out=[];for(const p of P){if(p.k==='こんな時は')continue;const walk=(items,g)=>{for(const it of items){if(it.t==='grp')walk(it.items,it.title);else if(it.t!=='w')out.push({p:p.k,g,it})}};walk(p.items,'')}return out}
+
+function renderParty(){
+  const A=all();const ids=Object.keys(A);
+  $('#slots').innerHTML=party.map((p,i)=>{
+    const used=party.filter((q,j)=>j!==i).map(q=>q.id);
+    const opts=['<option value="">（空き）</option>',...ids.map(id=>`<option value="${esc(id)}"${id===p.id?' selected':''}${used.includes(id)?' disabled':''}>${esc(A[id].name)}${A[id].generic?'':'（'+esc(A[id].spec||'')+'）'}</option>`)].join('');
+    const ro=Object.keys(ROLE).map(r=>`<option value="${r}"${r===p.role?' selected':''}>${ROLE[r]}</option>`).join('');
+    return `<div class="slot"><div class="n">${i+1}${i===0?'<small>出撃</small>':''}</div>
+      <select id="slot-c${i}" data-si="${i}" aria-label="${i+1}番目のキャラ">${opts}</select>
+      <select id="slot-r${i}" class="rl" data-ri="${i}" aria-label="${i+1}番目の役割">${ro}</select>
+      <button type="button" class="ib" data-up="${i}" aria-label="上へ"${i===0?' disabled':''}>↑</button>
+      <button type="button" class="ib" data-dn="${i}" aria-label="下へ"${i===2?' disabled':''}>↓</button></div>`}).join('');
+}
+function renderRot(){
+  const r=compose();
+  if(!r){$('#rot').innerHTML='<div class="empty">左のパーティにキャラを入れると、ここに回し方が組み上がります。</div>';$('#checks').innerHTML='';flatSteps=[];return}
+  $('#checks').innerHTML=r.ck.length?r.ck.map(c=>`<li class="${c.c}">${c.h}</li>`).join(''):'<li>特に問題なし</li>';
+  flatSteps=flat(r.P);
+  $('#rot').innerHTML=`<div class="cheat"><h2>覚えるだけ版</h2>${r.cheat.map(([l,h])=>`<div class="ln"><span class="lb">${l}</span><span class="fl">${h}</span></div>`).join('')}</div>
+  <div class="bar"><span class="sub">ボタン表示：${pf==='ps'?'PlayStation':pf==='xb'?'Xbox':'PC'}の初期配置</span><button type="button" class="btn pri" id="prac">1ステップずつ練習する</button></div>
+  ${r.P.map((p,i)=>`<section class="ph"><h3><i>${i+1}</i>${p.k}</h3><p class="lead">${p.lead}</p>${list(p.items)}</section>`).join('')}`;
+}
+
+function blockView(c){
+  const b=c.blocks||{};const G={generic:true,M:[],R:{}};const L=steps=>`<ol>${arr(steps).map(s=>`<li>${fmt(s,G)}</li>`).join('')}</ol>`;
+  const out=[];
+  if(b.opener)out.push(`<div class="blk"><h3>開幕の部品</h3><p>順番 ${esc(b.opener.order??50)}（小さいほど先）／抜け方：${EXIT[b.opener.exit]||EXIT.swap}</p>${L(b.opener.steps)}</div>`);
+  if(b.field)out.push(`<div class="blk"><h3>メインで場にいる時</h3>${L(b.field.steps)}</div>`);
+  if(b.insert)out.push(`<div class="blk"><h3>差し込みの部品</h3><p>タイミング：${esc(b.insert.trigger||'')}／抜け方：${b.insert.exitText?fmt(b.insert.exitText,G):EXIT[b.insert.exit]||EXIT.swap}</p>${L(b.insert.steps)}</div>`);
+  if(b.offfield)out.push(`<div class="blk"><h3>控えで自動</h3>${L(b.offfield.steps)}</div>`);
+  if(b.break)out.push(`<div class="blk"><h3>ブレイク時の部品</h3><p>連携での扱い：${CHAIN[b.break.chainUse]||CHAIN.optional}</p>${L(b.break.steps)}</div>`);
+  for(const r of arr(b.react))out.push(`<div class="blk"><h3>割り込み：${esc(r.when||'')}</h3>${L(r.steps)}</div>`);
+  if(c.parry)out.push(`<div class="blk"><h3>パリィ</h3><p>${c.parry.self?fmt(c.parry.text||'',G):'優先度 '+esc(c.parry.priority??0)+(c.parry.note?'：'+esc(c.parry.note):'')}</p></div>`);
+  return out.join('')||'<p class="sub">部品がまだありません。</p>';
+}
+function renderChar(){
+  const A=all();const M=members();const ids=[...M.map(m=>m.c.id),...Object.keys(A).filter(id=>!M.some(m=>m.c.id===id))];
+  if(!charSel||!A[charSel])charSel=ids[0];
+  $('#csel').innerHTML=ids.map(id=>`<option value="${esc(id)}"${id===charSel?' selected':''}>${esc(A[id].name)}</option>`).join('');
+  const c=A[charSel];if(!c){$('#cview').innerHTML='';return}
+  try{
+  const G={generic:true,M:[],R:{}};
+  const res=arr(c.resources),mv=arr(c.moves),src=arr(c.sources).filter(s=>/^https:\/\//.test(s?.[1]||''));
+  $('#cview').innerHTML=`<div class="hero" style="--c:${col(c)}"><h2>${esc(c.name)}</h2><div class="tags"><span>${esc(c.rank||'-')}</span><span>${esc(c.attr||'-')}</span><span>${esc(c.spec||'-')}</span>${c.faction?`<span>${esc(c.faction)}</span>`:''}<span>基本の役割：${ROLE[c.defaultRole]||'-'}</span></div><p>${esc(c.summary||'')}</p></div>
+  <div class="cols">
+   <div class="card"><h2>単体での回し方</h2><ol style="padding-left:1.4em;line-height:1.9">${arr(c.solo).map(s=>`<li>${fmt(s,G)}</li>`).join('')}</ol>
+    ${res.length?`<h2 style="margin-top:16px">固有リソース</h2><dl class="res">${res.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`:''}</div>
+   <div class="card"><h2>パーティ用の部品</h2><p class="sub">〈メイン〉などはパーティを組んだ時に名前と交代ボタンへ置き換わります。</p>${blockView(c)}</div>
+  </div>
+  ${mv.length?`<div class="card" style="margin-top:14px"><h2>操作一覧</h2><table class="stack"><thead><tr><th>技</th><th>操作</th><th>内容</th></tr></thead><tbody>${mv.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td class="in">${fmt(m[1]||'',G)}</td><td>${fmt(m[2]||'',G)}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${src.length?`<div class="card src"><h2>出典</h2><ul>${src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul><p class="sub">Ver.3.4（2026年12月）時点の攻略サイト情報。スキル名の表記はサイトで少し違うことがあるので、ゲーム内で確認を。</p></div>`:''}`;
+  }catch(e){$('#cview').innerHTML='<div class="empty">このキャラのデータを表示できません。編集タブでJSONを確認してください。</div>'}
+}
+
+function renderEdit(){
+  const A=all();
+  const stl=store==='db'?'保存先：クラウド（この画面を開いたどの端末からも同じデータ。チャットでClaudeに追加を頼むこともできます）':store==='slow'?'保存先：クラウドに接続できていません（この端末にだけ保存中）':'保存先：この端末のブラウザだけ';
+  const rows=Object.keys(A).map(id=>{const c=A[id];const b=BUILTIN.find(x=>x.id===id);const kind=customs[id]?(b?'内蔵を編集':'自作'):'内蔵';
+    return `<li><span class="nm" style="--c:${col(c)}">${esc(c.name)}</span><span class="badge">${kind}</span><span class="grow"></span>
+    <button type="button" class="btn" data-ed="${esc(id)}">編集</button><button type="button" class="btn" data-cp="${esc(id)}">複製</button>
+    ${customs[id]?`<button type="button" class="btn" data-del="${esc(id)}">${b?'元に戻す':'削除'}</button>`:''}</li>`}).join('');
+  const help=`<table class="help"><tbody>${TKD.map(([t,d])=>`<tr><td><code>${esc(t)}</code></td><td>${fmt(t,{generic:true})} ${esc(d)}</td></tr>`).join('')}
+   <tr><td><code>{main}</code> <code>{stun}</code> <code>{support}</code> <code>{sub}</code> <code>{self}</code></td><td>その役割のキャラ名（selfは自分）</td></tr>
+   <tr><td><code>{→main}</code> など</td><td>並び順から次（R1）／前（L1）を自動で選んで「R1で〇〇に交代」と表示</td></tr></tbody></table>
+   <p><b>blocks（パーティ用の部品）</b></p><ul>
+   <li><code>opener</code> 開幕：<code>order</code>（小さいほど先）、<code>steps</code>、<code>exit</code>（quick＝クイック支援／swap＝交代／stay）</li>
+   <li><code>field</code> メインで場にいる時の動き</li>
+   <li><code>insert</code> 差し込み：<code>trigger</code>（タイミング）、<code>steps</code>、<code>exit</code>か<code>exitText</code></li>
+   <li><code>offfield</code> 控えで自動でやってくれること</li>
+   <li><code>break</code> ブレイク時：<code>chainUse</code>（main／before／optional／skip）、<code>chainOrder</code>、<code>chainNote</code>、<code>steps</code></li>
+   <li><code>react</code> 割り込み：<code>[{"when":"…","steps":[…]}]</code></li>
+   <li>どの部品も<code>short</code>を書くと「覚えるだけ版」に出ます</li></ul>
+   <p><b>そのほか</b>：<code>parry</code>（<code>priority</code>が大きいほどパリィ役に選ばれる。自分でパリィが出るキャラは<code>self:true</code>と<code>text</code>）、<code>needs</code>（追加能力の条件 <code>{"any":{"spec":["撃破"]},"ok":"…","ng":"…"}</code>）、<code>synergy</code>（<code>{"when":{"tag":["重傷"]},"text":"{names}の…"}</code>）、<code>tags</code>（相性判定用の目印）。</p>`;
+  $('#v-edit').innerHTML=`<div class="split"><aside class="side"><div class="card"><h2>キャラ一覧</h2><p class="st-line">${esc(stl)}</p>
+    ${cloudEmpty&&Object.keys(customs).length?`<div class="btns"><button type="button" class="btn pri" id="mig">この端末の自作キャラをクラウドに移す</button></div>`:''}
+    <ul class="elist">${rows}</ul><div class="btns"><button type="button" class="btn pri" id="newc">新しいキャラを作る</button></div></div></aside>
+   <div><div class="card"><h2>${editing?'編集中：'+esc(editing.name||''):'JSONで編集'}</h2><p class="sub">一覧の「編集」か「新しいキャラを作る」でここに読み込みます。内蔵キャラを編集すると、同じidの上書きとして保存されます。</p>
+    <label for="ej" class="sub">キャラのデータ（JSON）</label><textarea id="ej" spellcheck="false">${editing?esc(JSON.stringify(editing,null,1)):''}</textarea>
+    ${emsg?`<p class="${emsg.startsWith('✓')?'ok':'err'}">${esc(emsg)}</p>`:''}
+    <div class="btns"><button type="button" class="btn pri" id="esave">保存</button><button type="button" class="btn" id="eclose">閉じる</button></div>
+    <details><summary>書き方</summary>${help}</details></div>
+   <div class="card"><h2>書き出し・読み込み</h2><p class="sub">自作・編集したキャラをまとめてJSONで書き出し、別の場所に貼って保存できます。読み込みは、下の欄に貼って「読み込む」。</p>
+    <label for="io" class="sub">まとめJSON</label><textarea id="io" spellcheck="false" style="min-height:160px"></textarea>
+    <div class="btns"><button type="button" class="btn" id="exp">書き出す</button><button type="button" class="btn" id="cpy">コピー</button><button type="button" class="btn pri" id="imp">読み込む</button></div></div></div></div>`;
+}
+
+function render(){
+  document.querySelectorAll('[data-pf]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pf===pf)));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  for(const v of ['rot','char','edit'])$('#v-'+v).hidden=v!==tab;
+  renderParty();renderRot();
+  if(tab==='char')renderChar();
+  if(tab==='edit')renderEdit();
+}
+const saveParty=()=>LS.set('zr.party',party);
+
+function validate(o){
+  if(!o||typeof o!=='object'||Array.isArray(o))return 'JSONのいちばん外側は { } にしてください';
+  if(typeof o.id!=='string'||!/^[A-Za-z0-9_\-.~:@+]{1,60}$/.test(o.id))return 'id は半角英数字と _ - . だけで書いてください（例：my-agent）';
+  if(typeof o.name!=='string'||!o.name.trim())return 'name（キャラ名）が必要です';
+  if(o.blocks!=null&&typeof o.blocks!=='object')return 'blocks は { } で書いてください';
+  if(JSON.stringify(o).length>200000)return 'データが大きすぎます';
+  return '';
+}
+async function saveChar(o){
+  customs={...customs,[o.id]:o};LS.set('zr.customs',customs);
+  if(DB){try{await DB.collection('chars').doc(o.id).set(o)}catch(e){emsg='クラウドに保存できませんでした（この端末には保存済み）';render();return false}}
+  return true;
+}
+async function delChar(id){
+  const n={...customs};delete n[id];customs=n;LS.set('zr.customs',customs);
+  if(DB){try{await DB.collection('chars').doc(id).delete()}catch(e){}}
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.pf){pf=t.dataset.pf;LS.set('zr.pf',pf);render();return}
+  if(t.dataset.tab){tab=t.dataset.tab;LS.set('zr.tab',tab);render();return}
+  if(t.dataset.up){const i=+t.dataset.up;[party[i-1],party[i]]=[party[i],party[i-1]];saveParty();render();return}
+  if(t.dataset.dn){const i=+t.dataset.dn;[party[i+1],party[i]]=[party[i],party[i+1]];saveParty();render();return}
+  if(t.id==='reco'){const M=members();const main=M.find(m=>m.role==='main')||M[0];if(!main)return;
+    const seq=M.filter(m=>m!==main&&m.c.blocks?.opener).sort((a,b)=>(a.c.blocks.opener.order??50)-(b.c.blocks.opener.order??50));seq.push(main);
+    const order=[...seq,...M.filter(m=>!seq.includes(m))].map(m=>party[m.slot]);while(order.length<3)order.push({id:'',role:'sub'});party=order;saveParty();render();return}
+  if(t.id==='prac'){if(!flatSteps.length)return;ovi=0;showOv();$('#ov').hidden=false;$('#ovnext').focus();return}
+  if(t.id==='ovx'){$('#ov').hidden=true;$('#prac')?.focus();return}
+  if(t.id==='ovprev'){ovi=Math.max(0,ovi-1);showOv();return}
+  if(t.id==='ovnext'){if(ovi>=flatSteps.length-1){$('#ov').hidden=true;return}ovi++;showOv();return}
+  const A=all();
+  if(t.dataset.ed){editing=JSON.parse(JSON.stringify(A[t.dataset.ed]));emsg='';render();$('#ej').focus();return}
+  if(t.dataset.cp){const c=JSON.parse(JSON.stringify(A[t.dataset.cp]));c.id=c.id+'-copy';c.name=c.name+'（コピー）';delete c.generic;editing=c;emsg='idと名前を変えて保存してください';render();return}
+  if(t.dataset.del){await delChar(t.dataset.del);editing=null;emsg='';render();return}
+  if(t.id==='newc'){editing=JSON.parse(JSON.stringify(TEMPLATE));emsg='';render();return}
+  if(t.id==='eclose'){editing=null;emsg='';render();return}
+  if(t.id==='esave'){let o;try{o=JSON.parse($('#ej').value)}catch(err){emsg='JSONの書き方に誤りがあります：'+err.message;render();return}
+    const v=validate(o);if(v){emsg=v;editing=o&&typeof o==='object'?o:editing;render();return}
+    emsg='';const ok=await saveChar(o);if(ok){editing=o;emsg='✓ 保存しました';render()}return}
+  if(t.id==='exp'){$('#io').value=JSON.stringify(Object.values(customs),null,1);return}
+  if(t.id==='cpy'){const v=$('#io').value;try{await navigator.clipboard.writeText(v);t.textContent='コピーしました'}catch(err){$('#io').select();t.textContent='選択したのでコピーしてください'}return}
+  if(t.id==='imp'){let a;try{a=JSON.parse($('#io').value)}catch(err){emsg='読み込み：JSONの書き方に誤りがあります';render();return}
+    a=Array.isArray(a)?a:[a];let n=0,bad=0;for(const o of a){if(validate(o)){bad++;continue}if(await saveChar(o))n++}
+    emsg=`✓ ${n}件読み込みました`+(bad?`（${bad}件は形式が違うので飛ばしました）`:'');render();return}
+  if(t.id==='mig'){let n=0;for(const id of Object.keys(customs)){try{await DB.collection('chars').doc(id).set(customs[id]);n++}catch(err){}}cloudEmpty=false;emsg=`✓ ${n}件をクラウドに移しました`;render();return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.si!=null){const i=+t.dataset.si;const c=all()[t.value];party[i]={id:t.value,role:c?.defaultRole&&ROLE[c.defaultRole]?c.defaultRole:'sub'};saveParty();render();return}
+  if(t.dataset.ri!=null){party[+t.dataset.ri].role=t.value;saveParty();render();return}
+  if(t.id==='csel'){charSel=t.value;renderChar()}
+});
+function showOv(){const s=flatSteps[ovi];if(!s)return;$('#ovp').textContent=s.p;$('#ovg').innerHTML=s.g||'';
+  $('#ovs').innerHTML=(s.it.t==='s'?nameTag(s.it.o)+' ':'')+s.it.h;$('#ovn').textContent=`${ovi+1} / ${flatSteps.length}`;
+  $('#ovprev').disabled=ovi===0;$('#ovnext').textContent=ovi>=flatSteps.length-1?'おわり':'次へ ▶'}
+document.addEventListener('keydown',e=>{if($('#ov').hidden)return;if(e.key==='ArrowRight')$('#ovnext').click();if(e.key==='ArrowLeft')$('#ovprev').click();if(e.key==='Escape')$('#ovx').click()});
+
+render();
+
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=='function'){store='local';return}
+    const db=await window.claude.use('db');
+    if(!db){store='local';if(tab==='edit')render();return}
+    DB=db;
+    const timer=setTimeout(()=>{store='slow';if(tab==='edit')render()},10000);
+    db.collection('chars').onSnapshot(s=>{
+      if(!s.metadata.fromCache)clearTimeout(timer);
+      const m={};for(const d of s.docs){const v=d.data();if(v&&typeof v.name==='string')m[d.id]=v}
+      if(s.empty&&!s.metadata.fromCache){cloudEmpty=true;store='db';if(tab==='edit')render();return}
+      cloudEmpty=false;customs=m;LS.set('zr.customs',customs);store='db';render();
+    },()=>{clearTimeout(timer);DB=null;store='local';if(tab==='edit')render()});
+  }catch(e){store='local'}
+})();
+}
+</script>
+</body>
+</html>

@@ -8,8 +8,8 @@ const DIR = join(dirname(fileURLToPath(import.meta.url)), "../src/data/character
 
 // src/data/buttons.ts・theme.ts と揃えること
 const BUTTON_IDS = ["normal", "special", "ex", "dodge", "counter", "assist", "parry", "chain", "ult"];
-const ATTRS = ["炎", "氷", "電気", "物理", "エーテル", "霜烈", "玄墨", "風", "凛刃"];
-const ROLES = ["強攻", "撃破", "異常", "支援", "防護", "命破"];
+const ATTRS = ["炎", "氷", "電気", "物理", "エーテル", "霜烈", "玄墨", "風", "凛刃", "燎源"];
+const ROLES = ["強攻", "撃破", "異常", "支援", "防護", "命破", "鋭御"];
 const RARITIES = ["S", "A", "Z"];
 
 const errors = [];

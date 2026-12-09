@@ -55,6 +55,9 @@ import spbilly from "./spbilly.json";
 import evelyn from "./evelyn.json";
 import lucia from "./lucia.json";
 import alice from "./alice.json";
+import sunbringer from "./sunbringer.json";
+import robin from "./robin.json";
+import roxy from "./roxy.json";
 
 // 1キャラ = 1ファイル。追加時はimportしてこの配列に足す。
 export const CHARACTERS: Character[] = [
@@ -114,6 +117,9 @@ export const CHARACTERS: Character[] = [
   evelyn,
   lucia,
   alice,
+  sunbringer,
+  robin,
+  roxy,
 ] as Character[];
 
 export function findCharacter(id: string): Character | undefined {

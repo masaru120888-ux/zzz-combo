@@ -1,0 +1,12 @@
+{
+  "id": "robin",
+  "name": "ロビン",
+  "faction": "未知なる境域",
+  "rarity": "S",
+  "attr": "エーテル",
+  "role": "防護",
+  "color": "#b07cff",
+  "metaVerified": false,
+  "note": "回し方シミュレーター用に追加。属性・特性・陣営は攻略サイト(gabbutz・Game8・GameWith)の記載のみで未確認。アイコン無し",
+  "combos": []
+}
