@@ -47,6 +47,17 @@ import nicole from "./nicole.json";
 import orphie from "./orphie.json";
 import piper from "./piper.json";
 import promeia from "./promeia.json";
+import pulchra from "./pulchra.json";
+import pyrois from "./pyrois.json";
+import rina from "./rina.json";
+import seed from "./seed.json";
+import soldier11 from "./soldier11.json";
+import spbilly from "./spbilly.json";
+import verlina from "./verlina.json";
+import yanagi from "./yanagi.json";
+import yeshunguang from "./yeshunguang.json";
+import yidhari from "./yidhari.json";
+import zao from "./zao.json";
 import genericAttack from "./_generic-attack.json";
 import genericStun from "./_generic-stun.json";
 import genericSupport from "./_generic-support.json";
@@ -103,6 +114,17 @@ export const ROTATION_PARTS = [
   orphie,
   piper,
   promeia,
+  pulchra,
+  pyrois,
+  rina,
+  seed,
+  soldier11,
+  spbilly,
+  verlina,
+  yanagi,
+  yeshunguang,
+  yidhari,
+  zao,
 ] as unknown as RotationParts[];
 
 // 部品が未登録のキャラの代わりに使う汎用部品
