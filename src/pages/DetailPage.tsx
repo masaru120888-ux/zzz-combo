@@ -1,22 +1,11 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import type { Combo } from "../data/types";
 import { findCharacter } from "../data/characters";
 import { ATTR_COLOR } from "../data/theme";
-import { ComboRow } from "../components/ComboRow";
+import { CharacterGuidePanel } from "../components/CharacterGuidePanel";
 import { findBuild } from "../data/builds";
 import { CoreStatBanner, IdealStats } from "../components/BuildPanel";
 import { SynergyPanel } from "../components/SynergyPanel";
-
-// group文字列の初出順を保ってグルーピングする
-function groupCombos(combos: Combo[]): [string, Combo[]][] {
-  const map = new Map<string, Combo[]>();
-  for (const c of combos) {
-    if (!map.has(c.group)) map.set(c.group, []);
-    map.get(c.group)!.push(c);
-  }
-  return [...map.entries()];
-}
 
 export function DetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -80,30 +69,13 @@ export function DetailPage() {
         )}
       </header>
 
+      {build && <CoreStatBanner build={build} />}
+      <CharacterGuidePanel chara={chara} />
       {build && (
         <>
-          <CoreStatBanner build={build} />
           <IdealStats build={build} />
           <SynergyPanel chara={chara} build={build} />
         </>
-      )}
-
-      <h2 className="section-title">コンボ</h2>
-      {chara.combos.length === 0 ? (
-        <div className="empty-combos">
-          コンボ未登録
-          <br />
-          Wiki・攻略動画から採取したコンボが登録されるとここに表示されます
-        </div>
-      ) : (
-        groupCombos(chara.combos).map(([group, combos]) => (
-          <section key={group} className="combo-group">
-            <h2>{group}</h2>
-            {combos.map((c, i) => (
-              <ComboRow key={i} combo={c} />
-            ))}
-          </section>
-        ))
       )}
     </div>
   );

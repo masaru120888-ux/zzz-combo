@@ -17,23 +17,6 @@ export interface PadPress {
   cancel?: boolean;          // 連携キャンセル(dodge と同じボタン)
 }
 
-export interface ComboStep {
-  btn: ButtonId;
-  hold?: boolean;    // 長押し
-  count?: number;    // 連打回数(2以上のとき表示)
-  note?: string;     // 補足(例:「落霜獲得」)
-}
-
-export interface Combo {
-  group: string;         // "基本ループ" | "状況別" | "応用" など
-  name: string;
-  desc: string;          // 1〜2文の説明
-  steps: ComboStep[];
-  source: string;        // 出典URL(必須)
-  sourceDate: string;    // "2026-07-20"
-  verified: boolean;     // 実機確認済みか
-}
-
 export type Attr =
   | "炎" | "氷" | "電気" | "物理" | "エーテル"
   | "霜烈" | "玄墨" | "風" | "凛刃" | "燎源";
@@ -50,7 +33,6 @@ export interface Character {
   image?: string;        // 顔アイコン(public/chars/)。無ければプレースホルダ表示
   metaVerified?: boolean; // 属性・陣営・アイコン照合を確認済みか
   note?: string;         // メタ情報の確認メモ(未確認箇所など)
-  combos: Combo[];
 }
 
 // 3人編成(localStorageに保存。閲覧専用アプリのためサーバー保存はしない)
@@ -70,9 +52,17 @@ export type RoleKey = "main" | "stun" | "support" | "sub";
 export type ExitKind = "quick" | "swap" | "stay";            // クイック支援で抜ける/ふつうに交代/そのまま
 export type ChainUse = "main" | "before" | "optional" | "skip"; // 連携での扱い
 
+// その場面で使うコンボ。手順は1手ずつ(トークン可)。キャラ詳細と編成の回し方の両方に出る
+export interface ComboDef {
+  name: string;
+  steps: string[];
+  note?: string;         // 補足(ポイント・注意)
+}
+
 export interface RotationBlock {
   steps: string[];       // 手順文(トークン可: [A] [EX長] {→main} など)
   short?: string;        // 「覚えるだけ版」に出す短い書き方
+  combos?: ComboDef[];
 }
 export interface OpenerBlock extends RotationBlock {
   order?: number;        // 小さいほど先(省略時50)
@@ -93,12 +83,13 @@ export interface BreakBlock extends RotationBlock {
 export interface ReactBlock {
   when: string;
   steps: string[];
+  combos?: ComboDef[];
 }
 export interface RotationBlocks {
   opener?: OpenerBlock;
   field?: RotationBlock;
   insert?: InsertBlock;
-  offfield?: { steps: string[] };
+  offfield?: { steps: string[]; combos?: ComboDef[] };
   break?: BreakBlock;
   react?: ReactBlock[];
 }

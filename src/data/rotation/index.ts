@@ -3,6 +3,16 @@ import sunbringer from "./sunbringer.json";
 import robin from "./robin.json";
 import roxy from "./roxy.json";
 import norma from "./norma.json";
+import miyabi from "./miyabi.json";
+import grace from "./grace.json";
+import soukaku from "./soukaku.json";
+import ellen from "./ellen.json";
+import lycaon from "./lycaon.json";
+import yixuan from "./yixuan.json";
+import jufufu from "./jufufu.json";
+import panyinhu from "./panyinhu.json";
+import evelyn from "./evelyn.json";
+import astra from "./astra.json";
 import genericAttack from "./_generic-attack.json";
 import genericStun from "./_generic-stun.json";
 import genericSupport from "./_generic-support.json";
@@ -15,6 +25,16 @@ export const ROTATION_PARTS = [
   robin,
   roxy,
   norma,
+  miyabi,
+  grace,
+  soukaku,
+  ellen,
+  lycaon,
+  yixuan,
+  jufufu,
+  panyinhu,
+  evelyn,
+  astra,
 ] as unknown as RotationParts[];
 
 // 部品が未登録のキャラの代わりに使う汎用部品
