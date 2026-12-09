@@ -114,7 +114,7 @@ a { color: inherit; text-decoration: none; }
 .chara-card .name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
 .chara-card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 .chara-card .count { font-size: 11px; color: var(--sub); }
-.chara-card .count b { color: var(--accent); font-size: 13px; }
+.chara-card .count b { color: var(--accent); }
 
 .badge {
   display: inline-block;
@@ -179,45 +179,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0 0 10px;
   letter-spacing: 0.08em;
 }
-.combo-row {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-}
-.combo-row .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.combo-row .name { font-weight: 700; font-size: 14px; }
 .badge.unverified { background: #3a2a00; color: #ffb02e; border-color: #6b4e00; }
-.combo-row .desc { font-size: 12px; color: var(--sub); margin: 0 0 10px; line-height: 1.6; }
-.combo-row .steps { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; row-gap: 10px; }
-.step-sep { color: var(--sub); font-size: 10px; align-self: center; }
-.combo-row .source {
-  margin-top: 10px;
-  font-size: 11px;
-}
-.combo-row .source a { color: #6fb8ff; text-decoration: underline; }
-.combo-row .source .date { color: var(--sub); margin-left: 6px; }
-
-.chip-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-.chip-hold, .chip-count {
-  font-size: 10px;
-  font-weight: 800;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.25);
-}
-.chip-note { font-size: 10px; color: var(--sub); }
 
 .empty-combos {
   border: 1px dashed var(--line);
@@ -695,3 +657,133 @@ a { color: inherit; text-decoration: none; }
 .pair-none { font-size: 12px; color: var(--sub); margin: 6px 0 0; }
 .swap-block + .swap-block { margin-top: 12px; }
 .swap-head { font-size: 12px; font-weight: 800; margin: 0 0 6px; }
+
+/* ───────── 回し方・コンボ(キャラ詳細 / 編成詳細) ───────── */
+.pad-toggle { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+.pad-toggle .filter-chip { padding: 3px 10px; font-size: 11px; }
+
+.pad-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0 2px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.pad-chip small { font-size: 9px; font-weight: 700; opacity: 0.85; }
+.rt-name { color: var(--text); }
+.rt-role { color: var(--accent); font-weight: 700; }
+.rt-nobody { color: #ff4757; }
+.rt-sep { color: var(--sub); margin: 0 2px; }
+
+.guide-summary { margin: 0 0 4px; font-size: 13px; line-height: 1.7; }
+.guide-generic { font-size: 12px; color: var(--sub); line-height: 1.7; }
+.guide-generic p { margin: 0 0 6px; }
+.guide-links a, .build-sources a { margin-right: 8px; }
+.guide-links a { color: #6fb8ff; text-decoration: underline; }
+.guide-res { margin: 0; display: grid; gap: 6px; }
+.guide-res div { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; font-size: 12px; line-height: 1.6; }
+.guide-res dt { font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+.guide-res dd { margin: 0; color: var(--sub); }
+
+/* 場面(条件)ごとのブロック */
+.scene {
+  --scene-color: var(--accent);
+  margin-top: 14px;
+  padding-left: 10px;
+  border-left: 3px solid var(--scene-color);
+}
+.scene-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--scene-color);
+  line-height: 1.5;
+}
+.scene-title small { margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--sub); }
+details.scene > summary { cursor: pointer; list-style: none; }
+details.scene > summary::-webkit-details-marker { display: none; }
+details.scene > summary::before { content: "▶"; display: inline-block; margin-right: 6px; font-size: 10px; transition: transform 0.15s; }
+details.scene[open] > summary::before { transform: rotate(90deg); }
+.scene-lead { margin: -2px 0 6px; font-size: 11px; color: var(--sub); }
+.scene-steps { margin: 0; padding-left: 1.2em; font-size: 13px; line-height: 1.9; }
+
+.combo-card {
+  margin-top: 8px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.combo-name { margin: 0 0 4px; font-size: 13px; font-weight: 800; }
+.combo-owner {
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  background: var(--owner-color, var(--line));
+  color: #111114;
+}
+.combo-steps { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.8; }
+.combo-steps li { display: grid; grid-template-columns: 1.4em 1fr; }
+.combo-no { color: var(--sub); }
+.combo-note { margin: 4px 0 0; font-size: 11px; color: var(--sub); line-height: 1.6; }
+
+/* 編成の回し方 */
+.role-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.role-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.role-name { font-weight: 700; line-break: strict; }
+.role-list select {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.rot-reorder { margin-top: 10px; }
+.rot-generic { margin: 8px 0 0; font-size: 11px; color: #ffb02e; line-height: 1.6; }
+.cheat { margin: 0; display: grid; gap: 6px; }
+.cheat div { display: grid; grid-template-columns: 4.2em 1fr; gap: 6px; font-size: 13px; line-height: 1.8; }
+.cheat dt { font-size: 11px; font-weight: 800; color: var(--accent); padding-top: 3px; }
+.cheat dd { margin: 0; }
+
+.rot-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.8; }
+.rot-step { display: grid; grid-template-columns: auto 1fr; gap: 6px; align-items: start; }
+.rot-owner {
+  margin-top: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.7;
+  white-space: nowrap;
+  background: var(--owner-color, var(--line));
+  color: #111114;
+}
+.rot-glue { color: #6fb8ff; padding-left: 4px; }
+.rot-glue::before { content: "↳ "; }
+.rot-note { color: var(--sub); font-size: 12px; }
+.rot-warn { color: #ffb02e; font-size: 12px; }
+.rot-group {
+  margin: 4px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.rot-group-title { margin: 0 0 4px; font-size: 12px; font-weight: 800; }
+.rot-combo .combo-card { margin-top: 2px; }
+.rot-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; line-height: 1.7; }
+.rot-checks li { display: grid; grid-template-columns: 1.4em 1fr; gap: 4px; }
+.rot-check-mark { font-weight: 800; text-align: center; }
+.rot-checks .ng .rot-check-mark { color: #ff4757; }
+.rot-checks .ok .rot-check-mark { color: #3ecf6f; }
+.rot-checks .synergy .rot-check-mark { color: #c08bff; }
+

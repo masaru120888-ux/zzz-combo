@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { CHARACTERS, findCharacter } from "../../data/characters";
-import { GENERIC_PARTS, ROTATION_PARTS } from "../../data/rotation";
+import { findRotationParts, GENERIC_PARTS, ROTATION_PARTS } from "../../data/rotation";
 import type { RotationParts, Team } from "../../data/types";
 import {
   buildMembers,
+  characterGuide,
   composeRotation,
   findUnknownTokens,
   flattenSteps,
   parseGeneric,
+  parseText,
   recommendOrder,
   recommendTeamOrder,
   richToText,
@@ -27,9 +29,11 @@ function lines(items: StepItem[], kind?: StepItem["kind"]): string[] {
   return items.flatMap((it) =>
     it.kind === "group"
       ? [...(kind ? [] : [richToText(it.title, "ps")]), ...lines(it.items, kind)]
-      : !kind || it.kind === kind
-        ? [richToText(it.text, "ps")]
-        : [],
+      : kind && it.kind !== kind
+        ? []
+        : it.kind === "combo"
+          ? [`《${it.combo.name}》`, ...it.combo.steps.map((st) => richToText(st, "ps"))]
+          : [richToText(it.text, "ps")],
   );
 }
 const phase = (r: RotationResult, key: Phase["key"]) => r.phases.find((p) => p.key === key)!;
@@ -181,20 +185,28 @@ describe("1人編成・空き枠", () => {
 });
 
 describe("部品が未登録のキャラ", () => {
+  // データを足しても試験が壊れないよう、まだ部品が無いキャラを特性から選ぶ
+  const unregistered = (role: string) => {
+    const c = CHARACTERS.find((x) => x.role === role && !findRotationParts(x.id));
+    if (!c) throw new Error(`部品が未登録の${role}キャラがいない`);
+    return c;
+  };
+  const atk = unregistered("強攻");
+  const stun = unregistered("撃破");
+  const sup = unregistered("支援");
+  const def = unregistered("防護");
+
   it("特性から汎用部品に置き換わる", () => {
-    const [ellen, lycaon, nicole, caesar] = buildMembers({ members: ["ellen", "lycaon", "nicole", "caesar"] });
-    expect([ellen, lycaon, nicole, caesar].map((m) => m.generic)).toEqual([true, true, true, true]);
-    expect(ellen.parts).toBe(GENERIC_PARTS.attack);
-    expect(lycaon.parts).toBe(GENERIC_PARTS.stun);
-    expect(nicole.parts).toBe(GENERIC_PARTS.support);
-    expect(caesar.parts).toBe(GENERIC_PARTS.support);
-    expect([ellen, lycaon, nicole].map((m) => m.role)).toEqual(["main", "stun", "support"]);
+    const ms = buildMembers({ members: [atk.id, stun.id, sup.id, def.id] });
+    expect(ms.map((m) => m.generic)).toEqual([true, true, true, true]);
+    expect(ms.map((m) => m.parts)).toEqual([GENERIC_PARTS.attack, GENERIC_PARTS.stun, GENERIC_PARTS.support, GENERIC_PARTS.support]);
+    expect(ms.slice(0, 3).map((m) => m.role)).toEqual(["main", "stun", "support"]);
   });
 
   it("汎用部品でも名前と交代ボタンが入る", () => {
-    const r = compose({ members: ["nicole", "lycaon", "ellen"] })!;
-    expect(strip(cheatText(r, "開幕"))).toBe(strip("ニコ △ →R1 ライカン △ →R1 エレン"));
-    expect(strip(cheatText(r, "ブレイク"))).toBe(strip("ライカンでブレイク → 連携 ニコ → エレン コンボ→R2"));
+    const r = compose({ members: [sup.id, stun.id, atk.id] })!;
+    expect(strip(cheatText(r, "開幕"))).toBe(strip(`${sup.name} △ →R1 ${stun.name} △ →R1 ${atk.name}`));
+    expect(strip(cheatText(r, "ブレイク"))).toBe(strip(`${stun.name}でブレイク → 連携 ${sup.name} → ${atk.name} コンボ→R2`));
   });
 
   it("全キャラのどの組み合わせでも組み上がる", () => {
@@ -258,7 +270,11 @@ describe("部品データ", () => {
   it("手順文に不明なトークンが無い", () => {
     for (const p of all) {
       const b = p.blocks;
+      const comboTexts = [b.opener, b.field, b.insert, b.offfield, b.break, ...(b.react ?? [])].flatMap((x) =>
+        (x?.combos ?? []).flatMap((c) => [...c.steps, c.note ?? ""]),
+      );
       const texts = [
+        ...comboTexts,
         ...(p.solo ?? []),
         ...(p.moves ?? []).flatMap((m) => [m[1], m[2]]),
         ...[b.opener, b.field, b.insert, b.break].flatMap((x) => [...(x?.steps ?? []), x?.short ?? ""]),
@@ -273,7 +289,97 @@ describe("部品データ", () => {
     }
   });
 
+  it("コンボに名前と1手以上の手順がある", () => {
+    for (const p of all) {
+      const b = p.blocks;
+      for (const x of [b.opener, b.field, b.insert, b.offfield, b.break, ...(b.react ?? [])]) {
+        for (const c of x?.combos ?? []) {
+          expect(c.name, p.id).toBeTruthy();
+          expect(c.steps.length, `${p.id}: ${c.name}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
   it("不明なトークンを見つけられる", () => {
     expect(findUnknownTokens("[EX長押し] → {mian} → [A]×4 → {→main}")).toEqual(["[EX長押し]", "{mian}"]);
+  });
+});
+
+// 部品にコンボを足した試験用データ(実データに依存しない)
+function withCombos(id: string, patch: (p: RotationParts) => RotationParts): (pid: string) => RotationParts | undefined {
+  return (pid) => {
+    const p = ROTATION_PARTS.find((x) => x.id === pid);
+    return p && pid === id ? patch(structuredClone(p)) : p;
+  };
+}
+
+describe("場面ごとのコンボ", () => {
+  it("[D長] [E長] を長押しのボタンとして読む", () => {
+    const r = parseText("[D長] → [E長] → [A長]", { members: [], roles: {}, generic: true });
+    expect(r.filter((s) => s.t === "btn")).toEqual([
+      { t: "btn", btn: "dodge", hold: true },
+      { t: "btn", btn: "special", hold: true },
+      { t: "btn", btn: "normal", hold: true },
+    ]);
+    expect(findUnknownTokens("[D長] [E長] [D長押し]")).toEqual(["[D長押し]"]);
+  });
+
+  it("メインのブレイクまで・ブレイクしたらのコンボが手順のあとに入る", () => {
+    const find = withCombos("sunbringer", (p) => {
+      p.blocks.field!.combos = [{ name: "基本ループ", steps: ["[A]×4", "[EX] → {→stun}"], note: "エネルギー40で[EX]" }];
+      p.blocks.break!.combos = [{ name: "ブレイク中", steps: ["[Q]", "[A長]"] }];
+      return p;
+    });
+    const team: TeamInput = { members: ["robin", "roxy", "sunbringer"], roles: ["support", "stun", "main"] };
+    const members = buildMembers(team).map((m) => ({ ...m, parts: find(m.char.id) ?? m.parts }));
+    const r = composeRotation(members)!;
+    const field = phase(r, "field").items;
+    const ci = field.findIndex((it) => it.kind === "combo");
+    expect(ci).toBeGreaterThan(0);
+    expect(field[ci - 1].kind).toBe("step");
+    const combo = field[ci] as Extract<StepItem, { kind: "combo" }>;
+    expect(combo.owner.id).toBe("sunbringer");
+    expect(combo.combo.steps.map((s) => richToText(s, "ps"))).toEqual(["□×4", "△ → L1でロクシーに交代"]);
+    expect(richToText(combo.combo.note!, "ps")).toBe("エネルギー40で△");
+    expect(lines(phase(r, "break").items, "combo")).toEqual(["《ブレイク中》", "R2", "□長押し"]);
+    // 練習モードにはコンボを入れない
+    expect(flattenSteps(r.phases).some((s) => (s.item.kind as string) === "combo")).toBe(false);
+  });
+
+  it("こんな時は: 同じ条件は1つの見出しにまとめる", () => {
+    const r = compose({ members: ["soukaku", "miyabi", "lycaon"] })!;
+    const groups = phase(r, "react").items.filter((it) => it.kind === "group");
+    const titles = groups.map((g) => (g.kind === "group" ? richToText(g.title, "ps") : ""));
+    expect(new Set(titles).size).toBe(titles.length);
+    const ult = groups.find((g) => g.kind === "group" && richToText(g.title, "ps") === "終結スキルが溜まったら");
+    expect(ult && ult.kind === "group" && ult.items.map((it) => (it.kind === "step" ? it.owner.id : ""))).toEqual([
+      "soukaku",
+      "miyabi",
+      "lycaon",
+    ]);
+  });
+
+  it("キャラ詳細では場面ごとにまとめ、役割名のまま出す", () => {
+    const robin = ROTATION_PARTS.find((p) => p.id === "robin")!;
+    const g = characterGuide(robin);
+    expect(g.generic).toBe(false);
+    expect(g.sections.map((s) => s.title)).toEqual([
+      "戦闘が始まったら",
+      "差し込む：シャインが120以上になったら",
+      "控えにいる間",
+      "ブレイクしたら",
+      "敵の封殺スキルが当たる直前",
+    ]);
+    expect(g.sections.find((s) => s.key === "break")!.lead).toBe("余裕があれば連携で挟む。シールドで与ダメ+20%");
+    const react = g.sections.find((s) => s.key === "react")!;
+    expect(richToText(react.steps[0], "ps")).toBe("R1/L1で〈このキャラ〉に交代 → カウンター支援で打ち消す（アクセント獲得）");
+    expect(g.resources.length).toBeGreaterThan(0);
+  });
+
+  it("汎用部品は generic として出る", () => {
+    const g = characterGuide(GENERIC_PARTS.attack);
+    expect(g.generic).toBe(true);
+    expect(g.sections.length).toBeGreaterThan(0);
   });
 });

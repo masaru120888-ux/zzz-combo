@@ -18,16 +18,18 @@ export const BUTTON_TOKENS: Record<string, PadPress> = {
   "A": { btn: "normal" },
   "A長": { btn: "normal", hold: true },
   "E": { btn: "special" },
+  "E長": { btn: "special", hold: true },
   "EX": { btn: "ex" },
   "EX長": { btn: "ex", hold: true },
   "Q": { btn: "ult" },
   "D": { btn: "dodge" },
+  "D長": { btn: "dodge", hold: true },
   "CC": { btn: "dodge", cancel: true },
   "連携": { btn: "chain" },
   "交代": { btn: "assist" },
 };
 
-const TOKEN_RE = /\[(A長|A|EX長|EX|E|Q|D|CC|連携|交代)\]|\{(→)?(main|stun|support|sub|self)\}/g;
+const TOKEN_RE = /\[(A長|A|EX長|EX|E長|E|Q|D長|D|CC|連携|交代)\]|\{(→)?(main|stun|support|sub|self)\}/g;
 const ANY_TOKEN_RE = /\[[^\]\s]*\]|\{[^}\s]*\}/g;
 
 // 書き方の誤り([EX長押し] {mian} など)を見つける。データのチェック用

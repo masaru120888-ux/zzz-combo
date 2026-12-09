@@ -4,7 +4,7 @@ import { deleteTeam, findTeam, upsertTeam } from "../lib/teams";
 import { findCharacter } from "../data/characters";
 import { ATTR_COLOR } from "../data/theme";
 import { CharaFace } from "../components/CharaFace";
-import { ComboRow } from "../components/ComboRow";
+import { TeamRotationPanel } from "../components/TeamRotationPanel";
 import { TeamSynergyPanel } from "../components/TeamSynergyPanel";
 import type { Character } from "../data/types";
 
@@ -59,6 +59,8 @@ export function TeamDetailPage() {
         )}
       </div>
 
+      <TeamRotationPanel team={team} onChange={(t) => setTeam(upsertTeam(t))} />
+
       <TeamSynergyPanel members={members.filter((c): c is Character => !!c)} />
 
       <section className="combo-group">
@@ -73,19 +75,6 @@ export function TeamDetailPage() {
         <p className="teams-note">入力欄からフォーカスを外すと自動保存されます。</p>
       </section>
 
-      {members.map(
-        (c) =>
-          c && (
-            <section key={c.id} className="combo-group">
-              <h2 style={{ borderColor: c.color, color: c.color }}>{c.name} のコンボ</h2>
-              {c.combos.length === 0 ? (
-                <div className="empty-combos">コンボ未登録</div>
-              ) : (
-                c.combos.map((combo, i) => <ComboRow key={i} combo={combo} />)
-              )}
-            </section>
-          )
-      )}
     </div>
   );
 }

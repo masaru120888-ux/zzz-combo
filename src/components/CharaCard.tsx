@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Character } from "../data/types";
 import { ATTR_COLOR } from "../data/theme";
+import { findRotationParts } from "../data/rotation";
 
 export function CharaCard({ chara }: { chara: Character }) {
   const attrColor = ATTR_COLOR[chara.attr];
@@ -26,7 +27,7 @@ export function CharaCard({ chara }: { chara: Character }) {
           <span className="badge">{chara.role}</span>
         </div>
         <div className="count">
-          登録コンボ <b>{chara.combos.length}</b> 件
+          {findRotationParts(chara.id) ? <b>回し方・コンボあり</b> : "回し方 未登録"}
         </div>
       </div>
     </Link>

@@ -38,3 +38,16 @@ export const REASON_STYLE: Record<"site" | "buff" | "good" | "ability" | "bad", 
 
 // コアステータスの強調(必須ライン / 目標)
 export const CORE_LEVEL_COLOR = { 必須: "#ff4757", 目標: "#ffb02e" } as const;
+
+// 回し方の役割(RoleKey: メイン/ブレイク/サポート/サブ)の色
+export const ROLE_KEY_COLOR = { main: "#ff5a3c", stun: "#ffd23f", support: "#3ecf6f", sub: "#6fb8ff" } as const;
+
+// 回し方の場面(キャラ詳細の条件・編成のフェーズ)の色
+export const SCENE_COLOR = {
+  opener: "#d6ff2e",   // 戦闘が始まったら
+  field: "#6fb8ff",    // ブレイクまで
+  insert: "#c08bff",   // 差し込む
+  offfield: "#9a9aa8", // 控えにいる間
+  break: "#ff4757",    // ブレイクしたら
+  react: "#ffb02e",    // こんな時は
+} as const;

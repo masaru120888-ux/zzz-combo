@@ -1,6 +1,6 @@
 // 回し方の合成エンジン。docs/rotation-sim/prototype.html の compose() の移植。
 // DOMを持たない純粋関数で、表示用の構造化データを返す(描画はReact側)。
-import type { ExitKind, MemberMatch, RoleKey, RotationBlocks } from "../../data/types";
+import type { ComboDef, ExitKind, MemberMatch, RoleKey, RotationBlocks } from "../../data/types";
 import {
   nameSeg,
   parseText,
@@ -13,6 +13,7 @@ import {
 import type {
   CheatLine,
   Check,
+  ComboView,
   Phase,
   PracticeStep,
   Rich,
@@ -59,6 +60,10 @@ function openerSequence(M: PlacedMember[], main: PlacedMember): PlacedMember[] {
   return seq;
 }
 
+export function comboView(c: ComboDef, parse: (t: string) => Rich): ComboView {
+  return { name: c.name, steps: c.steps.map(parse), ...(c.note ? { note: parse(c.note) } : {}) };
+}
+
 const place = (members: RotationMember[]): PlacedMember[] => members.map((m, pos) => ({ ...m, pos }));
 
 export function composeRotation(members: RotationMember[]): RotationResult | null {
@@ -74,8 +79,20 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
     from: from ?? owner,
     ...extra,
   });
-  const steps = (m: PlacedMember, list: string[] | undefined, from?: PlacedMember): StepItem[] =>
-    (list ?? []).map((t) => ({ kind: "step", owner: who(m), text: parseText(t, ctx(m, from)) }));
+  // 手順のあとに、その場面のコンボを続ける
+  const steps = (
+    m: PlacedMember,
+    list: string[] | undefined,
+    from?: PlacedMember,
+    combos?: ComboDef[],
+  ): StepItem[] => [
+    ...(list ?? []).map((t): StepItem => ({ kind: "step", owner: who(m), text: parseText(t, ctx(m, from)) })),
+    ...(combos ?? []).map((c): StepItem => ({
+      kind: "combo",
+      owner: who(m),
+      combo: comboView(c, (t) => parseText(t, ctx(m, from))),
+    })),
+  ];
   const btnTo = (a: PlacedMember, b: PlacedMember) => swapBtn(swapDir(M, a, b));
   const glue = (a: PlacedMember, b: PlacedMember | undefined, exit: ExitKind): StepItem | null => {
     if (!b || a === b || exit === "stay") return null;
@@ -105,7 +122,7 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   }
   seq.forEach((m, i) => {
     const b = block(m, "opener");
-    if (b) op.push(...steps(m, b.steps));
+    if (b) op.push(...steps(m, b.steps, undefined, b.combos));
     else op.push({ kind: "step", owner: who(m), text: push([], "ここから戦闘開始") });
     const g = seq[i + 1] ? glue(m, seq[i + 1], b?.exit ?? "swap") : null;
     if (g) op.push(g);
@@ -121,7 +138,7 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   /* 2 ブレイクまで */
   const nb: StepItem[] = [{ kind: "note", text: push([], "基本は", nameSeg(main), "で戦う") }];
   const field = block(main, "field");
-  if (field) nb.push(...steps(main, field.steps));
+  if (field) nb.push(...steps(main, field.steps, undefined, field.combos));
   const inserts = M.filter((m) => m !== main && block(m, "insert")).sort(
     (a, b) => (block(a, "insert")?.order ?? 50) - (block(b, "insert")?.order ?? 50),
   );
@@ -129,7 +146,7 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
     const b = block(m, "insert")!;
     const items: StepItem[] = [
       { kind: "glue", text: push([], ...btnTo(main, m), "で", nameSeg(m), "に交代") },
-      ...steps(m, b.steps),
+      ...steps(m, b.steps, undefined, b.combos),
     ];
     if (b.exitText) items.push({ kind: "glue", text: parseText(b.exitText, ctx(m)) });
     else {
@@ -139,7 +156,8 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
     nb.push({ kind: "group", title: push([], nameSeg(m), "を差し込む：", b.trigger ?? ""), items });
   }
   for (const m of M.filter((m) => m !== main && block(m, "offfield"))) {
-    nb.push({ kind: "group", title: push([], nameSeg(m), "は控えで自動"), items: steps(m, block(m, "offfield")!.steps) });
+    const b = block(m, "offfield")!;
+    nb.push({ kind: "group", title: push([], nameSeg(m), "は控えで自動"), items: steps(m, b.steps, undefined, b.combos) });
   }
   const parry: StepItem[] = [];
   if (main.parts.parry?.self) {
@@ -193,13 +211,13 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   });
   for (const m of chain) {
     br.push(chainPick(m));
-    br.push(...steps(m, brk(m)?.steps));
+    br.push(...steps(m, brk(m)?.steps, undefined, brk(m)?.combos));
   }
   const last = chain.length ? chain[chain.length - 1] : breaker;
   if (last !== main) br.push(chainPick(main));
   const mainBreak = brk(main);
   if (mainBreak) {
-    br.push(...steps(main, mainBreak.steps));
+    br.push(...steps(main, mainBreak.steps, undefined, mainBreak.combos));
     if (mainBreak.note) br.push({ kind: "note", text: parseText(mainBreak.note, ctx(main)) });
   } else {
     br.push({ kind: "step", owner: who(main), text: parseText("一番火力が出るコンボ → [Q]", ctx(main)) });
@@ -225,12 +243,15 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
   cheat.push({ label: "ブレイク", text: breakLine });
 
   /* 4 こんな時は */
-  const rc: StepItem[] = [];
+  // 同じ条件(「終結スキルが溜まったら」など)は1つの見出しにまとめる
+  const reacts = new Map<string, StepItem[]>();
   for (const m of M) {
     for (const r of block(m, "react") ?? []) {
-      rc.push({ kind: "group", title: push([], r.when ?? ""), items: steps(m, r.steps, main) });
+      const when = r.when ?? "";
+      reacts.set(when, [...(reacts.get(when) ?? []), ...steps(m, r.steps, main, r.combos)]);
     }
   }
+  const rc: StepItem[] = [...reacts].map(([when, items]) => ({ kind: "group", title: push([], when), items }));
   rc.push({
     kind: "group",
     title: push([], "吹き飛ばされたら"),
@@ -245,19 +266,19 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
 function teamChecks(M: PlacedMember[], R: ReturnType<typeof pickRoles>): Check[] {
   const checks: Check[] = [];
   if (M.filter((m) => m.role === "main").length > 1) {
-    checks.push({ level: "ng", text: push([], "メインが2人います。上のキャラを主役として組み立てます") });
+    checks.push({ level: "ng", from: "role", text: push([], "メインが2人います。上のキャラを主役として組み立てます") });
   }
   if (!M.some((m) => m.role === "main")) {
-    checks.push({ level: "ng", text: push([], "メイン役がいないので", nameSeg(R.main), "を主役として組み立てます") });
+    checks.push({ level: "ng", from: "role", text: push([], "メイン役がいないので", nameSeg(R.main), "を主役として組み立てます") });
   }
   if (M.length === 3 && !R.stun) {
-    checks.push({ level: "ng", text: push([], "ブレイク役がいません。ブレイクに時間がかかります") });
+    checks.push({ level: "ng", from: "role", text: push([], "ブレイク役がいません。ブレイクに時間がかかります") });
   }
   for (const m of M) {
     const others = M.filter((x) => x !== m);
     for (const n of m.parts.needs ?? []) {
       const hit = matchMembers(n.any, others);
-      checks.push({ level: hit.length ? "ok" : "ng", text: push([], nameSeg(m), " ", hit.length ? n.ok : n.ng) });
+      checks.push({ level: hit.length ? "ok" : "ng", from: "need", text: push([], nameSeg(m), " ", hit.length ? n.ok : n.ng) });
     }
     for (const s of m.parts.synergy ?? []) {
       const hit = matchMembers(s.when, others);
@@ -266,7 +287,7 @@ function teamChecks(M: PlacedMember[], R: ReturnType<typeof pickRoles>): Check[]
       hit.forEach((h, i) => push(names, i ? "・" : "", nameSeg(h)));
       const text = push([], nameSeg(m), " ");
       (s.text ?? "").split("{names}").forEach((part, i) => push(text, ...(i ? names : []), part));
-      checks.push({ level: "synergy", text });
+      checks.push({ level: "synergy", from: "synergy", text });
     }
   }
   return checks;
@@ -298,7 +319,7 @@ export function flattenSteps(phases: Phase[]): PracticeStep[] {
   const walk = (phase: string, items: StepItem[], group: Rich | null) => {
     for (const it of items) {
       if (it.kind === "group") walk(phase, it.items, it.title);
-      else if (it.kind !== "warn") out.push({ phase, group, item: it });
+      else if (it.kind !== "warn" && it.kind !== "combo") out.push({ phase, group, item: it });
     }
   };
   for (const p of phases) if (p.key !== "react") walk(p.title, p.items, null);

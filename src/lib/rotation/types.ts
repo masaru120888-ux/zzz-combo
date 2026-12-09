@@ -23,8 +23,16 @@ export type Seg =
 
 export type Rich = Seg[];
 
+// コンボ1つ分(手順は1手ずつ)
+export interface ComboView {
+  name: string;
+  steps: Rich[];
+  note?: Rich;
+}
+
 export type StepItem =
   | { kind: "step"; owner: Who; text: Rich }   // そのキャラで行う操作
+  | { kind: "combo"; owner: Who; combo: ComboView } // その場面で使うコンボ
   | { kind: "glue"; text: Rich }               // つなぎ(交代・クイック支援・連携)
   | { kind: "note"; text: Rich }
   | { kind: "warn"; text: Rich }
@@ -46,6 +54,7 @@ export interface CheatLine {
 
 export interface Check {
   level: "ok" | "ng" | "synergy";
+  from: "role" | "need" | "synergy"; // 役割の不足 / 追加能力の条件 / 相性
   text: Rich;
 }
 
@@ -59,5 +68,23 @@ export interface RotationResult {
 export interface PracticeStep {
   phase: string;
   group: Rich | null;
-  item: Exclude<StepItem, { kind: "group" } | { kind: "warn" }>;
+  item: Exclude<StepItem, { kind: "group" } | { kind: "warn" } | { kind: "combo" }>;
+}
+
+// ───────── キャラ詳細の「コンボ・回し方」(パーティ無しの条件別表示) ─────────
+export type GuideKey = "opener" | "field" | "insert" | "offfield" | "break" | "react";
+
+export interface GuideSection {
+  key: GuideKey;
+  title: string;   // 戦闘が始まったら / ブレイクまで / … / こんな時は の条件
+  lead?: string;   // 補足(連携での扱いなど)
+  steps: Rich[];
+  combos: ComboView[];
+}
+
+export interface CharacterGuide {
+  generic: boolean;           // 汎用部品(このキャラ専用ではない)
+  summary?: string;
+  resources: [string, string][];
+  sections: GuideSection[];
 }
