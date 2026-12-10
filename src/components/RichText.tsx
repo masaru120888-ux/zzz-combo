@@ -1,9 +1,10 @@
 import { Fragment } from "react";
-import { BTN, padLabel, PAD_LAYOUTS, type PadLayout } from "../data/buttons";
+import { BTN, BTN_ICON, padLabel, PAD_LAYOUTS, type PadLayout } from "../data/buttons";
+import { ActionIcon } from "./ActionIcon";
 import { ROLE_LABEL, type ComboView, type Rich } from "../lib/rotation";
 import { setPadLayout, usePadLayout } from "../lib/padLayout";
 
-// 回し方の文(Seg の並び)を描く。ボタンは機種ごとの表記で、色は buttons.ts の BTN
+// 回し方の文(Seg の並び)を描く。ボタンは「(アイコン) 通常攻撃」か機種ごとの表記で、見た目は buttons.ts
 export function RichText({ rich, layout }: { rich: Rich; layout: PadLayout }) {
   return (
     <>
@@ -14,6 +15,15 @@ export function RichText({ rich, layout }: { rich: Rich; layout: PadLayout }) {
           case "sep":
             return <span key={i} className="rt-sep">{s.text}</span>;
           case "btn": {
+            if (layout === "icon") {
+              return (
+                <span key={i} className="act-chip" style={{ "--tint": BTN_ICON[s.btn].tint } as React.CSSProperties}>
+                  <ActionIcon btn={s.btn} />
+                  <span>{padLabel(s, layout)}</span>
+                  {s.hold && <small>長押し</small>}
+                </span>
+              );
+            }
             const def = BTN[s.btn];
             return (
               <span key={i} className="pad-chip" style={{ background: def.bg, color: def.fg }}>
@@ -65,11 +75,12 @@ export function ComboCard({ combo, layout, owner }: { combo: ComboView; layout: 
   );
 }
 
-// ボタン表記の切り替え(PS が初期値。選んだ機種はこの端末に保存)
+// ボタン表記の切り替え(アイコンが初期値。選んだ表記はこの端末に保存)
 export function PadLayoutToggle() {
   const layout = usePadLayout();
   return (
-    <div className="pad-toggle" role="group" aria-label="ボタン表記">
+    <div className="pad-toggle" role="group" aria-label="ボタン表示">
+      <span className="pad-toggle-label">ボタン表示</span>
       {PAD_LAYOUTS.map((l) => (
         <button key={l.id} type="button" className={`filter-chip${l.id === layout ? " on" : ""}`} style={l.id === layout ? { background: "var(--accent)" } : undefined}
           aria-pressed={l.id === layout} onClick={() => setPadLayout(l.id)}>

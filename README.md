@@ -92,7 +92,7 @@ GameWith の記事画像を切り抜いて使い、GameWith・Game8 のアイコ
 ```
 
 手順文のボタンは `[A] [A長] [E] [E長] [EX] [EX長] [D] [D長] [Q] [CC] [連携] [交代]`、役割は `{main} {stun} {support} {sub} {self}`、
-交代は `{→main}` のように書く(表示は PS/Xbox/PC/汎用 を切り替え。PS が初期値)。
+交代は `{→main}` のように書く(表示は「(アイコン) 通常攻撃」のアイコン表示が初期値で、PS/Xbox/PC に切り替えられる。アイコンの図形は `src/data/buttons.ts` の `BTN_ICON`)。
 追加・編集したら `npm run validate` と `npm test` で、出典の書き忘れや不明なトークン(`[EX長押し]` など)を検出できる。
 
 ## コンボ・回し方データの方針(最重要)

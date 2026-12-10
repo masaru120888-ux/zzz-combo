@@ -1,16 +1,17 @@
 import { useSyncExternalStore } from "react";
-import { PAD_LAYOUTS, type PadLayout } from "../data/buttons";
+import { DEFAULT_PAD_LAYOUT, PAD_LAYOUTS, type PadLayout } from "../data/buttons";
 
-// 回し方のボタン表記(PS/Xbox/PC/汎用)。この端末の localStorage に保存し、同じ画面の全パネルで共有する
+// 回し方のボタン表記(アイコン/PS/Xbox/PC)。この端末の localStorage に保存し、同じ画面の全パネルで共有する
 const KEY = "zzz-combo-pad-v1";
 const listeners = new Set<() => void>();
 
 function read(): PadLayout {
   try {
     const v = localStorage.getItem(KEY);
-    return PAD_LAYOUTS.some((l) => l.id === v) ? (v as PadLayout) : "ps";
+    if (v === "label") return "icon"; // 旧「汎用」(文字だけ)はアイコン表示に移した
+    return PAD_LAYOUTS.some((l) => l.id === v) ? (v as PadLayout) : DEFAULT_PAD_LAYOUT;
   } catch {
-    return "ps";
+    return DEFAULT_PAD_LAYOUT;
   }
 }
 

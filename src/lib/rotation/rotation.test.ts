@@ -23,7 +23,7 @@ type TeamInput = Pick<Team, "members" | "roles">;
 
 const compose = (team: TeamInput) => composeRotation(buildMembers(team));
 const strip = (s: string) => s.replace(/\s+/g, "");
-const cheatText = (r: RotationResult, label: string, layout: "ps" | "xbox" | "pc" | "label" = "ps") =>
+const cheatText = (r: RotationResult, label: string, layout: "icon" | "ps" | "xbox" | "pc" = "ps") =>
   richToText(r.cheat.find((c) => c.label === label)!.text, layout);
 
 function lines(items: StepItem[], kind?: StepItem["kind"]): string[] {
@@ -60,7 +60,7 @@ describe("ロビン → ロクシー → サンブリンガー", () => {
   it("ボタン表示を機種ごとに切り替えられる", () => {
     expect(strip(cheatText(r, "開幕", "xbox"))).toBe(strip("ロビン RT →RB ロクシー Y長押し →RB サンブリンガー"));
     expect(strip(cheatText(r, "開幕", "pc"))).toBe(strip("ロビン Q →Space ロクシー E長押し →Space サンブリンガー"));
-    expect(strip(cheatText(r, "開幕", "label"))).toBe(
+    expect(strip(cheatText(r, "開幕", "icon"))).toBe(
       strip("ロビン 終結 →支援(次) ロクシー 強化特殊長押し →支援(次) サンブリンガー"),
     );
   });

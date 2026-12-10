@@ -848,3 +848,27 @@ details.scene[open] > summary::before { transform: rotate(90deg); }
 .prac-nav .btn-plain:disabled { opacity: 0.4; cursor: default; }
 .prac-pos { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
 .prac-hint { margin: 6px 0 0; font-size: 11px; color: var(--sub); text-align: center; }
+
+/* ───────── ボタンのアイコン表示(「(アイコン) 通常攻撃」) ───────── */
+.pad-toggle { align-items: center; }
+.pad-toggle-label { font-size: 11px; color: var(--sub); margin-right: 2px; }
+.act-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 1px 2px;
+  padding: 1px 8px 1px 2px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: #17171b;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.act-icon { width: 17px; height: 17px; flex-shrink: 0; display: block; }
+.act-chip small { font-size: 9px; font-weight: 700; padding: 0 4px; border-radius: 4px; background: #17171b1f; }
+.prac-text .act-chip { font-size: 16px; gap: 4px; padding: 2px 11px 2px 3px; }
+.prac-text .act-chip .act-icon { width: 24px; height: 24px; }
+.prac-text .act-chip small { font-size: 11px; }
