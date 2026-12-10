@@ -118,7 +118,7 @@ GameWith の記事画像を切り抜いて使い、GameWith・Game8 のアイコ
 
 - データ: `src/data/builds/<id>.json`(全キャラ分)。GameWith・Game8 のキャラページから `scripts/scrape/` で採取して作る(手順は `scripts/scrape/README.md`)。全件 `verified: false`、出典URLと取得日つき
   - `core` … コンセプトを発動するステータス。出典が効果の発動・上限と結び付けて数値を書いているものは `level: "必須"`(赤で強調)、目安は `"目標"`
-  - `build` … 音動機・ディスク・メイン/サブステータス、`targets` … 目標ステータス
+  - `build` … 音動機・ディスク・メイン/サブステータス、`targets` … 目標ステータス(GameWith)、`targetTiers` … 段階別の目標ステータス表(Game8。初心者/モチーフあり/モチーフなし/凸ごと)
   - `partners` … 攻略サイトの「相性の良いキャラ」、`rules` … 「[命破]にバフ」のような特性・属性への相性、`ability` … 追加能力の発動条件
 - 計算: `src/lib/synergy.ts`。攻略サイトのおすすめ +3・バフ +2・相性 +1・追加能力の発動 +1・相性が悪い −3 を両方向で足す。AIの判断ではなく、出典の表と文を決まった規則で組み合わせるだけ
 - 表示: キャラ詳細(`BuildPanel` / `SynergyPanel`)、編成作成の印、編成詳細(`TeamSynergyPanel`)

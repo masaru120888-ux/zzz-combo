@@ -85,6 +85,15 @@ for (const file of buildFiles) {
   if (typeof b.verified !== "boolean") err(at, "verified は true/false で指定");
   if (!b.core?.stat) err(at, "core.stat が未記入です");
   if (b.core?.target && !["必須", "目標"].includes(b.core.level)) err(at, `core.level は 必須/目標: "${b.core.level}"`);
+  const tt = b.targetTiers;
+  if (tt) {
+    if (!tt.head || !Array.isArray(tt.cols) || tt.cols.length === 0) err(at, "targetTiers は head と cols が必要です");
+    for (const r of tt.rows ?? []) {
+      if (!r[0] || !Array.isArray(r[1]) || r[1].length !== tt.cols.length) err(at, `targetTiers.rows の値の数が cols と合いません: ${JSON.stringify(r)}`);
+    }
+    if (tt.pick !== undefined && !(tt.pick >= 0 && tt.pick < tt.cols.length)) err(at, `targetTiers.pick が範囲外: ${tt.pick}`);
+    if (!(b.sources ?? []).some((s) => s[0].startsWith("Game8"))) err(at, "targetTiers(Game8)があるのに Game8 の出典がありません");
+  }
   for (const p of b.partners ?? []) {
     if (p.id && !charIds.has(p.id)) err(at, `partners に存在しないキャラid: "${p.id}"`);
     if (!["GameWith", "Game8"].includes(p.site)) err(at, `partners.site が不正: "${p.site}"`);
@@ -154,6 +163,7 @@ for (const file of rotFiles) {
     add(`blocks.react[${i}].when`, r.when);
     (r.steps ?? []).forEach((t) => add(`blocks.react[${i}]`, t));
   });
+  add("summary", p.summary);
   (p.resources ?? []).forEach((r, i) => { add(`resources[${i}]`, r?.[0]); add(`resources[${i}]`, r?.[1]); });
   for (const [key, x] of [...["opener", "field", "insert", "offfield", "break"].map((k) => [k, b[k]]), ...(b.react ?? []).map((r, i) => [`react[${i}]`, r])]) {
     (x?.combos ?? []).forEach((c, i) => {

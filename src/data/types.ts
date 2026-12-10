@@ -167,6 +167,15 @@ export interface BuildPartner {
   site: "GameWith" | "Game8";
 }
 
+// 段階別の目標ステータス表(Game8 の「◯◯の会心率目標」)
+export interface TargetTiers {
+  head: string;                 // 出典の見出し(「星見雅の会心率は68%以上を目安に確保」)
+  cols: string[];               // 段階(初心者/モチーフあり/モチーフなし/2凸モチーフ…)
+  rows: [string, string[]][];   // [ステータス, 段階ごとの値]
+  pick?: number;                // 出典が赤字で強調している列(cols の添字)
+  note?: string;                // 前提(「ディスクは折枝の刀歌4セットを想定しています。」)
+}
+
 export interface CharacterBuild {
   id: string;
   core: {
@@ -176,8 +185,9 @@ export interface CharacterBuild {
     why?: string;
     level?: "必須" | "目標";
   };
-  targets?: [string, string][];   // 目標ステータス [ステータス, 値]
+  targets?: [string, string][];   // 目標ステータス [ステータス, 値](GameWith)
   targetNote?: string;
+  targetTiers?: TargetTiers;      // 段階別の目標ステータス(Game8)
   build: {
     wEngine: string | null;
     discs: { four: string[]; two: string[] };

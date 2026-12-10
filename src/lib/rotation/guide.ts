@@ -41,7 +41,7 @@ export function characterGuide(parts: RotationParts, generic = !!parts.generic):
   ];
   return {
     generic,
-    ...(parts.summary ? { summary: parts.summary } : {}),
+    ...(parts.summary ? { summary: parseGeneric(parts.summary) } : {}),
     resources: (parts.resources ?? []).map(([name, desc]): [Rich, Rich] => [parseGeneric(name), parseGeneric(desc)]),
     sections: list.filter((s): s is GuideSection => !!s),
   };

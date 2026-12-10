@@ -1,5 +1,6 @@
 # 生データ(digest.json)と手書きの表(curated.py)から src/data/builds/<id>.json を作る
-#   python3 -I make_builds.py <digest.json> <characters_dir> <out_dir> <sourceDate>
+#   python3 -I make_builds.py <digest.json> <characters_dir> <out_dir> <sourceDate> [g8_targets.json]
+#   g8_targets.json は extract_g8_targets.py の出力(Game8 の段階別の目標ステータス表)
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from curated import CORE, RULES, ALIAS, STAT
@@ -31,6 +32,7 @@ def ability(a):
 def main():
     digest_path, char_dir, out_dir, date = sys.argv[1:5]
     digest = json.load(open(digest_path, encoding="utf8"))
+    tiers = json.load(open(sys.argv[5], encoding="utf8")) if len(sys.argv) > 5 else {}
     chars = {}
     for f in os.listdir(char_dir):
         if f.endswith(".json"):
@@ -60,6 +62,8 @@ def main():
             head = d.get("gwTargetHead") or ""
             note = head.replace("目標ステータス", "").strip().strip("()（）")
             out["targetNote"] = note or "開幕ステータス"
+        if cid in tiers:
+            out["targetTiers"] = tiers[cid]
         discs = {"four": b["set4"], "two": b["set2"]}
         out["build"] = {"wEngine": b["wEngine"], "discs": discs, "main": b["main"], "sub": b["sub"]}
         partners, seen = [], set()
