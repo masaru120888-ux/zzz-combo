@@ -1,4 +1,4 @@
-import type { CharacterBuild } from "../data/types";
+import type { CharacterBuild, TargetTiers } from "../data/types";
 import { CORE_LEVEL_COLOR } from "../data/theme";
 
 // コンセプトの核になるステータス。しきい値があるキャラは大きく強調する
@@ -33,8 +33,55 @@ function SubChain({ text }: { text: string }) {
   );
 }
 
+// 段階別(初心者/モチーフあり/モチーフなし…)の目標。出典が赤字にしている列を ◎ で示す
+function TierTable({ t }: { t: TargetTiers }) {
+  const pickCls = (i: number) => (i === t.pick ? "pick" : undefined);
+  return (
+    <div className="build-block">
+      <h3>
+        段階別の目標<small>（Game8）</small>
+      </h3>
+      <p className="tier-head">{t.head}</p>
+      <table className="tier-table">
+        <thead>
+          <tr>
+            <th />
+            {t.cols.map((c, i) => (
+              <th key={i} className={pickCls(i)}>
+                {i === t.pick && <span className="tier-mark">◎</span>}
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.rows.map(([k, vals], i) => {
+            const same = vals.length > 1 && vals.every((v) => v === vals[0]);
+            return (
+              <tr key={i}>
+                <th>{k}</th>
+                {same ? (
+                  <td colSpan={vals.length}>{vals[0]}</td>
+                ) : (
+                  vals.map((v, j) => (
+                    <td key={j} className={pickCls(j)}>
+                      {v || "-"}
+                    </td>
+                  ))
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {t.pick !== undefined && <p className="tier-foot">◎ … 出典が強調している目安</p>}
+      {t.note && <p className="tier-foot">※{t.note}</p>}
+    </div>
+  );
+}
+
 export function IdealStats({ build }: { build: CharacterBuild }) {
-  const { build: b, targets, targetNote } = build;
+  const { build: b, targets, targetNote, targetTiers } = build;
   const twoOnly = b.discs.four.length === 0;
   return (
     <section className="build-card">
@@ -42,9 +89,13 @@ export function IdealStats({ build }: { build: CharacterBuild }) {
         理想ステータス <span className="badge unverified">未検証</span>
       </h2>
 
+      {targetTiers && <TierTable t={targetTiers} />}
+
       {targets && targets.length > 0 && (
         <div className="build-block">
-          <h3>目標ステータス{targetNote && <small>（{targetNote}）</small>}</h3>
+          <h3>
+            目標ステータス<small>（GameWith{targetNote && `・${targetNote}`}）</small>
+          </h3>
           <table className="stat-table">
             <tbody>
               {targets.map(([k, v], i) => (

@@ -36,7 +36,11 @@ export function CharacterGuidePanel({ chara }: { chara: Character }) {
           )}
         </div>
       ) : (
-        guide.summary && <p className="guide-summary">{guide.summary}</p>
+        guide.summary && (
+          <p className="guide-summary">
+            <RichText rich={guide.summary} layout={layout} />
+          </p>
+        )
       )}
 
       {!generic && guide.resources.length > 0 && (

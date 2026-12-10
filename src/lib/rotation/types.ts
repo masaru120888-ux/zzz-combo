@@ -93,7 +93,7 @@ export interface GuideSection {
 
 export interface CharacterGuide {
   generic: boolean;           // 汎用部品(このキャラ専用ではない)
-  summary?: string;
+  summary?: Rich;               // ひとこと説明(トークン可)
   resources: [Rich, Rich][];     // [名前, 説明](どちらもトークン可)
   sections: GuideSection[];
 }
