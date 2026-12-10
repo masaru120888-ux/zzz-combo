@@ -10,6 +10,7 @@ import {
   flattenSteps,
   parseGeneric,
   parseText,
+  practicePhases,
   recommendOrder,
   recommendTeamOrder,
   richToText,
@@ -239,6 +240,20 @@ describe("練習モード用の並び", () => {
     expect(flat.some((s) => s.item.kind === ("warn" as string))).toBe(false);
     expect(richToText(flat[0].item.text, "ps")).toBe("サンブリンガーで出撃");
     expect(flat.find((s) => s.group)?.group).toBeTruthy();
+  });
+
+  it("場面ごとの区切りが並びと一致する", () => {
+    const r = compose({ members: ["sunbringer", "robin", "norma"] })!;
+    const flat = flattenSteps(r.phases);
+    const ps = practicePhases(flat);
+    expect(ps.map((p) => p.key)).toEqual(["opener", "field", "break"]);
+    expect(ps.map((p) => p.title)).toEqual(["開幕", "ブレイクまで", "ブレイクしたら"]);
+    expect(ps[0].start).toBe(0);
+    expect(ps.reduce((n, p) => n + p.count, 0)).toBe(flat.length);
+    for (const p of ps) {
+      expect(flat.slice(p.start, p.start + p.count).every((s) => s.phaseKey === p.key)).toBe(true);
+    }
+    expect(practicePhases([])).toEqual([]);
   });
 });
 
