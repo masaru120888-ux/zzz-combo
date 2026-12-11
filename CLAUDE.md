@@ -25,4 +25,3 @@
 - 全59キャラの部品を登録済み（2026-12-09 採取、すべて `verified: false`）。新キャラは同じ手順で足し、`rotation/index.ts` に登録する（テスト「全キャラに専用の部品がある」で漏れが分かる）
 - 部品は GameWith・Game8 の「使い方とコンボ」を要約する。GameWith のボタンはアイコン画像の alt（通常・回避・強化特殊…）、Game8 も alt（通常攻撃・特殊スキル（虹）…）から読む。コンボ名に出典サイトを書く
 - 特性の `Role`（強攻…）と回し方の役割 `RoleKey`（main/stun/support/sub）は別の型
-- 練習モード：`/teams/:id/practice`（`TeamPracticePage`）。`flattenSteps` で1手ずつ並べ、`practicePhases` で場面ごとに区切る。位置は `?step=N`

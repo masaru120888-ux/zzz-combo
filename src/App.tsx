@@ -4,7 +4,6 @@ import { DetailPage } from "./pages/DetailPage";
 import { TeamsPage } from "./pages/TeamsPage";
 import { TeamEditPage } from "./pages/TeamEditPage";
 import { TeamDetailPage } from "./pages/TeamDetailPage";
-import { TeamPracticePage } from "./pages/TeamPracticePage";
 
 export default function App() {
   return (
@@ -30,7 +29,8 @@ export default function App() {
         <Route path="/teams/new" element={<TeamEditPage />} />
         <Route path="/teams/:id" element={<TeamDetailPage />} />
         <Route path="/teams/:id/edit" element={<TeamEditPage />} />
-        <Route path="/teams/:id/practice" element={<TeamPracticePage />} />
+        {/* 練習モードは廃止(2026-12-11)。古いURLは編成詳細へ */}
+        <Route path="/teams/:id/practice" element={<Navigate to=".." relative="path" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

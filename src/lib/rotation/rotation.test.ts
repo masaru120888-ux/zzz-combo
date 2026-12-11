@@ -7,10 +7,8 @@ import {
   characterGuide,
   composeRotation,
   findUnknownTokens,
-  flattenSteps,
   parseGeneric,
   parseText,
-  practicePhases,
   recommendOrder,
   recommendTeamOrder,
   richToText,
@@ -227,33 +225,8 @@ describe("部品が未登録のキャラ", () => {
       const team = { members: [ids[i], ids[(i + 1) % ids.length], ids[(i + 7) % ids.length]] };
       const r = compose(team);
       expect(r, team.members.join(",")).not.toBeNull();
-      expect(flattenSteps(r!.phases).length).toBeGreaterThan(0);
+      expect(r!.phases.some((p) => p.items.length > 0)).toBe(true);
     }
-  });
-});
-
-describe("練習モード用の並び", () => {
-  it("こんな時は・警告を除いて1ステップずつ並ぶ", () => {
-    const r = compose({ members: ["sunbringer", "robin", "norma"] })!;
-    const flat = flattenSteps(r.phases);
-    expect(flat.every((s) => s.phase !== "こんな時は")).toBe(true);
-    expect(flat.some((s) => s.item.kind === ("warn" as string))).toBe(false);
-    expect(richToText(flat[0].item.text, "ps")).toBe("サンブリンガーで出撃");
-    expect(flat.find((s) => s.group)?.group).toBeTruthy();
-  });
-
-  it("場面ごとの区切りが並びと一致する", () => {
-    const r = compose({ members: ["sunbringer", "robin", "norma"] })!;
-    const flat = flattenSteps(r.phases);
-    const ps = practicePhases(flat);
-    expect(ps.map((p) => p.key)).toEqual(["opener", "field", "break"]);
-    expect(ps.map((p) => p.title)).toEqual(["開幕", "ブレイクまで", "ブレイクしたら"]);
-    expect(ps[0].start).toBe(0);
-    expect(ps.reduce((n, p) => n + p.count, 0)).toBe(flat.length);
-    for (const p of ps) {
-      expect(flat.slice(p.start, p.start + p.count).every((s) => s.phaseKey === p.key)).toBe(true);
-    }
-    expect(practicePhases([])).toEqual([]);
   });
 });
 
@@ -369,8 +342,6 @@ describe("場面ごとのコンボ", () => {
     expect(combo.combo.steps.map((s) => richToText(s, "ps"))).toEqual(["□×4", "△ → L1でロクシーに交代"]);
     expect(richToText(combo.combo.note!, "ps")).toBe("エネルギー40で△");
     expect(lines(phase(r, "break").items, "combo")).toEqual(["《ブレイク中》", "R2", "□長押し"]);
-    // 練習モードにはコンボを入れない
-    expect(flattenSteps(r.phases).some((s) => (s.item.kind as string) === "combo")).toBe(false);
   });
 
   it("こんな時は: 同じ条件は1つの見出しにまとめる", () => {

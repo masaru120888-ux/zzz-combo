@@ -15,8 +15,6 @@ import type {
   Check,
   ComboView,
   Phase,
-  PracticePhase,
-  PracticeStep,
   Rich,
   RotationMember,
   RotationResult,
@@ -323,28 +321,4 @@ export function recommendOrder(members: RotationMember[]): number[] {
   if (!M.length) return [];
   const seq = openerSequence(M, fieldBase(pickRoles(M)));
   return [...seq, ...M.filter((m) => !seq.includes(m))].map((m) => m.pos);
-}
-
-// 練習モード用に1ステップずつ並べる(「こんな時は」と警告は除く)
-export function flattenSteps(phases: Phase[]): PracticeStep[] {
-  const out: PracticeStep[] = [];
-  const walk = (p: Phase, items: StepItem[], group: Rich | null) => {
-    for (const it of items) {
-      if (it.kind === "group") walk(p, it.items, it.title);
-      else if (it.kind !== "warn" && it.kind !== "combo") out.push({ phaseKey: p.key, phase: p.title, group, item: it });
-    }
-  };
-  for (const p of phases) if (p.key !== "react") walk(p, p.items, null);
-  return out;
-}
-
-// 練習モードの場面ごとの区切り(開幕 / ブレイクまで / ブレイクしたら)
-export function practicePhases(steps: PracticeStep[]): PracticePhase[] {
-  const out: PracticePhase[] = [];
-  steps.forEach((s, i) => {
-    const last = out[out.length - 1];
-    if (last && last.key === s.phaseKey) last.count++;
-    else out.push({ key: s.phaseKey, title: s.phase, start: i, count: 1 });
-  });
-  return out;
 }

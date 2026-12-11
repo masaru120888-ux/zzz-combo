@@ -64,22 +64,6 @@ export interface RotationResult {
   checks: Check[];
 }
 
-// 練習モードの1ステップ
-export interface PracticeStep {
-  phaseKey: PhaseKey;
-  phase: string;
-  group: Rich | null;
-  item: Exclude<StepItem, { kind: "group" } | { kind: "warn" } | { kind: "combo" }>;
-}
-
-// 練習モードの場面の見出し(その場面の最初のステップ番号つき)
-export interface PracticePhase {
-  key: PhaseKey;
-  title: string;
-  start: number;
-  count: number;
-}
-
 // ───────── キャラ詳細の「コンボ・回し方」(パーティ無しの条件別表示) ─────────
 export type GuideKey = "opener" | "field" | "insert" | "offfield" | "break" | "react";
 
