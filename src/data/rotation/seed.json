@@ -17,6 +17,7 @@
     "opener": {
       "order": 40,
       "steps": [
+        "フィールドに入ると毒素が3溜まる（コアパッシブ）",
         "[EX長] → [A]4段目 → [A長] → クイック支援で交代"
       ],
       "exit": "quick",
@@ -82,6 +83,6 @@
       "https://gamewith.jp/zenless/545038"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

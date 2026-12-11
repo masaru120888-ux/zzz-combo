@@ -32,7 +32,8 @@
           ],
           "note": "こまめに当てるなら[A]2段目の長押しで止めて回避する立ち回りも"
         }
-      ]
+      ],
+      "fightWith": "stun"
     },
     "break": {
       "steps": [
@@ -51,6 +52,6 @@
       "https://game8.jp/zenless/607797"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

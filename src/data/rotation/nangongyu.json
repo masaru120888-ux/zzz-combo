@@ -84,12 +84,16 @@
       }
     ]
   },
+  "parry": {
+    "priority": 50,
+    "note": "アタッカーで戦いつつ、敵の攻撃を南宮羽でパリィしてブレイク値を稼ぐ（GameWith 編成）"
+  },
   "sources": [
     [
       "GameWith 南宮羽",
       "https://gamewith.jp/zenless/544884"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

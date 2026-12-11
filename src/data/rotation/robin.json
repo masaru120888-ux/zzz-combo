@@ -68,7 +68,7 @@
     "opener": {
       "order": 10,
       "steps": [
-        "[Q] 終結スキル（出場時にデシベル+3000）。溜まっていなければ[E]"
+        "[Q] 終結スキルで影の協奏に入る（チームに鋭御か撃破がいると、入場時にデシベル+3000。追加能力）。デシベルが無ければ[E]"
       ],
       "exit": "quick",
       "short": "[Q]"
@@ -82,11 +82,12 @@
     },
     "insert": {
       "order": 80,
-      "trigger": "シャインが120以上になったら",
+      "trigger": "シャインが120以上になったら（約60秒ごと）",
       "steps": [
-        "入場スキルが自動で発動（大ダメ＋全員シールド）"
+        "ロビンに交代すると入場スキル（大ダメージ＋全員に合奏の盾）",
+        "デシベルが溜まっていれば[Q]（アクセントで防御力バフが強まる）→ 交代すると自動で影の協奏に戻る"
       ],
-      "exit": "quick",
+      "exit": "swap",
       "short": "シャイン120↑で{→self}"
     },
     "break": {
@@ -150,18 +151,18 @@
   ],
   "sources": [
     [
-      "gabbutz ロビン",
-      "https://gabbutz.com/robin/"
+      "GameWith ロビン",
+      "https://gamewith.jp/zenless/582696"
     ],
     [
       "Game8 ロビン",
       "https://game8.jp/zenless/835813"
     ],
     [
-      "GameWith ロビン",
-      "https://gamewith.jp/zenless/582696"
+      "gabbutz ロビン",
+      "https://gabbutz.com/robin/"
     ]
   ],
-  "sourceDate": "2026-12-04",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

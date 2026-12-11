@@ -21,10 +21,10 @@
     "opener": {
       "order": 40,
       "steps": [
-        "[EX]でスーパーフューエルに → [A長]か[EX]でバーンドを付ける"
+        "戦闘開始時は着火点が100溜まっている（コアパッシブ）ので、[A長]をとどめまで出し切る → [EX]2段目に派生してバーンドを付ける"
       ],
       "exit": "swap",
-      "short": "[EX] → [A長]"
+      "short": "[A長] → [EX]2段目"
     },
     "insert": {
       "order": 40,
@@ -81,6 +81,6 @@
       "https://game8.jp/zenless/632431"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

@@ -30,7 +30,8 @@
       "order": 40,
       "trigger": "シールドが切れたら",
       "steps": [
-        "[EX] → 追撃でシールドと会心率バフをかけ直す"
+        "[EX] → 追撃でシールドと会心率バフをかけ直す",
+        "移動と回避が遅いので、普段は控えで待機（Game8）"
       ],
       "exit": "swap",
       "short": "{→self}[EX]→追撃",
@@ -61,6 +62,6 @@
       "https://game8.jp/zenless/607796"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

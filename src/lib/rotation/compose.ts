@@ -57,8 +57,9 @@ function fieldBase(R: ReturnType<typeof pickRoles>): PlacedMember {
 }
 
 // 開幕の順: ブレイクまで戦うキャラ以外で opener を持つキャラを order 順、最後にそのキャラ
+// アタッカー(main)の opener は自分が先に戦う時だけの話なので、2人目のアタッカーや温存するメインのものは使わない
 function openerSequence(M: PlacedMember[], base: PlacedMember): PlacedMember[] {
-  const seq = M.filter((m) => m !== base && block(m, "opener")).sort(
+  const seq = M.filter((m) => m !== base && m.role !== "main" && block(m, "opener")).sort(
     (a, b) => (block(a, "opener")?.order ?? 50) - (block(b, "opener")?.order ?? 50),
   );
   seq.push(base);
@@ -169,6 +170,17 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
     const b = block(m, "offfield")!;
     nb.push({ kind: "group", title: push([], nameSeg(m), "は控えで自動"), items: steps(m, b.steps, undefined, b.combos) });
   }
+  // 差し込み・控えの部品が無い仲間(2人目のアタッカーなど)は、出場中の動きをそのまま交代して使う
+  for (const m of M.filter((m) => m !== main && m !== base && !block(m, "insert") && !block(m, "offfield") && block(m, "field"))) {
+    const f = block(m, "field")!;
+    const items: StepItem[] = [
+      { kind: "glue", text: push([], ...btnTo(base, m), "で", nameSeg(m), "に交代") },
+      ...steps(m, f.steps, undefined, f.combos),
+    ];
+    const g = glue(m, base, "swap");
+    if (g) items.push(g);
+    nb.push({ kind: "group", title: push([], nameSeg(m), "に交代して戦う（出場中の動き）"), items });
+  }
   const parry: StepItem[] = [];
   if (base.parts.parry?.self) {
     parry.push({ kind: "step", owner: who(base), text: parseText(base.parts.parry.text ?? "", ctx(base)) });
@@ -205,6 +217,16 @@ export function composeRotation(members: RotationMember[]): RotationResult | nul
     kind: "note",
     text: push([], nameSeg(breaker), M.length < 2 ? "の攻撃でブレイク" : "の攻撃でブレイク → 連携の選択が出る"),
   });
+  // ブレイク役自身にブレイク中の流れ(コンボ)があれば先に出す。ブレイク役は最初の連携に選べないので、
+  // 連携キャンセルで戻る流れ(ダイアリンのお見送り・ノルムーの強制連携など)がここに書いてある
+  const bb = breaker !== main ? brk(breaker) : undefined;
+  if (bb?.chainUse === "before" && bb.combos?.length) {
+    br.push({
+      kind: "group",
+      title: push([], nameSeg(breaker), "でブレイクした時の流れ"),
+      items: steps(breaker, bb.steps, undefined, bb.combos),
+    });
+  }
   const byChainOrder = (a: PlacedMember, b: PlacedMember) => (brk(a)?.chainOrder ?? 50) - (brk(b)?.chainOrder ?? 50);
   const chain = M.filter((m) => m !== main && brk(m)?.chainUse === "before")
     .sort(byChainOrder)
