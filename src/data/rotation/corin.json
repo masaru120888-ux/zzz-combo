@@ -62,7 +62,15 @@
           ]
         }
       ]
-    }
+    },
+    "react": [
+      {
+        "when": "敵が複数いる時",
+        "steps": [
+          "リーチが短いので、他のキャラで1か所に集めてからカリンで攻撃（Game8）"
+        ]
+      }
+    ]
   },
   "parry": {
     "priority": 40,
@@ -78,6 +86,6 @@
       "https://game8.jp/zenless/607798"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

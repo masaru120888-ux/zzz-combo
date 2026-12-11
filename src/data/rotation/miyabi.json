@@ -16,6 +16,7 @@
   "blocks": {
     "opener": {
       "steps": [
+        "戦闘開始時に落霜が3つ溜まっている（GameWith）",
         "[A]と[EX]で攻撃して状態異常（霜灼・破）を起こす"
       ],
       "short": "[A]・[EX]"
@@ -70,6 +71,6 @@
       "https://game8.jp/zenless/619923"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

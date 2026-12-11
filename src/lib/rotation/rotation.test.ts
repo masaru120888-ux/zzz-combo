@@ -44,9 +44,10 @@ const BASE: TeamInput = { members: ["robin", "roxy", "sunbringer"], roles: ["sup
 describe("ロビン → ロクシー → サンブリンガー", () => {
   const r = compose(BASE)!;
 
-  it("覚えるだけ版が試作と同じ並びとボタン向きになる(PS)", () => {
+  it("覚えるだけ版の並びとボタン向き(PS)", () => {
     expect(r.cheat.map((c) => c.label)).toEqual(["開幕", "ふだん", "ブレイク"]);
-    expect(strip(cheatText(r, "開幕"))).toBe(strip("ロビン R2 →R1 ロクシー △長押し →R1 サンブリンガー"));
+    // GameWith: 開幕はロビンの終結 → クイック支援でサンブリンガー。ロクシーは控えでエネルギーを溜めてから出る
+    expect(strip(cheatText(r, "開幕"))).toBe(strip("ロビン R2 →L1 サンブリンガー"));
     expect(strip(cheatText(r, "ふだん"))).toBe(
       strip("サンブリンガー □×4で願火120↑ ｜ →L1ロクシー △長押し ｜ シャイン120↑で →R1ロビン"),
     );
@@ -56,18 +57,19 @@ describe("ロビン → ロクシー → サンブリンガー", () => {
   });
 
   it("ボタン表示を機種ごとに切り替えられる", () => {
-    expect(strip(cheatText(r, "開幕", "xbox"))).toBe(strip("ロビン RT →RB ロクシー Y長押し →RB サンブリンガー"));
-    expect(strip(cheatText(r, "開幕", "pc"))).toBe(strip("ロビン Q →Space ロクシー E長押し →Space サンブリンガー"));
-    expect(strip(cheatText(r, "開幕", "icon"))).toBe(
-      strip("ロビン 終結 →支援(次) ロクシー 強化特殊長押し →支援(次) サンブリンガー"),
+    expect(strip(cheatText(r, "ふだん", "xbox"))).toBe(
+      strip("サンブリンガー X×4で願火120↑ ｜ →LBロクシーY長押し ｜ シャイン120↑で→RBロビン"),
+    );
+    expect(strip(cheatText(r, "ふだん", "pc"))).toBe(
+      strip("サンブリンガー 左クリック×4で願火120↑ ｜ →CロクシーE長押し ｜ シャイン120↑で→Spaceロビン"),
+    );
+    expect(strip(cheatText(r, "ふだん", "icon"))).toBe(
+      strip("サンブリンガー 通常攻撃×4で願火120↑ ｜ →支援(前)ロクシー強化特殊長押し ｜ シャイン120↑で→支援(次)ロビン"),
     );
   });
 
   it("つなぎの行が区別されて入る", () => {
-    expect(lines(phase(r, "opener").items, "glue")).toEqual([
-      "クイック支援でロクシーへ R1",
-      "R1でサンブリンガーに交代",
-    ]);
+    expect(lines(phase(r, "opener").items, "glue")).toEqual(["クイック支援でサンブリンガーへ L1"]);
     const field = lines(phase(r, "field").items, "glue");
     expect(field).toContain("L1でロクシーに交代");
     expect(field).toContain("R1でロビンに交代");
@@ -84,9 +86,10 @@ describe("ロビン → ロクシー → サンブリンガー", () => {
     const groups = phase(r, "field")
       .items.flatMap((i) => (i.kind === "group" ? [richToText(i.title, "ps")] : []));
     expect(groups).toEqual([
-      "ロクシーを差し込む：エネルギーが溜まったら（ブレイク値を稼ぐ）",
-      "ロビンを差し込む：シャインが120以上になったら",
+      "ロクシーを差し込む：エネルギーが75溜まったら",
+      "ロビンを差し込む：シャインが120以上になったら（約60秒ごと）",
       "ロビンは控えで自動",
+      "ロクシーは控えで自動",
       "パリィ",
     ]);
     expect(lines(phase(r, "field").items).join("\n")).toContain("ドラキナのパリィ支援が優先して出て、サンブリンガーが場に残る");
@@ -115,8 +118,26 @@ describe("ロクシーをノルムーに替える", () => {
     expect(ng.some((t) => t.startsWith("ノルムー") && t.includes("発動しないかも"))).toBe(true);
   });
 
-  it("ハットトリックの戻り方は exitText の文になる", () => {
-    expect(lines(phase(r, "field").items, "glue")).toContain("ハットトリックを使ったらそのままサンブリンガーで戦う。使わない時はR1でサンブリンガーに交代");
+  it("強制連携はふだん温存し、ノルムーでブレイクした時の連携3回の流れが出る", () => {
+    expect(lines(phase(r, "field").items).join("\n")).toContain("ふだん温存し、ブレイク時に使う");
+    const br = lines(phase(r, "break").items);
+    expect(br).toContain("ノルムーでブレイクした時の流れ");
+    expect(br).toContain("《アタッカーの連携スキル連続発動（GameWith）》");
+  });
+
+  it("ダイアリンがブレイクした時もお見送りの流れが出る(儀玄編成)", () => {
+    const br = lines(phase(compose({ members: ["lucia", "dialyn", "yixuan"] })!, "break").items);
+    expect(br).toContain("ダイアリンでブレイクした時の流れ");
+    expect(br.some((t) => t.includes("お見送り"))).toBe(true);
+  });
+
+  it("差し込みの戻り方は exitText があればその文になる", () => {
+    const built = buildMembers({ members: ["robin", "norma", "sunbringer"], roles: ["support", "stun", "main"] });
+    const n = built[1];
+    const insert = { ...n.parts.blocks.insert!, exitText: "使ったらそのまま{main}で戦う。使わない時は{→main}" };
+    built[1] = { ...n, parts: { ...n.parts, blocks: { ...n.parts.blocks, insert } } };
+    const glue = lines(composeRotation(built)!.phases.find((p) => p.key === "field")!.items, "glue");
+    expect(glue).toContain("使ったらそのままサンブリンガーで戦う。使わない時はR1でサンブリンガーに交代");
   });
 });
 
@@ -147,7 +168,8 @@ describe("並び順と出撃", () => {
   it("roles 未設定ならキャラの defaultRole を使う", () => {
     const built = buildMembers({ members: ["sunbringer", "robin", "roxy"] });
     expect(built.map((m) => m.role)).toEqual(["main", "support", "stun"]);
-    expect(recommendTeamOrder({ members: ["sunbringer", "robin", "roxy"] })).toEqual({ members: ["robin", "roxy", "sunbringer"] });
+    // 開幕があるのはロビンだけ(ロクシーは控えでエネルギーを溜める)ので、ロビン → サンブリンガーの順
+    expect(recommendTeamOrder({ members: ["sunbringer", "robin", "roxy"] })).toEqual({ members: ["robin", "sunbringer", "roxy"] });
   });
 });
 
@@ -374,13 +396,28 @@ describe("場面ごとのコンボ", () => {
     expect(recommendOrder(buildMembers({ members: ["hugo", "lighter", "lycaon"] }))).toEqual([2, 1, 0]);
   });
 
+  it("2人目のアタッカー: 差し込み・控えの部品が無くても、出場中の動きで交代して戦う(雅＋アリス)", () => {
+    // メイン(先頭のアタッカー=アリス)が先に戦い、雅は2人目として交代して戦う
+    const r = compose({ members: ["yuzuha", "alice", "miyabi"], roles: ["support", "main", "main"] })!;
+    const field = lines(phase(r, "field").items);
+    expect(field[0]).toBe("基本はアリスで戦う");
+    expect(field).toContain("星見雅に交代して戦う（出場中の動き）");
+    expect(field.some((t) => t.includes("落霜が6つなら"))).toBe(true);
+    const r2 = compose({ members: ["yuzuha", "miyabi", "alice"], roles: ["support", "main", "main"] })!;
+    expect(lines(phase(r2, "field").items)).toContain("アリスに交代して戦う（出場中の動き）");
+    // 2人目のアタッカーの「戦闘開始時は…」は開幕に混ぜない
+    const op = lines(phase(r, "opener").items);
+    expect(op.some((t) => t.includes("落霜"))).toBe(false);
+    expect(op.some((t) => t.includes("剣儀が300"))).toBe(true);
+  });
+
   it("キャラ詳細では場面ごとにまとめ、役割名のまま出す", () => {
     const robin = ROTATION_PARTS.find((p) => p.id === "robin")!;
     const g = characterGuide(robin);
     expect(g.generic).toBe(false);
     expect(g.sections.map((s) => richToText(s.title, "ps"))).toEqual([
       "戦闘が始まったら",
-      "差し込む：シャインが120以上になったら",
+      "差し込む：シャインが120以上になったら（約60秒ごと）",
       "控えにいる間",
       "ブレイクしたら",
       "敵の封殺スキルが当たる直前",

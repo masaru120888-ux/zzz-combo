@@ -30,7 +30,7 @@
       "order": 20,
       "trigger": "エネルギーが溜まったら",
       "steps": [
-        "[EX長]でバフ・ベール・ねこにらみを更新"
+        "[EX長]でバフ・ベール・ねこにらみを更新（出場するとエネルギーが15回復する。追加能力）"
       ],
       "exit": "quick",
       "short": "{→self}[EX長]"
@@ -61,6 +61,6 @@
       "https://gamewith.jp/zenless/538067"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }

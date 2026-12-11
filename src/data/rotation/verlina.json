@@ -25,6 +25,7 @@
     "opener": {
       "order": 30,
       "steps": [
+        "フィールドに入ると風雅が45溜まる（コアパッシブ）ので、すぐ竜巻を出せる",
         "[EX]×2 → そのまま長押しで竜巻を出して風化を付ける"
       ],
       "exit": "quick",
@@ -64,6 +65,6 @@
       "https://gamewith.jp/zenless/550723"
     ]
   ],
-  "sourceDate": "2026-12-09",
+  "sourceDate": "2026-12-11",
   "verified": false
 }
