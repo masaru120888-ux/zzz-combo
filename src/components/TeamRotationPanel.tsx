@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import type { RoleKey, Team } from "../data/types";
 import { ROLE_KEY_COLOR, SCENE_COLOR } from "../data/theme";
 import type { PadLayout } from "../data/buttons";
@@ -116,7 +115,6 @@ export function TeamRotationPanel({ team, onChange }: { team: Team; onChange: (t
             </div>
           ))}
         </dl>
-        <Link to={`/teams/${team.id}/practice`} className="btn-accent rot-practice">▶ 1手ずつ練習する</Link>
       </div>
 
       {result.phases.map((p) => (

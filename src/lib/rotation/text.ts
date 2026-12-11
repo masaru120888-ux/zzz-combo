@@ -1,4 +1,4 @@
-// 表示用の部品を1行の文字列にする(練習モードの読み上げ・テスト用)
+// 表示用の部品を1行の文字列にする(テスト用)
 import { padLabel, type PadLayout } from "../../data/buttons";
 import { ROLE_LABEL } from "./tokens";
 import type { Rich } from "./types";
